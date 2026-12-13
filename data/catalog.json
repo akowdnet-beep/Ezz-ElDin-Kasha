@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797204112651,
+ "updatedAt": 1797204127866,
  "categories": [
   {
    "id": "quran",
@@ -8,7 +8,7 @@
   },
   {
    "id": "lectures",
-   "name": "المحاضرات"
+   "name": "خطب الجمعة"
   },
   {
    "id": "anasheed",
