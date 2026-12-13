@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797203073622,
+ "updatedAt": 1797203602385,
  "categories": [
   {
    "id": "quran",
@@ -36,7 +36,7 @@
    "category": "audiobooks",
    "audioUrl": "https://dl.dropboxusercontent.com/scl/fi/s8sfgymd5xsep7a3u01is/_-MP3_160K.mp3?rlkey=cfvxb3dwlseyhacdbrnrduvay&st=32u0gaf8&raw=1",
    "originalUrl": "https://www.dropbox.com/scl/fi/s8sfgymd5xsep7a3u01is/_-MP3_160K.mp3?rlkey=cfvxb3dwlseyhacdbrnrduvay&st=32u0gaf8&dl=0",
-   "coverUrl": "https://dl.dropboxusercontent.com/scl/fi/h2v5dqqmm8jt6hu2x3yxi/_.jpg?rlkey=oo9px7gzbqqf2ec8w0omfd05h&st=a2sp5pxt&raw=1",
+   "coverUrl": "https://dl.dropboxusercontent.com/scl/fi/qa0t0zlz5117dt85dcbxg/_.jpg?rlkey=8okh7l08mfjjf0hoqi4zvkjzb&st=sk96hn7w&raw=1",
    "storagePath": null,
    "coverPath": null,
    "duration": 1941.672,
@@ -45,7 +45,7 @@
    "published": true,
    "source": "link",
    "createdAt": 1797201970745,
-   "updatedAt": 1797203071149,
+   "updatedAt": 1797203599871,
    "featured": false
   },
   {
