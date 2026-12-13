@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797206032161,
+ "updatedAt": 1797206129251,
  "categories": [
   {
    "id": "quran",
@@ -28,6 +28,25 @@
   }
  ],
  "items": [
+  {
+   "id": "1797206126842-bdevwr",
+   "title": "محاضرة بعنوان كيف نصلح وضعنا المعيشي",
+   "artist": "للشيخ عزالدين كشة",
+   "description": "مؤسسة المثنى للإبداع الرقمي",
+   "category": "quran",
+   "audioUrl": "https://dl.dropboxusercontent.com/scl/fi/gc3mlbbjik3vujhf41qj3/__-_024906142_49.mp3?rlkey=kmpzshuhglw4gd3macl2gfm93&st=h92m1wdd&raw=1",
+   "originalUrl": "https://www.dropbox.com/scl/fi/gc3mlbbjik3vujhf41qj3/__-_024906142_49.mp3?rlkey=kmpzshuhglw4gd3macl2gfm93&st=h92m1wdd&dl=0",
+   "coverUrl": "https://dl.dropboxusercontent.com/scl/fi/s6zmdp9qxip88xmhenne2/_.png?rlkey=rx04306hqplk35kj4g7892aa3&st=mak8eane&raw=1",
+   "storagePath": null,
+   "coverPath": null,
+   "duration": 4809.96,
+   "size": null,
+   "mime": null,
+   "published": true,
+   "source": "link",
+   "createdAt": 1797206126842,
+   "updatedAt": 1797206126842
+  },
   {
    "id": "1797205994800-mq4cz0",
    "title": "محاضرة بعنوان تقوى الله تعالى",
