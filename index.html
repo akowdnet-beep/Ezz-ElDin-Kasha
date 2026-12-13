@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1014" id="themeColor">
+<title>تطبيق الشيخ عزالدين كشة</title>
+<style>
+:root{--bg:#0e1014;--surface:#171a21;--surface2:#1f232c;--text:#eef0f4;--muted:#8d95a6;--accent:#7c5cff;--accent2:#22d3ee;--danger:#ff5b6e;--line:#272c38;--shadow:0 10px 30px rgba(0,0,0,.45);--mini:70px;--sb:env(safe-area-inset-bottom,0px)}
+[data-theme=light]{--bg:#f5f6fa;--surface:#fff;--surface2:#eceef5;--text:#14161c;--muted:#6a7285;--line:#e2e5ee;--shadow:0 10px 30px rgba(20,22,40,.15)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:system-ui,"Noto Sans Arabic","Noto Naskh Arabic",Tahoma,sans-serif;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;padding:0}
+.ic{width:24px;height:24px;fill:currentColor;flex:none}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+.hdr{display:flex;align-items:center;gap:4px;padding:12px 16px 6px;padding-top:max(12px,env(safe-area-inset-top))}
+.hdr h1{flex:1;min-width:0;margin:0;font-size:clamp(16px,5vw,22px);line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:800;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ib{width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--text);flex:none;transition:background .2s,transform .15s}
+.ib:active{background:var(--surface2);transform:scale(.92)}
+.ib.on{color:var(--accent)}
+.toolbar{display:flex;gap:8px;padding:6px 16px}
+.search{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 12px;height:44px;color:var(--muted)}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--text);min-width:0}
+select{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 10px;height:44px;color:var(--text);max-width:110px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 16px 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:8px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--muted);font-size:14px;white-space:nowrap;transition:.2s}
+.tab.on{background:linear-gradient(135deg,var(--accent),#5b8cff);color:#fff;border-color:transparent}
+#content{flex:1;overflow-y:auto;padding:0 12px calc(var(--mini) + 28px + var(--sb));-webkit-overflow-scrolling:touch}
+.dhead{display:flex;align-items:center;gap:4px;padding:4px 4px}
+.dhead h2{flex:1;margin:0;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar2{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 6px 10px;color:var(--muted);font-size:13px}
+.btn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--accent),#5b8cff);color:#fff;border-radius:12px;padding:10px 16px;font-weight:600;flex:none}
+.btn.sm{padding:7px 12px;font-size:13px}.btn.sm .ic{width:18px;height:18px}
+.btn.ghost{background:var(--surface2);color:var(--text)}
+.btn.danger{background:var(--danger)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.list{display:flex;flex-direction:column}
+.row{display:flex;align-items:center;gap:10px;padding:8px 6px;border-radius:14px;content-visibility:auto;contain-intrinsic-size:auto 64px}
+.row:active{background:var(--surface2)}
+.row.on{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.row.bad{opacity:.5}
+.cv{position:relative;width:48px;height:48px;border-radius:12px;overflow:hidden;flex:none;background:var(--surface2)}
+.cv img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,hsl(var(--h) 60% 48%),hsl(calc(var(--h) + 40) 65% 34%))}
+.meta{flex:1;min-width:0}
+.meta .t{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta .s{color:var(--muted);font-size:12.5px;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row.on .t{color:var(--accent)}
+.eqb{display:none;position:absolute;inset:0;background:rgba(0,0,0,.45);align-items:flex-end;justify-content:center;gap:3px;padding:12px}
+.list.is-playing .row.on .eqb{display:flex}
+.eqb b{width:4px;background:#fff;border-radius:2px;animation:bar 1s infinite ease-in-out}
+.eqb b:nth-child(1){height:40%}.eqb b:nth-child(2){height:80%;animation-delay:.2s}.eqb b:nth-child(3){height:55%;animation-delay:.4s}
+@keyframes bar{50%{transform:scaleY(.35);transform-origin:bottom}}
+.card{display:flex;align-items:center;gap:12px;padding:10px;margin:0 0 8px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.card:active{background:var(--surface2)}
+.card .meta .t{font-size:15px}
+.empty{text-align:center;color:var(--muted);padding:50px 24px}
+.empty .ic{width:64px;height:64px;opacity:.4;margin-bottom:12px}
+.empty p{margin:6px 0 18px;line-height:1.7}
+.empty .btn{margin:4px}
+.more{display:block;margin:10px auto;color:var(--accent);padding:10px 20px}
+/* الشريط المصغر: شريط التقدم صار داخل حدود البطاقة وبعيدًا عن الزوايا المستديرة فلا يُقص */
+.mini{position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:calc(10px + var(--sb));height:var(--mini);background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);display:none;align-items:center;gap:10px;padding:0 10px 9px;z-index:5}
+.mini.show{display:flex}
+.mini .cv{width:48px;height:48px}
+.mini .meta{cursor:pointer}
+.mini .prog{position:absolute;bottom:7px;inset-inline:18px;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.mini .prog i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(270deg,var(--accent),var(--accent2))}
+.pbtn{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#5b8cff);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.pbtn:active{transform:scale(.93)}
+/* شاشة التشغيل: العناصر لا تنكمش، والشاشة تتمرر عند الحاجة بدل قص الشريط */
+#player{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:var(--bg);transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);visibility:hidden;overflow-y:auto;overflow-x:hidden;padding:max(10px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) calc(16px + var(--sb)) max(20px,env(safe-area-inset-left))}
+#player.open{transform:none;visibility:visible}
+#player::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--accent) 35%,transparent),transparent 60%);pointer-events:none}
+#player>*{position:relative;flex:none}
+.ptop{display:flex;align-items:center;justify-content:space-between}
+.ptop span{color:var(--muted);font-size:13px}
+.big{width:min(72vw,36vh,340px);aspect-ratio:1;margin:8px auto 10px;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);transition:transform .4s}
+.big.paused{transform:scale(.9)}
+.big img{width:100%;height:100%;object-fit:cover}
+.big .ph .ic{width:30%;height:30%}
+#viz{width:100%;height:64px;display:block;cursor:pointer}
+.ptitle{display:flex;align-items:center;gap:8px;margin-top:4px}
+.ptitle .meta .t{font-size:20px;font-weight:700}
+.ptitle .meta .s{font-size:14px}
+.pstat{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;padding:8px 12px;border-radius:12px;background:var(--surface2);font-size:13px}
+.seek{margin-top:10px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;direction:rtl;margin:0;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(to left,var(--accent) var(--p,0%),var(--line) var(--p,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;margin-top:-7px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--accent)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+/* منزلق مخصص (شريط التقدم والصوت): يعتمد على النسبة المئوية والخصائص المنطقية فلا يتأثر بالاتجاه ولا بحجم الشاشة،
+   وهامشه الجانبي بقدر نصف المقبض فلا يُقص المقبض عند أي طرف */
+.sl{position:relative;height:34px;margin:0 12px;touch-action:none;cursor:pointer;outline:0;user-select:none;-webkit-user-select:none}
+.sl::before{content:"";position:absolute;inset-inline:0;top:50%;height:6px;margin-top:-3px;border-radius:6px;background:var(--line)}
+.sl-fill{position:absolute;top:50%;inset-inline-start:0;width:0;height:6px;margin-top:-3px;border-radius:6px;background:linear-gradient(to left,var(--accent),var(--accent2))}
+.sl-thumb{position:absolute;top:50%;inset-inline-start:0;width:20px;height:20px;margin-top:-10px;margin-inline-start:-10px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.4);transition:transform .12s}
+.sl.drag .sl-thumb{transform:scale(1.25)}
+.sl:focus-visible .sl-thumb{outline:2px solid var(--accent);outline-offset:2px}
+.times{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px;padding-inline:2px}
+.times span{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.ctrls{display:flex;align-items:center;justify-content:space-between;margin:6px 0}
+.ctrls .ib{width:48px;height:48px}
+.ctrls .ic.lg{width:30px;height:30px}
+.pbtn.xl{width:68px;height:68px}.pbtn.xl .ic{width:34px;height:34px}
+.extra{display:flex;justify-content:space-around;margin-top:2px}
+.vol{display:flex;align-items:center;gap:6px;color:var(--muted);margin-top:4px}
+.vol .sl{flex:1}
+/* شاشات قصيرة: نصغّر الغلاف والمرئيات حتى يبقى الشريط وأزرار التحكم ظاهرة دائمًا بلا تمرير */
+@media (max-height:720px){.big{width:min(60vw,26vh,300px);margin:4px auto 6px}#viz{height:32px}.ptitle .meta .t{font-size:18px}}
+@media (max-height:600px){#viz{display:none!important}.big{width:min(50vw,22vh,240px)}.pbtn.xl{width:60px;height:60px}.ctrls .ib{width:44px;height:44px}}
+@media (orientation:landscape) and (max-height:540px){
+  #player{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);column-gap:24px;align-content:start}
+  #player>*{grid-column:2}
+  #player>.big{grid-column:1;grid-row:1/span 9;align-self:center;width:min(100%,56vh);margin:0 auto}
+  .ctrls{margin:0}.extra{margin-top:0}.sl{height:28px}.ptitle{margin-top:0}
+}
+/* الألواح والحوارات */
+.ov{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;opacity:0;visibility:hidden;transition:.25s}
+.ov.open{opacity:1;visibility:visible}
+.panel{width:100%;max-width:560px;max-height:82vh;display:flex;flex-direction:column;background:var(--surface);border-radius:24px 24px 0 0;padding:8px 16px calc(16px + var(--sb));transform:translateY(30px);transition:.25s}
+.ov.open .panel{transform:none}
+.grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:4px auto 10px;flex:none}
+.panel h3{margin:0 0 8px;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dlg h3,#scanOv h3{white-space:normal;line-height:1.7}
+.pbody{overflow-y:auto}
+#dlg{align-items:center;padding:20px}
+#dlg .panel{border-radius:22px;padding:20px}
+#dlg input[type=text]{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);margin:8px 0 14px;outline:0}
+.acts{display:flex;gap:10px;justify-content:flex-end}
+.menu button,.opt{display:flex;align-items:center;gap:14px;width:100%;padding:13px 6px;text-align:start;border-radius:12px}
+.menu button:active,.opt:active{background:var(--surface2)}
+.menu .danger{color:var(--danger)}
+.opt{justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chip{padding:8px 14px;border-radius:999px;background:var(--surface2);font-size:14px}
+.chip.on{background:var(--accent);color:#fff}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:4px 0 8px}
+.chips.scroll::-webkit-scrollbar{display:none}
+.chips.scroll .chip{flex:none}
+.band{display:grid;grid-template-columns:54px 1fr 44px;align-items:center;gap:8px;margin:2px 0;font-size:13px;color:var(--muted)}
+.band b{color:var(--text);font-weight:500;direction:ltr;text-align:end}
+.sw{position:relative;width:48px;height:28px;flex:none}
+.sw input{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;z-index:1}
+.sw i{position:absolute;inset:0;border-radius:28px;background:var(--line);transition:.2s}
+.sw i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+i{background:var(--accent)}
+.sw input:checked+i::after{inset-inline-start:23px}
+.note{color:var(--muted);font-size:13px;line-height:1.8;background:var(--surface2);padding:10px 12px;border-radius:12px;margin:8px 0}
+.note.warn{color:var(--text);border:1px solid var(--accent)}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kv span:first-child{color:var(--muted)}.kv span:last-child{word-break:break-all;text-align:end}
+.toast{position:fixed;inset-inline:20px;bottom:calc(var(--mini) + 30px + var(--sb));z-index:60;margin:auto;max-width:420px;background:var(--text);color:var(--bg);padding:12px 16px;border-radius:14px;font-size:14px;text-align:center;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+.hide{display:none!important}
+/* صفحات كاملة: إدارة الملفات + لوحة الإدارة */
+.page{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;background:var(--bg);transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);visibility:hidden;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))}
+.page.open{transform:none;visibility:visible}
+.phead{display:flex;align-items:center;gap:4px;padding:2px 0}
+.phead h2{flex:1;margin:0;font-size:18px}
+.pscroll{flex:1;overflow-y:auto;padding-bottom:calc(20px + var(--sb));-webkit-overflow-scrolling:touch}
+.tools{display:flex;gap:8px;flex-wrap:wrap;padding:6px 0}
+.tools.nw{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.tools.nw::-webkit-scrollbar{display:none}
+.tools .search{flex:1 1 170px}
+.tools select{flex:1 1 100px;max-width:none}
+.mrow{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 64px}
+.mrow:active{background:var(--surface2)}
+.ck{width:24px;height:24px;border:2px solid var(--muted);border-radius:7px;flex:none;display:inline-flex;align-items:center;justify-content:center;color:#fff}
+.ck .ic{width:18px;height:18px}
+.ck.on{background:var(--accent);border-color:var(--accent)}
+.selbar{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:8px 0 calc(8px + var(--sb));border-top:1px solid var(--line);background:var(--bg)}
+.selbar::-webkit-scrollbar{display:none}
+.selbar span{flex:none;font-size:13px;color:var(--muted);padding-inline:4px}
+.field{display:block;margin:10px 0}
+.field>span{display:block;color:var(--muted);font-size:13px;margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;max-width:none;height:auto;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);outline:0}
+.field textarea{min-height:76px;resize:vertical}
+.pbar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:12px 0}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(270deg,var(--accent),var(--accent2));transition:width .15s}
+.badge{flex:none;font-size:11.5px;padding:3px 9px;border-radius:999px;background:var(--surface2);color:var(--muted)}
+.badge.ok{background:color-mix(in srgb,#22c55e 22%,transparent);color:#22c55e}
+
+.big{--pu:0;box-shadow:var(--shadow),0 0 calc(var(--pu)*46px) calc(var(--pu)*9px) color-mix(in srgb,var(--accent) 55%,transparent)}
+.mini.playing .eqb{display:flex}
+.mini .eqb{padding:10px}
+.newb{font-size:10.5px;padding:2px 7px;border-radius:999px;background:var(--accent);color:#fff;margin-inline-start:6px;vertical-align:middle;font-weight:500}
+.tab .dot{display:inline-block;min-width:18px;height:18px;line-height:18px;padding:0 5px;border-radius:9px;background:var(--danger);color:#fff;font-size:11px;margin-inline-start:6px;text-align:center}
+.vhint{color:var(--muted);font-size:12px;text-align:center;margin:-2px 0 4px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"></path></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M5 6h2v12H5zM17 6v12l-8.5-6z"></path></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M17 6h2v12h-2zM7 6v12l8.5-6z"></path></symbol>
+<symbol id="i-rew" viewBox="0 0 24 24"><path d="M5.5 6v12l8.5-6zM14 6v12l8.5-6z"></path></symbol>
+<symbol id="i-fwd" viewBox="0 0 24 24"><path d="M18.5 6v12L10 12zM10 6v12L1.5 12z"></path></symbol>
+<symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"></path></symbol>
+<symbol id="i-repeat" viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"></path></symbol>
+<symbol id="i-repeat1" viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4zM13 15V9h-1l-2 1v1h1.5v4H13z"></path></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"></path></symbol>
+<symbol id="i-heartf" viewBox="0 0 24 24"><path style="fill:#ff4d6d" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"></path></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path d="M12 8a2 2 0 100-4 2 2 0 000 4zm0 2a2 2 0 100 4 2 2 0 000-4zm0 6a2 2 0 100 4 2 2 0 000-4z"></path></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.488.488 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"></path></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 109 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 01-4.4 2.26 5.403 5.403 0 01-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"></path></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zM2 13h2v-2H2v2zm18 0h2v-2h-2v2zM11 2v2h2V2h-2zm0 18v2h2v-2h-2zM5.99 4.58L4.58 5.99l1.41 1.41 1.41-1.41-1.41-1.41zm12.37 12.37l-1.41 1.41 1.41 1.41 1.41-1.41-1.41-1.41zm1.41-10.96l-1.41-1.41-1.41 1.41 1.41 1.41 1.41-1.41zM7.4 17.01l-1.41-1.41-1.41 1.41 1.41 1.41 1.41-1.41z"></path></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6z"></path></symbol>
+<symbol id="i-eq" viewBox="0 0 24 24"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"></path></symbol>
+<symbol id="i-timer" viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0012 4c-4.97 0-9 4.03-9 9s4.02 9 9 9a8.994 8.994 0 007.03-14.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"></path></symbol>
+<symbol id="i-queue" viewBox="0 0 24 24"><path d="M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z"></path></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"></path></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"></path></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"></path></symbol>
+<symbol id="i-folderplus" viewBox="0 0 24 24"><path d="M20 6h-8l-2-2H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-1 8h-3v3h-2v-3h-3v-2h3V9h2v3h3v2z"></path></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"></path></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"></path></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"></path></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 000-1.41l-2.34-2.34a.996.996 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"></path></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"></path></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M19.35 10.04A7.49 7.49 0 0012 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 000 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"></path></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"></path></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"></path></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"></path></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"></path></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2z"></path></symbol>
+</defs></svg>
+
+<div id="app">
+  <header class="hdr">
+    <h1>تطبيق الشيخ عزالدين كشة</h1>
+    <button class="ib" id="btnTheme" aria-label="تبديل الوضع"></button>
+    <button class="ib" id="btnSet" aria-label="الإعدادات"></button>
+  </header>
+  <div class="toolbar">
+    <label class="search"><span id="icSearch"></span><input id="q" type="search" placeholder="ابحث بعنوان المحاضرة أو القارئ" autocomplete="off"></label>
+    <select id="sort" aria-label="الترتيب">
+      <option value="added">الأحدث</option>
+      <option value="name">الاسم</option>
+      <option value="duration">المدة</option>
+    </select>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="content"></main>
+</div>
+
+<div class="mini" id="mini">
+  <div class="cv" id="miniCv"></div>
+  <div class="meta" id="miniMeta"><div class="t" id="miniT"></div><div class="s" id="miniS"></div></div>
+  <button class="ib" id="miniPrev" aria-label="السابق"></button>
+  <button class="pbtn" id="miniPlay" aria-label="تشغيل/إيقاف"></button>
+  <button class="ib" id="miniNext" aria-label="التالي"></button>
+  <div class="prog"><i id="miniProg"></i></div>
+</div>
+
+<section id="player" aria-label="شاشة التشغيل">
+  <div class="ptop">
+    <button class="ib" id="pClose" aria-label="إغلاق"></button>
+    <span>قيد التشغيل</span>
+    <button class="ib" id="pMenu" aria-label="المزيد"></button>
+  </div>
+  <div class="big" id="pCover"></div>
+  <canvas id="viz"></canvas>
+  <div class="ptitle">
+    <div class="meta"><div class="t" id="pT"></div><div class="s" id="pS"></div></div>
+    <button class="ib" id="pFav" aria-label="المفضلة"></button>
+  </div>
+  <div class="pstat hide" id="pStat"><span id="pStatT"></span><button class="btn sm ghost hide" id="pRetry">إعادة المحاولة</button></div>
+  <div class="seek">
+    <div class="sl" id="seek" role="slider" tabindex="0" aria-label="شريط التقدم" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="sl-fill"></i><b class="sl-thumb"></b></div>
+    <div class="times"><span id="tEl">0:00</span><span id="tRem">-0:00</span></div>
+  </div>
+  <div class="ctrls">
+    <button class="ib" id="bShuf" aria-label="عشوائي"></button>
+    <button class="ib" id="bPrev" aria-label="السابق"></button>
+    <button class="pbtn xl" id="bPlay" aria-label="تشغيل/إيقاف"></button>
+    <button class="ib" id="bNext" aria-label="التالي"></button>
+    <button class="ib" id="bRep" aria-label="تكرار"></button>
+  </div>
+  <div class="extra">
+    <button class="ib" id="bRew" aria-label="ترجيع 10 ثوانٍ"></button>
+    <button class="ib" id="bEq" aria-label="المعادل"></button>
+    <button class="ib" id="bSleep" aria-label="مؤقت النوم"></button>
+    <button class="ib" id="bQueue" aria-label="قائمة الانتظار"></button>
+    <button class="ib" id="bFwd" aria-label="تقديم 10 ثوانٍ"></button>
+  </div>
+  <div class="vol"><span id="icVol"></span><div class="sl" id="vol" role="slider" tabindex="0" aria-label="مستوى الصوت" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i class="sl-fill"></i><b class="sl-thumb"></b></div></div>
+</section>
+
+
+<div class="ov" id="sheet"><div class="panel"><div class="grab"></div><h3 id="sheetTitle"></h3><div class="pbody" id="sheetBody"></div></div></div>
+<div class="ov" id="dlg"><div class="panel"><div id="dlgBody"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<audio id="audio" preload="metadata"></audio>
+<audio id="audioR" preload="none"></audio>
+<audio id="audioF" crossorigin="anonymous" preload="none"></audio>
+<script>
+(()=>{'use strict';
+/* ==========================================================================
+   رابط الكتالوج الذي تنشره لوحة الإدارة على GitHub Pages
+   (انسخه من لوحة الإدارة: تبويب «الإعداد» ← «نسخ رابط الكتالوج»)
+   ========================================================================== */
+/* >>> غيّر هذا الرابط إلى رابط الكتالوج في مستودعك الجديد:
+   https://اسم-الحساب.github.io/اسم-المستودع/data/catalog.json
+   (يظهر الرابط الجاهز في لوحة الإدارة: تبويب «الإعداد» ← «نسخ رابط الكتالوج») */
+const CATALOG_URL = "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/catalog.json";
+
+/* ============ أدوات عامة ============ */
+const $=s=>document.querySelector(s);
+const ESCM={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>ESCM[c]);
+const ico=(n,c='')=>`<svg class="ic ${c}" aria-hidden="true"><use href="#i-${n}"></use></svg>`;
+const fmt=s=>{if(!isFinite(s)||s<0)s=0;s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+const fmtSize=b=>{b=b||0;return b>=1073741824?(b/1073741824).toFixed(2)+' GB':b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB'};
+const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const hue=id=>parseInt(String(id).slice(0,4),16)%360||200;
+const extOf=n=>{const m=/\.([a-z0-9]+)$/i.exec(n||'');return m?m[1].toLowerCase():''};
+const UNK='غير معروف';
+const EXT=/\.(mp3|wav|m4a|aac|ogg|oga|opus|flac)$/i;
+const FORMATS=['mp3','wav','m4a','aac','ogg','opus','flac'];
+const MIMES={mp3:'audio/mpeg',wav:'audio/wav',m4a:'audio/mp4',aac:'audio/aac',ogg:'audio/ogg',oga:'audio/ogg',opus:'audio/ogg',flac:'audio/flac'};
+let toastT;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3000)}
+/* عنصران صوتيان: المحلي يمر عبر المعالج الصوتي (معادل/جهير)، والمنشور يُبث مباشرة دون معالجة
+   حتى لا يتعطل التشغيل إذا لم تُفعَّل ترويسات CORS على مساحة التخزين */
+const aLoc=$('#audio'),aRem=$('#audioR'),aFx=$('#audioF');let audio=aLoc;
+
+const DEF={theme:'dark',viz:true,volume:1,repeat:'off',shuffle:false,sort:'added',eqOn:true,preset:'flat',gains:[0,0,0,0,0],bass:0,virt:0,vizStyle:'bars',live:true};
+const S={set:Object.assign({},DEF,lsGet('sada.set',{})),q:'',tab:'online',detail:null,limit:300,items:[]};
+const saveSet=()=>lsSet('sada.set',S.set);
+const Lib={fav:new Set(lsGet('sada.fav',[])),pls:lsGet('sada.pls',[])};
+const saveFav=()=>lsSet('sada.fav',[...Lib.fav]);
+const savePls=()=>lsSet('sada.pls',Lib.pls);
+/* المحتوى المنشور عبر الإنترنت (منفصل عن المكتبة المحلية) */
+const Remote={map:new Map(),list:[],state:'idle',err:'',time:0,cat:'all',busy:false,freshIds:new Set(),newN:0,sig:''};
+const getT=id=>Remote.map.get(id);
+function refreshAll(){render()}
+
+/* ============ الطبقات (زر الرجوع في أندرويد) ============
+   نُبقي مدخلًا واحدًا في سجل المتصفح ما دامت هناك أي طبقة مفتوحة، وهذا يمنع تعارض الفتح والإغلاق السريع. */
+const layers=[];let ignorePop=0,hist=0;
+function pushSentinel(){try{history.pushState({sada:1},'');hist=1}catch(e){}}
+function showLayer(el){
+  if(layers.includes(el))return;layers.push(el);el.classList.add('open');
+  if(!hist&&!ignorePop)pushSentinel();
+  if(el.id==='player')setTimeout(vizCheck,50);
+}
+function hideLayer(el){
+  const i=layers.indexOf(el);if(i<0)return;
+  layers.splice(i,1);el.classList.remove('open');
+  if(el._close){const f=el._close;el._close=null;f()}
+  if(!layers.length&&hist){hist=0;ignorePop++;try{history.back()}catch(e){ignorePop--}}
+  if(el.id==='player')vizCheck();
+}
+window.addEventListener('popstate',()=>{
+  if(ignorePop>0){ignorePop--;if(layers.length&&!hist)pushSentinel();return}
+  hist=0;
+  const el=layers.pop();
+  if(el){el.classList.remove('open');if(el._close){const f=el._close;el._close=null;f()}
+    if(el.id==='player')vizCheck();if(el.id==='dlg'&&dlgResolve){dlgResolve(null);dlgResolve=null}}
+  if(layers.length)pushSentinel();
+});
+/* طبقات افتراضية (التبويب الحالي / صفحة التفاصيل) لتدخل في تسلسل زر الرجوع: كل ضغطة رجوع تغلق الطبقة العليا فقط */
+const NOCL={add(){},remove(){}};
+const VL={};
+function vpush(key,close){if(VL[key]&&layers.includes(VL[key]))return;const o={id:'v-'+key,classList:NOCL,_close:close};VL[key]=o;showLayer(o)}
+function vdrop(key){const o=VL[key];if(o&&layers.includes(o)){o._close=null;hideLayer(o)}}
+const sheet=$('#sheet'),dlg=$('#dlg');
+function openSheet(title,html,mount){
+  $('#sheetTitle').textContent=title;const b=$('#sheetBody');b.innerHTML=html;b.onclick=null;showLayer(sheet);if(mount)mount(b);
+}
+sheet.addEventListener('click',e=>{if(e.target===sheet)hideLayer(sheet)});
+let dlgResolve=null;
+function askText(title,val){return new Promise(res=>{
+  $('#dlgBody').innerHTML=`<h3>${esc(title)}</h3><input type="text" id="dlgIn" maxlength="80" value="${esc(val||'')}"><div class="acts"><button class="btn ghost" data-r="0">إلغاء</button><button class="btn" data-r="1">حفظ</button></div>`;
+  dlgResolve=res;showLayer(dlg);setTimeout(()=>{const i=$('#dlgIn');i&&i.focus()},200);
+  $('#dlgBody').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const v=$('#dlgIn').value.trim();dlgResolve=null;hideLayer(dlg);res(b.dataset.r==='1'&&v?v:null)};
+})}
+function askConfirm(msg,label){return new Promise(res=>{
+  $('#dlgBody').innerHTML=`<h3>${esc(msg)}</h3><div class="acts" style="margin-top:16px"><button class="btn ghost" data-r="0">إلغاء</button><button class="btn danger" data-r="1">${esc(label||'تأكيد')}</button></div>`;
+  dlgResolve=res;showLayer(dlg);
+  $('#dlgBody').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;dlgResolve=null;hideLayer(dlg);res(b.dataset.r==='1')};
+})}
+dlg.addEventListener('click',e=>{if(e.target===dlg){if(dlgResolve){dlgResolve(null);dlgResolve=null}hideLayer(dlg)}});
+/* ============ محرك الصوت: المعالجة (معادل / جهير / محيطي) ============ */
+const FX={ok:null,ctx:null,n:{}};
+const FREQS=[60,230,910,3600,14000];
+const PRESETS={flat:['عادي',[0,0,0,0,0]],bass:['Bass',[7,5,1,0,-1]],treble:['Treble',[-2,-1,0,4,6]],rock:['Rock',[5,3,-1,3,5]],jazz:['Jazz',[3,2,-2,2,4]],classical:['Classical',[5,3,-1,3,4]],pop:['Pop',[-1,2,4,2,-1]]};
+function attachSrc(el){
+  if(!FX.ok)return false;if(el._src)return true;
+  try{el._src=FX.ctx.createMediaElementSource(el);el._src.connect(FX.n.pre);el.volume=1;return true}catch(e){return false}
+}
+function ensureFX(){
+  if(FX.ok!==null)return FX.ok;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw 0;
+    const c=new AC(),n=FX.n;
+    n.pre=c.createGain();
+    const types=['lowshelf','peaking','peaking','peaking','highshelf'];
+    n.bands=FREQS.map((f,i)=>{const b=c.createBiquadFilter();b.type=types[i];b.frequency.value=f;b.Q.value=1;b.gain.value=0;return b});
+    n.bass=c.createBiquadFilter();n.bass.type='lowshelf';n.bass.frequency.value=110;n.bass.gain.value=0;
+    const sp=c.createChannelSplitter(2),mg=c.createChannelMerger(2),mid=c.createGain(),side=c.createGain(),neg=c.createGain();
+    const g=v=>{const x=c.createGain();x.gain.value=v;return x};
+    const lm=g(.5),rm=g(.5),ls=g(.5),rs=g(-.5);neg.gain.value=-1;n.side=side;
+    sp.connect(lm,0);sp.connect(ls,0);sp.connect(rm,1);sp.connect(rs,1);
+    lm.connect(mid);rm.connect(mid);ls.connect(side);rs.connect(side);
+    mid.connect(mg,0,0);side.connect(mg,0,0);mid.connect(mg,0,1);side.connect(neg);neg.connect(mg,0,1);
+    n.lim=c.createDynamicsCompressor();n.lim.threshold.value=-4;n.lim.knee.value=6;n.lim.ratio.value=12;n.lim.attack.value=.003;n.lim.release.value=.2;
+    n.vol=c.createGain();n.an=c.createAnalyser();n.an.fftSize=256;n.an.smoothingTimeConstant=.8;
+    let node=n.pre;[...n.bands,n.bass].forEach(x=>{node.connect(x);node=x});
+    node.connect(sp);mg.connect(n.lim);n.lim.connect(n.vol);n.lim.connect(n.an);n.vol.connect(c.destination);
+    n.vol.gain.value=S.set.volume;
+    FX.ctx=c;FX.ok=true;attachSrc(aLoc);applyFX();
+  }catch(e){FX.ok=false}
+  return FX.ok;
+}
+function applyFX(){
+  if(!FX.ok)return;const n=FX.n,t=FX.ctx.currentTime,s=S.set;
+  const gains=s.eqOn?s.gains:[0,0,0,0,0],bass=s.bass/100*12;
+  n.bands.forEach((b,i)=>b.gain.setTargetAtTime(gains[i],t,.05));
+  n.bass.gain.setTargetAtTime(bass,t,.05);
+  n.side.gain.setTargetAtTime(1+s.virt/100*1.8,t,.05);
+  const boost=Math.max(0,...gains)+bass;
+  n.pre.gain.setTargetAtTime(Math.pow(10,-(boost*.6)/20),t,.05);
+}
+function setVol(v){const c=Math.max(0,Math.min(1,v));aRem.volume=c;
+  if(FX.ok){FX.n.vol.gain.setTargetAtTime(c,FX.ctx.currentTime,.02);aLoc.volume=1;aFx.volume=aFx._src?1:c}
+  else{aLoc.volume=c;aFx.volume=c}}
+/* مصادر الإنترنت التي لا تسمح بـ CORS تُشغَّل بعنصر عادي (دون معالجة) ويُرسم لها طيف تقديري */
+const NC=new Set(lsGet('sada.nocors',[]));
+const hostOf=u=>{try{return new URL(u).host}catch(e){return ''}};
+
+/* ============ المشغل ============ */
+const P={cur:null,queue:[],base:[],qi:-1,playing:false,err:0,counted:false,intent:false,net:'ok',netMsg:''};
+let lastSave=0;
+const shuffleArr=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const dur=()=>{const d=audio.duration;if(isFinite(d)&&d>0)return d;const t=getT(P.cur);return t&&t.duration||0};
+function buildQueue(startId){
+  const ids=P.base.slice();
+  if(S.set.shuffle){const rest=ids.filter(x=>x!==startId);P.queue=(startId?[startId]:[]).concat(shuffleArr(rest))}else P.queue=ids;
+  P.qi=Math.max(0,P.queue.indexOf(startId));
+}
+async function start(id,ids){P.base=ids.slice();buildQueue(id);P.err=0;await load(id,{autoplay:true})}
+async function load(id,o={}){
+  const t=getT(id);if(!t)return false;
+  const src=t.url;
+  const canFx=!!(window.AudioContext||window.webkitAudioContext);
+  const el=(o.plain||t.fxFailed||NC.has(hostOf(src))||!canFx)?aRem:aFx;
+  if(el!==audio){try{audio.pause()}catch(e){}audio.removeAttribute('src');audio.load();audio=el}
+  setVol(S.set.volume);el.preload='metadata';setNet('loading');
+  audio.src=src;P.cur=id;P.counted=false;audio.load();
+  if(o.startAt>0)audio.addEventListener('loadedmetadata',()=>{try{audio.currentTime=Math.min(o.startAt,(audio.duration||o.startAt)-1)}catch(e){}},{once:true});
+  updateNow();
+  if(o.autoplay)await play();
+  return true;
+}
+async function play(){
+  if(!P.cur){const first=sortedAll()[0];if(first)return start(first.id,sortedAll().map(t=>t.id));toast('لا يوجد محتوى منشور بعد');return}
+  P.intent=true;ensureFX();if(audio===aFx)attachSrc(aFx);setVol(S.set.volume);
+  try{if(FX.ctx&&FX.ctx.state!=='running')await FX.ctx.resume()}catch(e){}
+  try{await audio.play()}catch(e){if(e&&e.name==='NotAllowedError')toast('اضغط تشغيل مرة أخرى');else if(e&&e.name!=='AbortError')onError()}
+}
+function pause(){P.intent=false;audio.pause()}
+function toggle(){audio.paused?play():pause()}
+function step(dir,auto){
+  const n=P.queue.length;if(!n)return;
+  if(auto&&S.set.repeat==='one'){audio.currentTime=0;play();return}
+  let i=P.qi+dir;
+  if(i>=n||i<0){
+    if(auto&&dir>0&&S.set.repeat==='off'){audio.pause();audio.currentTime=0;P.intent=false;return}
+    i=(i+n)%n;
+  }
+  P.qi=i;load(P.queue[i],{autoplay:true});
+}
+const next=()=>step(1,false),prev=()=>{if(audio.currentTime>3){audio.currentTime=0}else step(-1,false)};
+function onError(){
+  const t=getT(P.cur);
+  if(t&&t.remote&&audio===aFx&&!t.fxFailed){t.fxFailed=true;const pos=audio.currentTime||0;load(P.cur,{autoplay:P.intent,startAt:pos,plain:true});return}
+  if(t&&t.remote){setNet('error',navigator.onLine?'تعذر تشغيل المقطع عبر الإنترنت (تحقق من الاتصال أو من رابط الملف)':'انقطع الاتصال بالإنترنت');P.playing=false;updateNow();return}
+  if(t){t.bad=true;toast('تعذر تشغيل: '+t.title)}
+  P.err++;render();
+  if(P.intent&&P.err<P.queue.length&&P.queue.length>1)step(1,false);else{P.playing=false;updateNow()}
+}
+async function retryPlay(){const pos=audio.currentTime||0;P.err=0;await load(P.cur,{autoplay:true,startAt:pos})}
+function seekTo(s){try{audio.currentTime=Math.max(0,Math.min(dur()||s,s))}catch(e){}}
+function insertAfter(id,where){
+  if(!P.queue.length){start(id,[id]);return}
+  P.queue=P.queue.filter(x=>x!==id);const ci=P.queue.indexOf(P.cur);
+  if(where==='next')P.queue.splice(ci+1,0,id);else P.queue.push(id);
+  P.qi=P.queue.indexOf(P.cur);P.base=P.base.filter(x=>x!==id);P.base.push(id);
+  toast(where==='next'?'سيُشغَّل بعد الحالي':'أُضيف إلى قائمة الانتظار');
+}
+function saveLast(){if(!P.cur)return;lsSet('sada.last',{id:P.cur,pos:audio.currentTime||0,base:P.base,queue:P.queue})}
+
+/* حالة الاتصال أثناء تشغيل الملفات المنشورة */
+function setNet(s,m){P.net=s;P.netMsg=m||'';drawStat()}
+function drawStat(){
+  const t=getT(P.cur),show=!!(t&&t.remote&&(P.net==='loading'||P.net==='error'));
+  const el=$('#pStat');el.classList.toggle('hide',!show);
+  const txt=P.net==='loading'?'جارٍ التحميل…':P.netMsg;
+  if(show){$('#pStatT').textContent=txt;$('#pRetry').classList.toggle('hide',P.net!=='error')}
+  if(t&&t.remote&&show)$('#miniS').textContent=txt;
+}
+[aLoc,aRem,aFx].forEach(el=>{const on=(ev,fn)=>el.addEventListener(ev,e=>{if(el===audio)fn(e)});
+on('loadstart',()=>{const t=getT(P.cur);if(t&&t.remote)setNet('loading')});
+on('waiting',()=>{const t=getT(P.cur);if(t&&t.remote)setNet(navigator.onLine?'loading':'error',navigator.onLine?'':'انقطع الاتصال بالإنترنت')});
+on('stalled',()=>{const t=getT(P.cur);if(t&&t.remote&&!navigator.onLine)setNet('error','انقطع الاتصال بالإنترنت')});
+on('canplay',()=>{if(P.net!=='ok')setNet('ok');updateNow()});
+on('play',()=>{P.playing=true;const t=getT(P.cur);if(t)t.lastPlayed=Date.now();updateNow();vizCheck();progStart()});
+on('pause',()=>{P.playing=false;updateNow();saveLast()});
+on('ended',()=>{if(sleep.eot){sleepClear();pause();return}step(1,true)});
+on('error',()=>{if(audio.getAttribute('src'))onError()});
+on('playing',()=>{P.err=0;setNet('ok');const t=getT(P.cur);if(t&&t.bad){t.bad=false}
+  if(t&&t.remote&&t.fxFailed&&audio===aRem){const h=hostOf(t.url);if(h&&!NC.has(h)){NC.add(h);lsSet('sada.nocors',[...NC])}}});
+on('loadedmetadata',()=>{const t=getT(P.cur);if(t&&isFinite(audio.duration)&&audio.duration>0)t.duration=audio.duration;tick()});
+on('timeupdate',()=>{
+  tick();
+  const t=getT(P.cur);
+  if(t&&!P.counted&&audio.currentTime>=Math.min(10,(dur()||20)/2)){P.counted=true;t.plays=(t.plays||0)+1}
+  const now=Date.now();if(now-lastSave>5000){lastSave=now;saveLast()}
+  if('mediaSession' in navigator&&navigator.mediaSession.setPositionState&&isFinite(audio.duration)&&audio.duration>0){try{navigator.mediaSession.setPositionState({duration:audio.duration,playbackRate:1,position:Math.min(audio.currentTime,audio.duration)})}catch(e){}}
+});
+});
+window.addEventListener('offline',()=>toast('لا يوجد اتصال بالإنترنت'));
+window.addEventListener('online',()=>{
+  if(remoteOK())loadRemote(false);
+  const t=getT(P.cur);if(t&&t.remote&&P.net==='error'&&P.intent){toast('عاد الاتصال، جارٍ إعادة المحاولة');retryPlay()}
+});
+/* ============ Media Session (إشعارات / سماعات / شاشة القفل — حسب دعم البيئة) ============ */
+function setupMediaSession(){
+  if(!('mediaSession' in navigator))return;
+  const ms=navigator.mediaSession;
+  const h=(a,f)=>{try{ms.setActionHandler(a,f)}catch(e){}};
+  h('play',play);h('pause',pause);h('previoustrack',prev);h('nexttrack',next);
+  h('seekbackward',()=>seekTo(audio.currentTime-10));h('seekforward',()=>seekTo(audio.currentTime+10));
+  h('seekto',d=>{if(d&&typeof d.seekTime==='number')seekTo(d.seekTime)});
+  h('stop',pause);
+}
+function updateMediaMeta(){
+  if(!('mediaSession' in navigator)||!window.MediaMetadata)return;
+  const t=getT(P.cur);if(!t)return;
+  try{navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:t.artist||'',album:t.album||'',artwork:t.cover?[{src:t.cover,sizes:'256x256',type:'image/jpeg'}]:[]})}catch(e){}
+}
+
+/* ============ مؤقت النوم ============ */
+const sleep={end:0,eot:false,timer:null};
+function sleepClear(){sleep.end=0;sleep.eot=false;clearInterval(sleep.timer);sleep.timer=null;$('#bSleep').classList.remove('on')}
+function sleepSet(min){
+  sleepClear();
+  if(min==='eot'){sleep.eot=true}
+  else{sleep.end=Date.now()+min*60000;sleep.timer=setInterval(()=>{if(Date.now()>=sleep.end){sleepClear();fadeOut()}},1000)}
+  $('#bSleep').classList.add('on');
+}
+function fadeOut(){
+  const v=S.set.volume;let i=0;
+  const id=setInterval(()=>{i++;setVol(v*(1-i/20));if(i>=20){clearInterval(id);pause();setVol(v);toast('تم إيقاف التشغيل (مؤقت النوم)')}},150);
+}
+
+/* ============ المرئيات ============ */
+const cv=$('#viz'),cx=cv.getContext('2d'),pcov=$('#pCover');
+let vizRun=false,vizId=0,vizData=null,vizPu=0,vizCol={a:'#7c5cff',b:'#22d3ee'};
+const SPEC=new Float32Array(64);
+const VSTY=[['bars','أعمدة'],['wave','موجة'],['mirror','متناظر'],['dots','نقاط']];
+/* طيف حقيقي عند إمكان تمرير الصوت في المحلل (ملفات الجهاز أو مصادر تسمح بـ CORS)، وإلا طيف تقديري متحرك حتى يظهر التأثير لكل صوت */
+const realOK=()=>!!(FX.ok&&(audio===aLoc||(audio===aFx&&aFx._src)));
+function vizColors(){const cs=getComputedStyle(document.documentElement);vizCol.a=cs.getPropertyValue('--accent').trim()||'#7c5cff';vizCol.b=cs.getPropertyValue('--accent2').trim()||'#22d3ee'}
+function vizCheck(){
+  const want=S.set.viz&&P.playing&&!document.hidden&&$('#player').classList.contains('open');
+  cv.style.display=S.set.viz?'block':'none';
+  if(want&&!vizRun){vizRun=true;sizeViz();const id=++vizId;requestAnimationFrame(()=>vizLoop(id))}
+  if(!want){vizRun=false;vizPu=0;pcov.style.setProperty('--pu','0')}
+}
+function sizeViz(){const r=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==w*r||cv.height!==h*r){cv.width=w*r;cv.height=h*r}vizColors()}
+function spectrum(n){
+  const out=SPEC;
+  if(realOK()){
+    const an=FX.n.an;if(!vizData||vizData.length!==an.frequencyBinCount)vizData=new Uint8Array(an.frequencyBinCount);
+    an.getByteFrequencyData(vizData);const L=vizData.length*.7;
+    for(let i=0;i<n;i++){const lo=Math.floor(Math.pow(i/n,1.5)*L),hi=Math.max(lo+1,Math.floor(Math.pow((i+1)/n,1.5)*L));let m=0;for(let j=lo;j<hi;j++)if(vizData[j]>m)m=vizData[j];out[i]=Math.min(1,m/255*1.12)}
+    return true;
+  }
+  const t=performance.now()/1000,k=audio.readyState<3?.25:1;
+  for(let i=0;i<n;i++){
+    const base=.5+.5*Math.sin(t*(2.1+i*.37)+i*1.7),w=.5+.5*Math.sin(t*1.3+i*.21),beat=Math.pow(.5+.5*Math.sin(t*6.2),3),f=1-i/n;
+    const tg=((.12+.5*base*w)*(1-i/n*.5)+beat*.28*f)*k;
+    out[i]+=(tg-out[i])*.25;
+  }
+  return false;
+}
+function vizLoop(id){
+  if(!vizRun||id!==vizId)return;
+  const st=S.set.vizStyle||'bars',N=st==='wave'?48:32,W=cv.width,H=cv.height,r=window.devicePixelRatio||1;
+  spectrum(N);cx.clearRect(0,0,W,H);
+  const g=cx.createLinearGradient(0,0,W,0);g.addColorStop(0,vizCol.b);g.addColorStop(1,vizCol.a);cx.fillStyle=g;cx.strokeStyle=g;
+  const px=i=>W-(i+.5)*W/N,bw=W/N;
+  if(st==='wave'){
+    cx.beginPath();cx.moveTo(W,H);
+    for(let i=0;i<N;i++){const x=px(i),y=H-Math.max(2,SPEC[i]*H*.95);if(i===0)cx.lineTo(x,y);else{const xp=px(i-1),yp=H-Math.max(2,SPEC[i-1]*H*.95);cx.quadraticCurveTo(xp,yp,(x+xp)/2,(y+yp)/2)}}
+    cx.lineTo(0,H);cx.closePath();cx.globalAlpha=.35;cx.fill();cx.globalAlpha=1;cx.lineWidth=2*r;cx.stroke();
+  }else if(st==='dots'){
+    for(let i=0;i<N;i++){const v=SPEC[i],y=H-4*r-v*(H-10*r);cx.globalAlpha=.3+v*.7;cx.beginPath();cx.arc(px(i),y,Math.max(2,bw*.22),0,6.2832);cx.fill();cx.globalAlpha=.18;cx.fillRect(px(i)-1*r,y,2*r,H-y)}
+    cx.globalAlpha=1;
+  }else{
+    for(let i=0;i<N;i++){const v=SPEC[i],h=Math.max(3,v*H),x=W-(i+1)*bw,y=st==='mirror'?(H-h)/2:H-h;
+      cx.globalAlpha=.4+v*.6;cx.beginPath();cx.roundRect?cx.roundRect(x+2,y,bw-4,h,3):cx.rect(x+2,y,bw-4,h);cx.fill()}
+    cx.globalAlpha=1;
+  }
+  const bass=(SPEC[0]+SPEC[1]+SPEC[2])/3;vizPu+=(bass-vizPu)*.3;
+  pcov.style.setProperty('--pu',(vizPu*vizPu*1.2).toFixed(3));
+  requestAnimationFrame(()=>vizLoop(id));
+}
+cv.addEventListener('click',()=>{const i=VSTY.findIndex(x=>x[0]===(S.set.vizStyle||'bars'));const n=VSTY[(i+1)%VSTY.length];S.set.vizStyle=n[0];saveSet();toast('شكل المرئيات: '+n[1])});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveLast();else{updateNow();tick();progStart();if(remoteOK()&&navigator.onLine&&S.set.live)loadRemote('auto')}vizCheck()});
+window.addEventListener('pagehide',saveLast);
+
+/* ============ مزامنة شريط التقدم مع الصوت (حلقة رسم سلسة أثناء التشغيل) ============ */
+let seeking=false,seekP=0,raf=0,lastEl='',lastRem='';
+function setSlider(el,p){
+  p=Math.max(0,Math.min(1,p||0));const pc=(p*100).toFixed(2)+'%';
+  el.firstElementChild.style.width=pc;el.lastElementChild.style.insetInlineStart=pc;
+  el.setAttribute('aria-valuenow',Math.round(p*100));
+}
+function makeSlider(el,o){
+  let act=false;
+  const rtl=()=>getComputedStyle(el).direction==='rtl';
+  const frac=e=>{const r=el.getBoundingClientRect();let f=(e.clientX-r.left)/Math.max(1,r.width);if(rtl())f=1-f;return Math.max(0,Math.min(1,f))};
+  el.addEventListener('pointerdown',e=>{act=true;el.classList.add('drag');try{el.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();o.input(frac(e))});
+  el.addEventListener('pointermove',e=>{if(act)o.input(frac(e))});
+  el.addEventListener('pointerup',e=>{if(!act)return;act=false;el.classList.remove('drag');o.commit(frac(e))});
+  el.addEventListener('pointercancel',()=>{if(!act)return;act=false;el.classList.remove('drag');o.cancel&&o.cancel()});
+  el.addEventListener('keydown',e=>{
+    let d=0;if(e.key==='ArrowRight')d=rtl()?-1:1;else if(e.key==='ArrowLeft')d=rtl()?1:-1;else if(e.key==='ArrowUp')d=1;else if(e.key==='ArrowDown')d=-1;
+    if(d){e.preventDefault();o.step(d)}
+  });
+}
+function tick(){
+  const d=dur(),c=audio.currentTime||0,p=d?Math.min(1,c/d):0;
+  $('#miniProg').style.width=(p*100).toFixed(2)+'%';
+  if($('#player').classList.contains('open')){
+    const shown=seeking?seekP:p,cur=seeking?seekP*d:c;
+    setSlider($('#seek'),shown);
+    const a=fmt(cur),b='-'+fmt(Math.max(0,d-cur));
+    if(a!==lastEl){lastEl=a;$('#tEl').textContent=a}
+    if(b!==lastRem){lastRem=b;$('#tRem').textContent=b}
+  }
+}
+function progLoop(){raf=0;if(!P.playing||document.hidden)return;tick();raf=requestAnimationFrame(progLoop)}
+function progStart(){if(!raf&&P.playing&&!document.hidden)raf=requestAnimationFrame(progLoop)}
+
+/* ============ عرض المكتبة ============ */
+const TABS=[['online','الصوتيات'],['fav','المفضلة'],['pls','القوائم']];
+const CATS=[['quran','القرآن الكريم'],['lectures','المحاضرات'],['anasheed','الأناشيد'],['lessons','الدروس'],['audiobooks','الكتب الصوتية'],['other','أخرى']];
+const catLabel=k=>(CATS.find(c=>c[0]===k)||['',k||'أخرى'])[1];
+function sortFn(){const s=S.set.sort;return s==='name'?(a,b)=>a.title.localeCompare(b.title,'ar'):s==='duration'?(a,b)=>(b.duration||0)-(a.duration||0):(a,b)=>b.added-a.added}
+const sortedAll=()=>[...Remote.list].sort(sortFn());
+function coverHTML(t){return t&&t.cover?`<img src="${esc(t.cover)}" alt="" loading="lazy">`:`<div class="ph" style="--h:${hue(t?t.id:'0')}">${ico('music')}</div>`}
+function getView(){
+  const q=S.q.trim().toLowerCase();
+  const match=t=>!q||[t.title,t.artist,t.album,t.desc].some(x=>x&&String(x).toLowerCase().includes(q));
+  const d=S.detail,sf=sortFn();
+  if(d&&d.kind==='pl'){
+    const p=Lib.pls.find(x=>x.id===d.key);if(!p){vdrop('det');S.detail=null;return getView()}
+    return {type:'tracks',title:p.name,items:p.ids.map(getT).filter(Boolean).filter(match),pl:p,back:true};
+  }
+  switch(S.tab){
+    case 'fav':return {type:'tracks',items:[...Lib.fav].map(getT).filter(Boolean).filter(match).sort(sf)};
+    case 'pls':return {type:'pls',items:Lib.pls.filter(p=>!q||p.name.toLowerCase().includes(q))};
+    default:return {type:'tracks',online:true,items:Remote.list.filter(t=>(Remote.cat==='all'||t.cat===Remote.cat)&&match(t)).sort((a,b)=>((b.featured?1:0)-(a.featured?1:0))||sf(a,b))};
+  }
+}
+function row(t){
+  const fav=Lib.fav.has(t.id),on=P.cur===t.id;
+  return `<div class="row${on?' on':''}${t.bad?' bad':''}" data-id="${esc(t.id)}"><div class="cv">${coverHTML(t)}<i class="eqb"><b></b><b></b><b></b></i></div><div class="meta"><div class="t">${t.featured?'★ ':''}${esc(t.title)}${Remote.freshIds.has(t.id)?'<span class="newb">جديد</span>':''}</div><div class="s">${esc(t.artist||'فنان غير معروف')}${t.remote?' • '+esc(catLabel(t.cat)):''} • ${fmt(t.duration)}</div></div><button class="ib" data-act="fav" aria-label="مفضلة">${ico(fav?'heartf':'heart')}</button><button class="ib" data-act="menu" aria-label="خيارات">${ico('more')}</button></div>`;
+}
+function emptyHTML(){
+  if(S.q)return `<div class="empty">${ico('search')}<p>لا توجد نتائج مطابقة لبحثك.</p></div>`;
+  const m={fav:'لم تضف أي مقطع إلى المفضلة بعد.'};
+  return `<div class="empty">${ico('music')}<p>${m[S.tab]||'لا يوجد شيء هنا.'}</p></div>`;
+}
+function onlineHead(){
+  let st='';
+  if(Remote.busy)st=Remote.list.length?'جارٍ تحديث المحتوى…':'جارٍ تحميل المحتوى…';
+  else if(Remote.state==='error')st='تعذر التحميل';
+  else if(Remote.state==='stale')st='تعذر التحديث — يُعرض آخر محتوى محفوظ';
+  else if(Remote.time)st='آخر تحديث: '+new Date(Remote.time).toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'});
+  const chips=[['all','الكل']].concat(CATS).map(([k,n])=>`<button class="chip${Remote.cat===k?' on':''}" data-cat="${k}">${n}</button>`).join('');
+  return `<div class="chips scroll">${chips}</div><div class="bar2"><span>${esc(st)}</span><button class="btn sm ghost" data-act="rload"${Remote.busy?' disabled':''}>${ico('refresh')} تحديث المحتوى</button></div>`;
+}
+function onlineEmpty(){
+  if(!remoteOK())return `<div class="empty">${ico('cloud')}<p>لم يُضبط رابط الكتالوج بعد.<br>افتح ملف التطبيق وغيّر <b>CATALOG_URL</b> في أعلى الكود إلى رابط مستودعك.</p></div>`;
+  if(Remote.busy)return `<div class="empty">${ico('cloud')}<p>جارٍ تحميل المحتوى…</p></div>`;
+  if(Remote.state==='error')return `<div class="empty">${ico('cloud')}<p>${esc(Remote.err||'تعذر تحميل المحتوى')}</p><button class="btn" data-act="rload">إعادة المحاولة</button></div>`;
+  if(S.q||Remote.cat!=='all')return `<div class="empty">${ico('search')}<p>لا توجد نتائج في هذا التصنيف أو لهذا البحث.</p></div>`;
+  return `<div class="empty">${ico('cloud')}<p>لا يوجد محتوى منشور حاليًا.</p></div>`;
+}
+function render(){
+  const v=getView(),c=$('#content'),keep=c.scrollTop;let h='';S.items=v.items&&v.type==='tracks'?v.items:[];
+  if(v.back)h+=`<div class="dhead"><button class="ib" data-act="back" aria-label="رجوع">${ico('back')}</button><h2>${esc(v.title)}</h2>${v.pl?`<button class="ib" data-act="plren" aria-label="إعادة تسمية">${ico('edit')}</button><button class="ib" data-act="pldel" aria-label="حذف القائمة">${ico('trash')}</button>`:''}</div>`;
+  if(v.online&&remoteOK())h+=onlineHead();
+  if(v.type==='tracks'){
+    if(!v.items.length)h+=v.online?onlineEmpty():v.pl&&!S.q?`<div class="empty">${ico('queue')}<p>القائمة فارغة. أضف مقاطع من قائمة الخيارات ⋮ لأي مقطع.</p></div>`:emptyHTML();
+    else{
+      const tot=v.items.reduce((a,t)=>a+(t.duration||0),0);
+      h+=`<div class="bar2"><span>${v.items.length} مقطع • ${fmt(tot)}</span><div style="display:flex;gap:6px"><button class="btn sm" data-act="playall">${ico('play')} تشغيل الكل</button></div></div><div class="list${P.playing?' is-playing':''}" id="list">${v.items.slice(0,S.limit).map(row).join('')}</div>`;
+      if(v.items.length>S.limit)h+=`<button class="more" data-act="more">عرض المزيد (${v.items.length-S.limit})</button>`;
+    }
+  }else if(v.type==='pls'){
+    h+=`<div class="card" data-act="newpl"><div class="cv"><div class="ph" style="--h:260">${ico('plus')}</div></div><div class="meta"><div class="t">قائمة تشغيل جديدة</div></div></div>`;
+    h+=v.items.map(p=>`<div class="card" data-act="open" data-kind="pl" data-key="${esc(p.id)}"><div class="cv"><div class="ph" style="--h:${hue(p.id.slice(-4))}">${ico('queue')}</div></div><div class="meta"><div class="t">${esc(p.name)}</div><div class="s">${p.ids.filter(i=>getT(i)).length} مقطع</div></div></div>`).join('');
+  }
+  c.innerHTML=h;c.scrollTop=keep;
+}
+function renderTabs(){$('#tabs').innerHTML=TABS.map(([k,n])=>`<button class="tab${S.tab===k&&!S.detail?' on':''}" data-tab="${k}">${n}${k==='online'&&Remote.newN>0&&S.tab!=='online'?`<span class="dot">${Remote.newN}</span>`:''}</button>`).join('')}
+
+/* ============ تحديث واجهة التشغيل (بدون إعادة بناء القائمة) ============ */
+function updateNow(){
+  const t=getT(P.cur);
+  $('#mini').classList.toggle('show',!!t);$('#mini').classList.toggle('playing',!!P.playing);
+  document.documentElement.style.setProperty('--mini',t?'70px':'0px');
+  const pi=ico(P.playing?'pause':'play');
+  $('#miniPlay').innerHTML=pi;$('#bPlay').innerHTML=pi;
+  $('#bRep').innerHTML=ico(S.set.repeat==='one'?'repeat1':'repeat');$('#bRep').classList.toggle('on',S.set.repeat!=='off');
+  $('#bShuf').classList.toggle('on',S.set.shuffle);
+  $('#pCover').classList.toggle('paused',!P.playing);
+  if(t){
+    $('#miniCv').innerHTML=coverHTML(t)+'<i class="eqb"><b></b><b></b><b></b></i>';$('#miniT').textContent=t.title;$('#miniS').textContent=t.artist||'فنان غير معروف';
+    $('#pCover').innerHTML=coverHTML(t);$('#pT').textContent=t.title;$('#pS').textContent=(t.artist||'فنان غير معروف')+(t.album?' • '+t.album:'');
+    $('#pFav').innerHTML=ico(Lib.fav.has(t.id)?'heartf':'heart');
+  }
+  const l=$('#list');if(l){l.classList.toggle('is-playing',P.playing);l.querySelectorAll('.row').forEach(r=>r.classList.toggle('on',r.dataset.id===P.cur))}
+  updateMediaMeta();drawStat();tick();vizCheck();
+}
+/* ============ القوائم والمفضلة ============ */
+function toggleFav(id){Lib.fav.has(id)?Lib.fav.delete(id):Lib.fav.add(id);saveFav();if(S.tab==='fav'&&!S.detail)render();else{const r=document.querySelector(`.row[data-id="${CSS.escape(id)}"] [data-act=fav]`);if(r)r.innerHTML=ico(Lib.fav.has(id)?'heartf':'heart')}updateNow()}
+async function newPlaylist(){const n=await askText('اسم قائمة التشغيل','');if(!n)return null;const p={id:uid(),name:n,ids:[]};Lib.pls.push(p);savePls();render();return p}
+function openPlaylistPicker(ids){
+  ids=[].concat(ids);
+  const html=`<div class="menu"><button data-p="new">${ico('plus')} قائمة جديدة</button>${Lib.pls.map(p=>`<button data-p="${esc(p.id)}">${ico('queue')} ${esc(p.name)} <small style="color:var(--muted);margin-inline-start:auto">${ids.length===1&&p.ids.includes(ids[0])?'✓':''}</small></button>`).join('')}</div>`;
+  openSheet('إضافة إلى قائمة تشغيل',html,b=>{b.onclick=async e=>{
+    const x=e.target.closest('[data-p]');if(!x)return;let p;
+    hideLayer(sheet);
+    if(x.dataset.p==='new')p=await newPlaylist();else p=Lib.pls.find(q=>q.id===x.dataset.p);
+    if(!p)return;
+    const add=ids.filter(i=>!p.ids.includes(i));
+    if(!add.length){toast('المقاطع موجودة في القائمة')}else{p.ids.push(...add);savePls();toast(`تمت إضافة ${add.length} إلى «${p.name}»`);refreshAll()}
+  }});
+}
+function openTrackMenu(id){
+  const t=getT(id);if(!t)return;const inPl=S.detail&&S.detail.kind==='pl';
+  openSheet(t.title,`<div class="menu">
+    <button data-m="next">${ico('queue')} تشغيل بعد الحالي</button>
+    <button data-m="queue">${ico('plus')} إضافة إلى قائمة الانتظار</button>
+    <button data-m="fav">${ico(Lib.fav.has(id)?'heartf':'heart')} ${Lib.fav.has(id)?'إزالة من المفضلة':'إضافة إلى المفضلة'}</button>
+    <button data-m="pl">${ico('queue')} إضافة إلى قائمة تشغيل</button>
+    ${inPl?`<button data-m="rmpl">${ico('close')} إزالة من هذه القائمة</button>`:''}
+    <button data-m="info">${ico('info')} معلومات الملف</button>
+    </div>`,b=>{b.onclick=async e=>{
+    const x=e.target.closest('[data-m]');if(!x)return;const m=x.dataset.m;
+    if(m==='next'||m==='queue'){hideLayer(sheet);insertAfter(id,m)}
+    else if(m==='fav'){hideLayer(sheet);toggleFav(id)}
+    else if(m==='pl'){hideLayer(sheet);openPlaylistPicker(id)}
+    else if(m==='rmpl'){const p=Lib.pls.find(q=>q.id===S.detail.key);if(p){p.ids=p.ids.filter(i=>i!==id);savePls()}hideLayer(sheet);render()}
+    else if(m==='info'){hideLayer(sheet);openInfo(id)}
+  }});
+}
+function openInfo(id){
+  const t=getT(id);if(!t)return;
+  const kv=(a,b)=>`<div class="kv"><span>${a}</span><span>${esc(b)}</span></div>`;
+  openSheet('معلومات المقطع',kv('العنوان',t.title)+kv('القارئ / المحاضر',t.artist||UNK)+kv('التصنيف',catLabel(t.cat))+(t.desc?kv('الوصف',t.desc):'')+kv('المدة',fmt(t.duration))+kv('الحجم',t.size?fmtSize(t.size):'—')+kv('المصدر','منشور عبر الإنترنت (بث مباشر)'));
+}
+
+/* ============ الشاشات المنبثقة: المعادل، النوم، الانتظار، الإضافة، الإعدادات ============ */
+function openEQ(){
+  ensureFX();const s=S.set;
+  const bands=FREQS.map((f,i)=>`<div class="band"><span>${f>=1000?(f/1000)+'k':f} Hz</span><input type="range" min="-12" max="12" step="1" value="${s.gains[i]}" data-b="${i}"><b>${s.gains[i]} dB</b></div>`).join('');
+  openSheet('المعادل الصوتي',`
+    ${FX.ok?'':`<div class="note">المعالجة الصوتية (Web Audio) غير متاحة في هذه البيئة، لذلك لن تعمل عناصر التحكم هنا.</div>`}${audio===aRem&&(getT(P.cur)||{}).remote?`<div class="note">مصدر هذا المقطع لا يسمح بالمعالجة الصوتية، لذلك لا تُطبَّق عليه إعدادات المعادل (تعمل على بقية المقاطع).</div>`:''}
+    <label class="opt"><span>تفعيل المعادل</span><span class="sw"><input type="checkbox" id="eqOn" ${s.eqOn?'checked':''}><i></i></span></label>
+    <div class="chips">${Object.entries(PRESETS).map(([k,v])=>`<button class="chip${s.preset===k?' on':''}" data-pre="${k}">${v[0]}</button>`).join('')}</div>
+    ${bands}
+    <div class="band"><span>Bass</span><input type="range" min="0" max="100" value="${s.bass}" id="bassR"><b>${s.bass}%</b></div>
+    <div class="band"><span>محيطي</span><input type="range" min="0" max="100" value="${s.virt}" id="virtR"><b>${s.virt}%</b></div>
+    <div class="acts" style="margin-top:12px"><button class="btn ghost" id="eqReset">إعادة الضبط</button></div>`,b=>{
+    const lab=(el,t)=>{el.parentElement.querySelector('b').textContent=t};
+    const sync=()=>{b.querySelectorAll('[data-b]').forEach(r=>{r.value=s.gains[r.dataset.b];lab(r,s.gains[r.dataset.b]+' dB')});b.querySelectorAll('[data-pre]').forEach(c=>c.classList.toggle('on',c.dataset.pre===s.preset))};
+    b.addEventListener('input',e=>{const el=e.target;
+      if(el.dataset.b!==undefined){s.gains[el.dataset.b]=+el.value;s.preset='custom';lab(el,el.value+' dB');b.querySelectorAll('[data-pre]').forEach(c=>c.classList.remove('on'))}
+      else if(el.id==='bassR'){s.bass=+el.value;lab(el,el.value+'%')}
+      else if(el.id==='virtR'){s.virt=+el.value;lab(el,el.value+'%')}
+      else if(el.id==='eqOn'){s.eqOn=el.checked}
+      saveSet();applyFX();
+    });
+    b.addEventListener('click',e=>{
+      const c=e.target.closest('[data-pre]');if(c){s.preset=c.dataset.pre;s.gains=PRESETS[s.preset][1].slice();saveSet();applyFX();sync()}
+      if(e.target.closest('#eqReset')){s.preset='flat';s.gains=[0,0,0,0,0];s.bass=0;s.virt=0;saveSet();applyFX();sync();$('#bassR').value=0;lab($('#bassR'),'0%');$('#virtR').value=0;lab($('#virtR'),'0%')}
+    });
+  });
+}
+function openSleep(){
+  const left=sleep.end?Math.ceil((sleep.end-Date.now())/60000):0;
+  const opts=[5,10,15,30,45,60].map(m=>`<button class="opt" data-s="${m}">${m} دقيقة</button>`).join('');
+  openSheet('مؤقت النوم',`${sleep.end?`<div class="note">سيتوقف التشغيل بعد نحو ${left} دقيقة.</div>`:sleep.eot?`<div class="note">سيتوقف التشغيل بعد نهاية المقطع الحالي.</div>`:''}${opts}<button class="opt" data-s="eot">بعد نهاية المقطع الحالي</button>${(sleep.end||sleep.eot)?`<button class="opt" data-s="off" style="color:var(--danger)">إلغاء المؤقت</button>`:''}`,b=>{b.onclick=e=>{
+    const x=e.target.closest('[data-s]');if(!x)return;const v=x.dataset.s;hideLayer(sheet);
+    if(v==='off'){sleepClear();toast('تم إلغاء المؤقت')}else{sleepSet(v==='eot'?'eot':+v);toast(v==='eot'?'سيتوقف بعد المقطع الحالي':'تم ضبط المؤقت: '+v+' دقيقة')}
+  }});
+}
+function openQueue(){
+  if(!P.queue.length){toast('قائمة الانتظار فارغة');return}
+  openSheet('قائمة الانتظار ('+P.queue.length+')',`<div class="list">${P.queue.map((id,i)=>{const t=getT(id);return t?`<div class="row${i===P.qi?' on':''}" data-i="${i}"><div class="cv">${coverHTML(t)}</div><div class="meta"><div class="t">${esc(t.title)}</div><div class="s">${esc(t.artist||'فنان غير معروف')} • ${fmt(t.duration)}</div></div></div>`:''}).join('')}</div>`,b=>{
+    b.onclick=e=>{const r=e.target.closest('[data-i]');if(!r)return;P.qi=+r.dataset.i;hideLayer(sheet);load(P.queue[P.qi],{autoplay:true})};
+    const on=b.querySelector('.row.on');on&&on.scrollIntoView({block:'center'});
+  });
+}
+function openSettings(){
+  const s=S.set;
+  openSheet('الإعدادات',`
+    <label class="opt"><span>الوضع الليلي</span><span class="sw"><input type="checkbox" data-k="theme" ${s.theme==='dark'?'checked':''}><i></i></span></label>
+    <label class="opt"><span>المرئيات المتحركة أثناء التشغيل</span><span class="sw"><input type="checkbox" data-k="viz" ${s.viz?'checked':''}><i></i></span></label>
+    <div class="vhint">شكل المرئيات (ويمكنك لمس الرسم في شاشة التشغيل لتبديله)</div>
+    <div class="chips">${VSTY.map(([k,n])=>`<button class="chip${(s.vizStyle||'bars')===k?' on':''}" data-vs="${k}">${n}</button>`).join('')}</div>
+    <label class="opt"><span>التحديث التلقائي للمحتوى المنشور<br><small style="color:var(--muted)">يظهر ما يُنشر من الإدارة فورًا دون الخروج من التطبيق</small></span><span class="sw"><input type="checkbox" data-k="live" ${s.live!==false?'checked':''}><i></i></span></label>
+    <div class="menu">
+      <button data-x="remote">${ico('cloud')} تحديث المحتوى المنشور (الإنترنت)</button>
+    </div>
+    <div class="note">المعالج الصوتي: ${FX.ok===true?'يعمل (معادل / Bass / محيطي)':FX.ok===false?'غير مدعوم في هذه البيئة':'يبدأ مع أول تشغيل'}<br>المحتوى المنشور: ${remoteOK()?'مُعدّ':'غير مُعدّ'}</div>`,b=>{
+    b.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;
+      if(k==='theme'){s.theme=e.target.checked?'dark':'light';applyTheme()}else{s[k]=e.target.checked;if(k==='viz')vizCheck()}
+      saveSet()});
+    b.addEventListener('click',e=>{const vs=e.target.closest('[data-vs]');if(vs){s.vizStyle=vs.dataset.vs;saveSet();b.querySelectorAll('[data-vs]').forEach(c=>c.classList.toggle('on',c===vs));return}
+      const x=e.target.closest('[data-x]');if(!x)return;hideLayer(sheet);
+      if(x.dataset.x==='remote'){NC.clear();lsSet('sada.nocors',[]);remoteOK()?loadRemote(true):toast('رابط الكتالوج غير مضبوط')}});
+  });
+}
+function applyTheme(){
+  document.documentElement.dataset.theme=S.set.theme;setTimeout(vizColors,0);
+  $('#themeColor').content=S.set.theme==='dark'?'#0e1014':'#f5f6fa';
+  $('#btnTheme').innerHTML=ico(S.set.theme==='dark'?'sun':'moon');
+}
+
+/* ============ المحتوى المنشور عبر الإنترنت (GitHub Pages) ============
+   يُقرأ الكتالوج من ملف catalog.json الذي تنشره لوحة الإدارة،
+   ولا يُعرض إلا ما نشرته اللوحة (published=true). لا توجد بيانات تجريبية ولا روابط وهمية. */
+const remoteOK=()=>!!CATALOG_URL&&!/YOUR-USERNAME|YOUR-REPO/.test(CATALOG_URL);
+const okUrl=u=>typeof u==='string'&&/^https:\/\//i.test(u);
+function friendly(e){
+  const m=(e&&e.message)||String(e);
+  if(e&&e.name==='AbortError')return 'انتهت مهلة الاتصال بالخادم';
+  if((e&&e.name==='TypeError')||!navigator.onLine)return 'تعذر الاتصال بالخادم. تحقق من الإنترنت';
+  return m;
+}
+const rtrack=r=>({id:'r:'+r.id,rid:r.id,remote:true,title:r.title||'بدون عنوان',artist:r.artist||'',album:catLabel(r.category),cat:r.category||'other',desc:r.description||'',
+  cover:okUrl(r.coverUrl)?r.coverUrl:null,url:r.audioUrl,duration:+r.duration||0,size:+r.size||0,type:r.mime||'',folder:'',added:+r.createdAt||Date.parse(r.createdAt)||0,plays:0,lastPlayed:0,upd:+r.updatedAt||0,featured:!!r.featured});
+const remoteSig=()=>Remote.list.map(t=>t.id+':'+t.upd+':'+(t.featured?1:0)).join('|');
+function setCatalog(rows){
+  const old=Remote.map;
+  Remote.list=rows.filter(r=>r.published!==false&&okUrl(r.audioUrl)).map(rtrack);
+  Remote.list.forEach(t=>{const o=old.get(t.id);if(o&&o.fxFailed)t.fxFailed=true});
+  Remote.map=new Map(Remote.list.map(t=>[t.id,t]));
+  /* إن أُخفي المقطع الجاري تشغيله أثناء الاستماع يبقى شريط التشغيل سليمًا */
+  const cur=P&&P.cur&&old.get(P.cur);if(cur&&!Remote.map.has(cur.id))Remote.map.set(cur.id,cur);
+}
+async function loadRemote(manual){
+  const auto=manual==='auto';
+  if(!remoteOK()){Remote.state='nocfg';if(manual&&!auto)toast('رابط الكتالوج غير مضبوط');return}
+  if(Remote.busy)return;
+  if(!navigator.onLine){if(auto)return;Remote.err='لا يوجد اتصال بالإنترنت';Remote.state=Remote.list.length?'stale':'error';if(manual)toast(Remote.err);if(S.tab==='online')render();return}
+  Remote.busy=true;if(!auto&&S.tab==='online'&&!S.detail)render();
+  const ctrl=new AbortController(),to=setTimeout(()=>ctrl.abort(),20000);
+  let changed=!auto;
+  try{
+    const r=await fetch(CATALOG_URL+'?t='+Date.now(),{cache:'no-store',signal:ctrl.signal});
+    if(!r.ok)throw new Error(r.status===404?'لم يُعثر على الكتالوج. تأكد من نشر GitHub Pages ومن رابط الكتالوج':'خطأ من الخادم ('+r.status+')');
+    const j=await r.json();
+    const rows=(Array.isArray(j)?j:(j.items||[])).filter(x=>x&&x.published!==false);
+    const prev=new Set(Remote.list.map(t=>t.id));
+    setCatalog(rows);
+    const sig=remoteSig();if(sig!==Remote.sig)changed=true;Remote.sig=sig;
+    const fresh=Remote.list.filter(t=>!prev.has(t.id));
+    if(prev.size&&fresh.length){
+      fresh.forEach(t=>Remote.freshIds.add(t.id));if(S.tab!=='online')Remote.newN+=fresh.length;
+      toast(fresh.length===1?'أُضيف الآن: '+fresh[0].title:'أُضيف الآن '+fresh.length+' مقاطع جديدة');renderTabs();
+    }
+    Remote.time=Date.now();Remote.state='ok';Remote.err='';
+    try{const js=JSON.stringify({time:Remote.time,rows});if(js.length<4000000)localStorage.setItem('sada.remote',js)}catch(e){}
+    if(manual&&!auto)toast('تم تحديث المحتوى المنشور ('+Remote.list.length+')');
+  }catch(e){
+    if(!auto){Remote.err=friendly(e);Remote.state=Remote.list.length?'stale':'error';if(manual)toast(Remote.err)}
+  }finally{
+    clearTimeout(to);Remote.busy=false;
+    if(changed&&(S.tab==='online'||S.tab==='fav'||S.tab==='pls'||S.detail))render();
+  }
+}
+/* تحديث تلقائي: كل 20 ثانية أثناء فتح التطبيق، وعند العودة إليه، وعند وصول إشعار من لوحة الإدارة */
+let pollT=0;
+function pollLoop(){clearTimeout(pollT);pollT=setTimeout(async()=>{if(S.set.live&&!document.hidden&&navigator.onLine&&remoteOK())await loadRemote('auto');pollLoop()},20000)}
+try{const bc=new BroadcastChannel('sada-sync');bc.onmessage=e=>{if(e.data&&e.data.t==='catalog')loadRemote('auto')}}catch(e){}
+window.addEventListener('storage',e=>{if(e.key==='sada.ping')loadRemote('auto')});
+
+/* ============ ربط الأحداث ============ */
+function bind(){
+  $('#btnSet').innerHTML=ico('settings');$('#icSearch').innerHTML=ico('search');
+  $('#pClose').innerHTML=ico('down');$('#pMenu').innerHTML=ico('more');
+  $('#miniPrev').innerHTML=ico('prev');$('#miniNext').innerHTML=ico('next');$('#bPrev').innerHTML=ico('prev','lg');$('#bNext').innerHTML=ico('next','lg');
+  $('#bShuf').innerHTML=ico('shuffle');$('#bRew').innerHTML=ico('rew');$('#bFwd').innerHTML=ico('fwd');$('#bEq').innerHTML=ico('eq');$('#bSleep').innerHTML=ico('timer');$('#bQueue').innerHTML=ico('queue');$('#icVol').innerHTML=ico('vol');
+  $('#sort').value=S.set.sort;
+  $('#btnTheme').onclick=()=>{S.set.theme=S.set.theme==='dark'?'light':'dark';saveSet();applyTheme()};
+  $('#btnSet').onclick=openSettings;
+  $('#q').oninput=e=>{S.q=e.target.value;S.limit=300;render()};
+  $('#sort').onchange=e=>{S.set.sort=e.target.value;saveSet();render()};
+  $('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;S.tab=b.dataset.tab;S.detail=null;vdrop('det');
+    if(S.tab==='online')vdrop('tab');else vpush('tab',()=>{S.tab='online';S.detail=null;vdrop('det');S.limit=300;renderTabs();render();$('#content').scrollTop=0});
+    if(S.tab==='online')Remote.newN=0;
+    S.limit=300;renderTabs();render();$('#content').scrollTop=0;
+    if(S.tab==='online'&&remoteOK())loadRemote(Remote.time?'auto':false)};
+  $('#content').onclick=async e=>{
+    const cat=e.target.closest('[data-cat]');if(cat){Remote.cat=cat.dataset.cat;S.limit=300;render();return}
+    const a=e.target.closest('[data-act]'),r=e.target.closest('.row');
+    if(a){const act=a.dataset.act,id=r&&r.dataset.id;
+      if(act==='fav')toggleFav(id);
+      else if(act==='menu')openTrackMenu(id);
+      else if(act==='back'){vdrop('det');S.detail=null;S.limit=300;renderTabs();render()}
+      else if(act==='playall'){if(S.items.length)start(S.items[0].id,S.items.map(t=>t.id))}
+      else if(act==='more'){S.limit+=300;render()}
+      else if(act==='rload')loadRemote(true);
+      else if(act==='newpl')newPlaylist();
+      else if(act==='open'){S.detail={kind:a.dataset.kind,key:a.dataset.key};vpush('det',()=>{S.detail=null;S.limit=300;renderTabs();render()});S.limit=300;renderTabs();render();$('#content').scrollTop=0}
+      else if(act==='plren'){const p=Lib.pls.find(x=>x.id===S.detail.key);const n=p&&await askText('اسم القائمة',p.name);if(n){p.name=n;savePls();render()}}
+      else if(act==='pldel'){const p=Lib.pls.find(x=>x.id===S.detail.key);if(p&&await askConfirm('حذف قائمة «'+p.name+'»؟ (المقاطع نفسها لن تُحذف)','حذف')){Lib.pls=Lib.pls.filter(x=>x!==p);savePls();vdrop('det');S.detail=null;renderTabs();render()}}
+    }else if(r){start(r.dataset.id,S.items.map(t=>t.id))}
+  };
+
+  // الشريط المصغر وشاشة التشغيل
+  $('#miniMeta').onclick=$('#miniCv').onclick=()=>{showLayer($('#player'));sizeViz();lastEl=lastRem='';tick()};
+  $('#miniPlay').onclick=toggle;$('#bPlay').onclick=toggle;
+  $('#miniPrev').onclick=prev;$('#bPrev').onclick=prev;$('#miniNext').onclick=next;$('#bNext').onclick=next;
+  $('#pClose').onclick=()=>hideLayer($('#player'));
+  $('#bRew').onclick=()=>seekTo(audio.currentTime-10);$('#bFwd').onclick=()=>seekTo(audio.currentTime+10);
+  $('#bEq').onclick=openEQ;$('#bSleep').onclick=openSleep;$('#bQueue').onclick=openQueue;
+  $('#pFav').onclick=()=>P.cur&&toggleFav(P.cur);
+  $('#pMenu').onclick=()=>P.cur&&openTrackMenu(P.cur);
+  $('#pRetry').onclick=retryPlay;
+  $('#bShuf').onclick=()=>{S.set.shuffle=!S.set.shuffle;saveSet();if(P.cur&&P.base.length)buildQueue(P.cur);updateNow();toast(S.set.shuffle?'التشغيل العشوائي: مفعّل':'التشغيل العشوائي: متوقف')};
+  $('#bRep').onclick=()=>{const m={off:'all',all:'one',one:'off'};S.set.repeat=m[S.set.repeat];saveSet();updateNow();toast({off:'التكرار: متوقف',all:'تكرار القائمة',one:'تكرار مقطع واحد'}[S.set.repeat])};
+  makeSlider($('#seek'),{
+    input:f=>{seeking=true;seekP=f;tick()},
+    commit:f=>{seekTo(f*dur());seeking=false;tick()},
+    cancel:()=>{seeking=false;tick()},
+    step:d=>seekTo(audio.currentTime+d*5)
+  });
+  const vs=$('#vol'),vset=v=>{S.set.volume=Math.max(0,Math.min(1,v));setVol(S.set.volume);setSlider(vs,S.set.volume)};
+  makeSlider(vs,{input:vset,commit:f=>{vset(f);saveSet()},step:d=>{vset(S.set.volume+d*.05);saveSet()}});
+  setSlider(vs,S.set.volume);
+  window.addEventListener('resize',()=>{sizeViz();tick()});
+  window.addEventListener('orientationchange',()=>setTimeout(()=>{sizeViz();tick()},200));
+  window.addEventListener('keydown',e=>{if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;if(e.code==='Space'){e.preventDefault();toggle()}});
+}
+
+/* ============ الإقلاع ============ */
+async function init(){
+  applyTheme();bind();renderTabs();setupMediaSession();
+  if(!S.set.volume&&S.set.volume!==0)S.set.volume=1;aLoc.volume=S.set.volume;aRem.volume=S.set.volume;
+  aFx.volume=S.set.volume;
+  Remote.state=remoteOK()?'idle':'nocfg';
+  const rc=lsGet('sada.remote',null);
+  if(remoteOK()&&rc&&Array.isArray(rc.rows)){setCatalog(rc.rows);Remote.time=rc.time||0;Remote.state='ok';Remote.sig=remoteSig()}
+  render();
+  const last=lsGet('sada.last',null);
+  if(last&&last.id&&getT(last.id)){
+    P.base=(last.base||[]).filter(i=>getT(i));P.queue=(last.queue||[]).filter(i=>getT(i));
+    if(!P.queue.length){P.base=[last.id];P.queue=[last.id]}
+    P.qi=Math.max(0,P.queue.indexOf(last.id));
+    await load(last.id,{autoplay:false,startAt:last.pos||0});
+  }
+  updateNow();
+  if(remoteOK()&&navigator.onLine)loadRemote(false);
+  pollLoop();
+}
+init();
+})();
+</script>
+</body>
+</html>

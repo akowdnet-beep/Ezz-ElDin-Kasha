@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1014">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>إدارة تطبيق الشيخ عزالدين كشة</title>
+<style>
+:root{--bg:#0e1014;--surface:#171a21;--surface2:#1f232c;--text:#eef0f4;--muted:#8d95a6;--accent:#7c5cff;--accent2:#22d3ee;--danger:#ff5b6e;--ok:#22c55e;--line:#272c38;--shadow:0 10px 30px rgba(0,0,0,.45);--sb:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#f5f6fa;--surface:#fff;--surface2:#eceef5;--text:#14161c;--muted:#6a7285;--line:#e2e5ee;--shadow:0 10px 30px rgba(20,22,40,.15)}}
+:root[data-theme=light]{--bg:#f5f6fa;--surface:#fff;--surface2:#eceef5;--text:#14161c;--muted:#6a7285;--line:#e2e5ee;--shadow:0 10px 30px rgba(20,22,40,.15)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:system-ui,"Noto Sans Arabic","Noto Naskh Arabic",Tahoma,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;padding:0}
+.ic{width:22px;height:22px;fill:currentColor;flex:none}
+.wrap{max-width:920px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) calc(90px + var(--sb)) max(14px,env(safe-area-inset-left))}
+.hdr{display:flex;align-items:center;gap:8px;padding:6px 0 10px}
+.hdr h1{flex:1;min-width:0;margin:0;font-size:clamp(14px,4.4vw,20px);line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:800;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hdr small{color:var(--muted);font-size:12px;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr}
+.ib{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ib:active{background:var(--surface2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg,var(--accent),#5b8cff);color:#fff;border-radius:12px;padding:10px 16px;font-weight:600}
+.btn.sm{padding:7px 12px;font-size:13px}
+.btn.ghost{background:var(--surface2);color:var(--text)}
+.btn.danger{background:var(--danger);color:#fff}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:8px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--muted);font-size:14px}
+.tab.on{background:linear-gradient(135deg,var(--accent),#5b8cff);color:#fff;border-color:transparent}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.note{color:var(--muted);font-size:13px;line-height:1.9;background:var(--surface2);padding:10px 12px;border-radius:12px;margin:8px 0}
+.note.warn{color:var(--text);border:1px solid var(--accent)}
+.note.err{color:var(--text);border:1px solid var(--danger)}
+.field{display:block;margin:10px 0}
+.field>span{display:block;color:var(--muted);font-size:13px;margin-bottom:4px}
+.field input,.field select,.field textarea,.tools input,.tools select{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);outline:0}
+.field textarea{min-height:76px;resize:vertical}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tools input{flex:1 1 180px}.tools select{flex:1 1 110px;width:auto}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.stat{flex:1 1 90px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font-size:20px}.stat span{color:var(--muted);font-size:12px}
+.row{display:flex;align-items:center;gap:10px;padding:9px 6px;border-bottom:1px solid var(--line)}
+.row.sel{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.ck{width:24px;height:24px;border:2px solid var(--muted);border-radius:7px;flex:none;display:inline-flex;align-items:center;justify-content:center;color:#fff}
+.ck .ic{width:17px;height:17px}.ck.on{background:var(--accent);border-color:var(--accent)}
+.cv{width:48px;height:48px;border-radius:12px;overflow:hidden;flex:none;background:var(--surface2)}
+.cv img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,hsl(var(--h) 60% 48%),hsl(calc(var(--h) + 40) 65% 34%))}
+.meta{flex:1;min-width:0}
+.meta .t{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta .s{color:var(--muted);font-size:12.5px;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge{flex:none;font-size:11.5px;padding:3px 9px;border-radius:999px;background:var(--surface2);color:var(--muted)}
+.badge.ok{background:color-mix(in srgb,var(--ok) 22%,transparent);color:var(--ok)}
+.acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+.pbar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:6px 0;flex:1}
+.prow{display:flex;align-items:center;gap:10px}
+.pct{flex:none;min-width:44px;text-align:end;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;direction:ltr}
+.oall{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0;background:var(--surface2)}
+.oall .pbar{height:10px}.oall .note{margin:4px 0 0;background:none;padding:0}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(270deg,var(--accent),var(--accent2));transition:width .2s linear}
+.empty{text-align:center;color:var(--muted);padding:40px 16px;line-height:1.8}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px}
+.sw{position:relative;width:48px;height:28px;flex:none}
+.sw input{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;z-index:1}
+.sw i{position:absolute;inset:0;border-radius:28px;background:var(--line);transition:.2s}
+.sw i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+i{background:var(--accent)}
+.sw input:checked+i::after{inset-inline-start:23px}
+.qi{border:1px solid var(--line);border-radius:14px;padding:10px;margin:8px 0;background:var(--surface)}
+.qi .st{font-size:12.5px;color:var(--muted);margin-top:4px}
+.qi.fail .st,.qi.bad .st{color:var(--danger)}.qi.done .st{color:var(--ok)}
+.qi input{width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);outline:0;margin-top:6px}
+pre{direction:ltr;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto;font-size:12.5px;line-height:1.6;margin:8px 0;white-space:pre}
+ol.steps{padding-inline-start:20px;line-height:2;margin:6px 0}
+ol.steps li{margin-bottom:6px}
+code{direction:ltr;unicode-bidi:isolate;background:var(--surface2);padding:1px 6px;border-radius:6px;font-size:12.5px}
+.ov{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.ov.open{display:flex}
+.panel{width:100%;max-width:520px;max-height:88vh;overflow-y:auto;background:var(--surface);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.panel h3{margin:0 0 6px;font-size:17px;line-height:1.7}
+.player{position:fixed;inset-inline:10px;bottom:calc(10px + var(--sb));z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:8px 12px;display:none;align-items:center;gap:10px}
+.player.show{display:flex}
+.player audio{flex:1;min-width:0;height:36px}
+.toast{position:fixed;inset-inline:20px;bottom:calc(84px + var(--sb));z-index:60;margin:auto;max-width:440px;background:var(--text);color:var(--bg);padding:12px 16px;border-radius:14px;font-size:14px;text-align:center;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+.hide{display:none!important}
+.center{min-height:80vh;display:flex;flex-direction:column;justify-content:center}
+
+.wrap{padding-bottom:calc(150px + var(--sb))}
+.player{bottom:calc(76px + var(--sb))}
+.toast{bottom:calc(156px + var(--sb))}
+.bnav{position:fixed;inset-inline:0;bottom:0;z-index:30;display:flex;align-items:flex-end;background:color-mix(in srgb,var(--surface) 94%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + var(--sb))}
+.bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 4px;border-radius:12px;color:var(--muted);font-size:11.5px;position:relative;min-width:0}
+.bnav button.on{color:var(--accent);font-weight:700}
+.bnav button.on::before{content:"";position:absolute;top:-7px;width:26px;height:3px;border-radius:3px;background:var(--accent)}
+.bnav .ic{width:24px;height:24px}
+.bnav button.main{color:var(--text)}
+.bnav button.main .mi{width:50px;height:50px;margin-top:-26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accent),#5b8cff);color:#fff;box-shadow:0 6px 16px rgba(124,92,255,.45)}
+.bnav button.main.on::before{display:none}
+.pill{flex:none;font-size:11.5px;padding:4px 10px;border-radius:999px;background:var(--surface2);color:var(--muted);white-space:nowrap}
+.pill.wait{background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--accent)}
+.pill.ok{background:color-mix(in srgb,var(--ok) 22%,transparent);color:var(--ok)}
+.pill.slow{background:color-mix(in srgb,var(--danger) 20%,transparent);color:var(--danger)}
+.pill.hide{display:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--muted);font-size:13px}
+.chip.on{background:var(--accent);color:#fff;border-color:transparent}
+.seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:3px;margin-bottom:10px}
+.seg button{flex:1;padding:7px 4px;border-radius:9px;font-size:13px;color:var(--muted)}
+.seg button.on{background:var(--accent);color:#fff}
+#batch{position:sticky;top:0;z-index:6;background:var(--bg);padding:6px 0;margin:0 0 8px!important;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.sec{display:flex;align-items:center;justify-content:space-between;margin:14px 2px 8px}
+.sec h3{margin:0;font-size:15px}
+.sec button{color:var(--accent);font-size:13px}
+.cbar{display:grid;grid-template-columns:92px 1fr 34px;align-items:center;gap:8px;margin:7px 0;font-size:13px}
+.cbar .tr{height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.cbar .tr i{display:block;height:100%;border-radius:8px;background:linear-gradient(270deg,var(--accent),var(--accent2))}
+.cbar b{text-align:end;color:var(--muted);font-weight:500}
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 4px}
+.qa button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:13px}
+.qa .ic{width:26px;height:26px;color:var(--accent)}
+.act{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.act span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.act span:last-child{color:var(--muted);flex:none;font-size:12px}
+details.card summary{cursor:pointer;font-weight:700;list-style:none}
+details.card summary::-webkit-details-marker{display:none}
+details.card[open] summary{margin-bottom:8px}
+.menu button{display:flex;align-items:center;gap:12px;width:100%;padding:12px 6px;text-align:start;border-radius:12px}
+.menu button:active{background:var(--surface2)}
+.star{color:var(--muted)}.star.on{color:#f5b301}
+.ov textarea.big{width:100%;min-height:160px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);direction:ltr;font-size:12px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"></path></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6z"></path></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 000-1.41l-2.34-2.34a.996.996 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"></path></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"></path></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"></path></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2z"></path></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"></path></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"></path></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"></path></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"></path></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"></path></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"></path></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.488.488 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"></path></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"></path></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"></path></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"></path></symbol>
+</defs></svg>
+
+<div class="wrap" id="root"><div class="empty">جارٍ التحميل…</div></div>
+<nav class="bnav hide" id="bnav" aria-label="القائمة السفلية"></nav>
+<div class="player" id="pl"><button class="ib" id="plBtn" aria-label="تشغيل/إيقاف"></button><div class="meta"><div class="t" id="plT" style="font-size:14px"></div></div><audio id="au" controls preload="none" referrerpolicy="no-referrer"></audio><button class="ib" id="plX" aria-label="إغلاق">✕</button></div>
+<div class="ov" id="ov"><div class="panel" id="ovBody"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="fAudio" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.flac" multiple class="hide">
+<input type="file" id="fCover" accept="image/*" class="hide">
+
+<script>
+(()=>{'use strict';
+/* ==========================================================================
+   لوحة إدارة «تطبيق الشيخ عزالدين كشة» — نسخة GitHub (بدون Firebase)
+   - الملفات الصوتية والأغلفة تُحفظ داخل مستودع GitHub ويستضيفها GitHub Pages.
+   - قائمة المحتوى في ملف catalog.json داخل المستودع، ويقرؤه التطبيق من رابط Pages.
+   - الصلاحية: توكن GitHub (Fine-grained) بصلاحية Contents: Read and write.
+   - لا يوجد في هذا الملف أي سر. التوكن يُحفظ على جهازك فقط.
+   ========================================================================== */
+const CATS=[['quran','القرآن الكريم'],['lectures','المحاضرات'],['anasheed','الأناشيد'],['lessons','الدروس'],['audiobooks','الكتب الصوتية'],['other','أخرى']];
+const catLabel=k=>(CATS.find(c=>c[0]===k)||['',k||'أخرى'])[1];
+/* ==========================================================================
+   >>> إعدادات المستودع: عدّلها مرة واحدة بعد إنشاء حسابك ومستودعك الجديد <<<
+   repo   : اسم-الحساب/اسم-المستودع   مثال: sheikh-kasha/kasha-app
+   branch : الفرع الرئيسي (غالبًا main)
+   dir    : المجلد الذي تُحفظ فيه الصوتيات والكتالوج داخل المستودع
+   site   : اتركه فارغًا ليُحدَّد تلقائيًا (https://اسم-الحساب.github.io/اسم-المستودع/)
+   ========================================================================== */
+const CONFIG={repo:'akowdnet-beep/Ezz-ElDin-Kasha',branch:'main',dir:'data',site:''};
+/* الحد الأقصى للملف الواحد: 100MB وهو حد GitHub نفسه لأي ملف في المستودع */
+const MAXB=100*1024*1024;
+const MAXMB=Math.round(MAXB/1048576);
+
+/* ============ تخزين محلي ============ */
+const GK='kasha_gh',LK='kasha_gh_last';
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let LOCK=lsGet('sada_lock')==='1';
+function loadCfg(){for(const s of [()=>sessionStorage,()=>localStorage]){try{const v=s().getItem(GK);if(v)return JSON.parse(v)}catch(e){}}return null}
+function clearCfg(){try{localStorage.removeItem(GK)}catch(e){}try{sessionStorage.removeItem(GK)}catch(e){}}
+function saveCfg(c){clearCfg();try{(LOCK?sessionStorage:localStorage).setItem(GK,JSON.stringify(c))}catch(e){}
+  lsSet(LK,JSON.stringify({repo:c.owner+'/'+c.repo,branch:c.branch,dir:c.dir,site:c.siteCustom||''}))}
+
+/* ============ أدوات ============ */
+const $=s=>document.querySelector(s);
+const ESCM={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>ESCM[c]);
+const ico=n=>`<svg class="ic" aria-hidden="true"><use href="#i-${n}"></use></svg>`;
+const fmt=s=>{if(!isFinite(s)||s<0)s=0;s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+const fmtSize=b=>{b=b||0;return b>=1073741824?(b/1073741824).toFixed(2)+' GB':b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB'};
+const hue=id=>parseInt(String(id).replace(/[^0-9a-f]/gi,'').slice(0,4)||'c8',16)%360;
+const extOf=n=>{const m=/\.([a-z0-9]+)$/i.exec(n||'');return m?m[1].toLowerCase():''};
+const EXT=/\.(mp3|wav|m4a|aac|ogg|oga|opus|flac)$/i;
+const MIMES={mp3:'audio/mpeg',wav:'audio/wav',m4a:'audio/mp4',aac:'audio/aac',ogg:'audio/ogg',oga:'audio/ogg',opus:'audio/ogg',flac:'audio/flac'};
+const okUrl=u=>typeof u==='string'&&/^https:\/\/[^\s]+$/i.test(u);
+const rnd=()=>Math.random().toString(36).slice(2,8);
+let toastT;function toast(m,ms){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms||3200)}
+const cover=it=>okUrl(it.coverUrl)?`<img src="${esc(it.coverUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<div class="ph" style="--h:${hue(it.id||'0')}">${ico('music')}</div>`;
+
+/* تحويل الروابط الخارجية إلى روابط مباشرة (يقبل أي موقع) */
+function normalizeUrl(raw){
+  let s=String(raw||'').trim().replace(/^[<"'\s]+|[>"'\s]+$/g,'');
+  if(!s)return {url:'',site:''};
+  if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(s))s='https://'+s.replace(/^\/+/,'');
+  if(/^http:\/\//i.test(s))s=s.replace(/^http:/i,'https:');
+  let u;try{u=new URL(s)}catch(e){return {url:s,site:''}}
+  const h=u.hostname.toLowerCase();
+  if(h==='drive.google.com'||h==='docs.google.com'||h==='drive.usercontent.google.com'){
+    let id=null,m;
+    if((m=/\/file\/d\/([\w-]+)/.exec(u.pathname)))id=m[1];else if((m=/\/d\/([\w-]+)/.exec(u.pathname)))id=m[1];else id=u.searchParams.get('id');
+    if(id)return {url:'https://drive.usercontent.google.com/download?id='+id+'&export=download&confirm=t',site:'Google Drive'};
+  }
+  if(h==='www.dropbox.com'||h==='dropbox.com'||h==='m.dropbox.com'||h==='dl.dropboxusercontent.com'){
+    u.hostname='dl.dropboxusercontent.com';u.searchParams.delete('dl');u.searchParams.set('raw','1');return {url:u.toString(),site:'Dropbox'};
+  }
+  if(h==='github.com'){const m=/^\/([^/]+)\/([^/]+)\/(?:blob|raw)\/(.+)$/.exec(u.pathname);if(m)return {url:`https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3]}`,site:'GitHub'}}
+  if(h==='onedrive.live.com'&&u.pathname.indexOf('/redir')===0){u.pathname='/download';return {url:u.toString(),site:'OneDrive'}}
+  return {url:u.toString(),site:''};
+}
+
+function decodeText(d){
+  if(!d.length)return '';const enc=d[0];let b=d.subarray(1),s='';
+  try{
+    if(enc===1){const le=b[0]===0xFF&&b[1]===0xFE,be=b[0]===0xFE&&b[1]===0xFF;if(le||be)b=b.subarray(2);s=new TextDecoder(be?'utf-16be':'utf-16le').decode(b)}
+    else if(enc===2)s=new TextDecoder('utf-16be').decode(b);
+    else if(enc===3)s=new TextDecoder('utf-8').decode(b);
+    else{try{s=new TextDecoder('utf-8',{fatal:true}).decode(b)}catch(e){s=new TextDecoder('windows-1256').decode(b)}}
+  }catch(e){s=''}
+  return s.replace(/\u0000/g,'').trim();
+}
+async function readID3(file){
+  const out={};
+  try{
+    const h=new Uint8Array(await file.slice(0,10).arrayBuffer());
+    if(h[0]!==0x49||h[1]!==0x44||h[2]!==0x33)return out;
+    const ver=h[3],size=(h[6]<<21)|(h[7]<<14)|(h[8]<<7)|h[9];
+    const buf=new Uint8Array(await file.slice(10,10+Math.min(size,3*1024*1024)).arrayBuffer());
+    const dv=new DataView(buf.buffer),idL=ver===2?3:4,hd=ver===2?6:10;let p=0;
+    while(p+hd<=buf.length){
+      const id=String.fromCharCode.apply(null,buf.subarray(p,p+idL));
+      if(!/^[A-Z0-9]+$/.test(id))break;
+      let fs;
+      if(ver===2)fs=(buf[p+3]<<16)|(buf[p+4]<<8)|buf[p+5];
+      else if(ver===4)fs=(buf[p+4]<<21)|(buf[p+5]<<14)|(buf[p+6]<<7)|buf[p+7];
+      else fs=dv.getUint32(p+4);
+      const st=p+hd,en=st+fs;
+      if(fs<=0||en>buf.length)break;
+      const d=buf.subarray(st,en);
+      if(id==='TIT2'||id==='TT2')out.title=decodeText(d);
+      else if(id==='TPE1'||id==='TP1')out.artist=decodeText(d);
+      else if((id==='APIC'||id==='PIC')&&!out.cover){
+        const e=d[0];let i=1;
+        if(ver===2)i+=3;else{while(i<d.length&&d[i]!==0)i++;i++}
+        i++;
+        if(e===1||e===2){while(i+1<d.length&&!(d[i]===0&&d[i+1]===0))i+=2;i+=2}else{while(i<d.length&&d[i]!==0)i++;i++}
+        if(i<d.length)out.cover=await makeCover(d.subarray(i));
+      }
+      p=en;
+    }
+  }catch(e){}
+  return out;
+}
+function makeCover(bytes){return new Promise(res=>{try{
+  const mime=bytes[0]===0x89?'image/png':'image/jpeg';
+  const url=URL.createObjectURL(new Blob([bytes],{type:mime}));const im=new Image();
+  im.onload=()=>{try{const r=Math.min(1,256/Math.max(im.width,im.height)),c=document.createElement('canvas');
+    c.width=Math.max(1,im.width*r|0);c.height=Math.max(1,im.height*r|0);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',.8))}catch(e){res(null)}};
+  im.onerror=()=>{URL.revokeObjectURL(url);res(null)};im.src=url}catch(e){res(null)}})}
+function probe(file){return new Promise(res=>{
+  const a=new Audio(),url=URL.createObjectURL(file);let done=false;
+  const end=(ok,d)=>{if(done)return;done=true;clearTimeout(to);a.removeAttribute('src');a.load();URL.revokeObjectURL(url);res({ok,duration:d})};
+  const to=setTimeout(()=>end(false,0),9000);
+  a.preload='metadata';a.onloadedmetadata=()=>end(true,isFinite(a.duration)?a.duration:0);a.onerror=()=>end(false,0);a.src=url})}
+function probeUrl(url){return new Promise(res=>{
+  const a=new Audio();let done=false;
+  try{a.referrerPolicy='no-referrer'}catch(e){}
+  const end=(ok,d)=>{if(done)return;done=true;clearTimeout(to);a.removeAttribute('src');a.load();res({ok,duration:d})};
+  const to=setTimeout(()=>end(false,0),20000);
+  a.preload='metadata';a.onloadedmetadata=()=>end(true,isFinite(a.duration)?a.duration:0);a.onerror=()=>end(false,0);a.src=url})}
+function shrinkImage(file,max){return new Promise(res=>{const url=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{try{const r=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');
+    c.width=Math.max(1,im.width*r|0);c.height=Math.max(1,im.height*r|0);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    URL.revokeObjectURL(url);c.toBlob(b=>res(b),'image/jpeg',.85)}catch(e){res(null)}};
+  im.onerror=()=>{URL.revokeObjectURL(url);res(null)};im.src=url})}
+const toB64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=()=>rej(r.error||new Error('read'));r.readAsDataURL(blob)});
+
+function friendly(e){
+  const s=e&&e.status,m=(e&&e.message)||String(e);
+  if(e&&e.code==='abort')return 'تم إلغاء الرفع';
+  if(s===401)return 'التوكن غير صالح أو منتهي. أنشئ توكنًا جديدًا وسجّل الدخول من جديد';
+  if(s===403)return /rate limit/i.test(m)?'تجاوزت حد الطلبات مؤقتًا. انتظر قليلًا':'ليست لديك صلاحية الكتابة. تأكد أن التوكن يملك Contents: Read and write على هذا المستودع';
+  if(s===404)return 'لم يُعثر على المستودع أو الفرع، أو أن التوكن لا يملك صلاحية الوصول إليه';
+  if(s===413)return 'الملف كبير جدًا على GitHub (الحد %d MB)'.replace('%d',MAXMB);
+  if(s===409||s===422)return 'تعارض أثناء الحفظ، أعد المحاولة ('+m+')';
+  if(e instanceof TypeError||/network|failed to fetch/i.test(m))return 'تعذر الاتصال بـ GitHub. تحقق من الإنترنت';
+  return m;
+}
+
+/* ============ GitHub API ============ */
+const St={cfg:null,items:[],loaded:false,err:'',tab:'home',q:'',cat:'all',vis:'all',sort:'new',pubs:{s:'idle',t:0},sel:new Set(),
+  up:{queue:[],busy:false,cancel:false,cat:'quran',desc:'',pub:true,cover:null,coverURL:'',ctls:new Set(),cShared:null,run:[]},
+  ln:{force:false,lastUrl:''},edit:null,play:null};
+const root=$('#root');
+const API='https://api.github.com';
+const hdrs=(extra)=>Object.assign({'Accept':'application/vnd.github+json','Authorization':'Bearer '+St.cfg.token,'X-GitHub-Api-Version':'2022-11-28'},extra||{});
+async function gh(path,o){
+  o=o||{};
+  const r=await fetch(API+path,{method:o.method||'GET',cache:'no-store',headers:hdrs(Object.assign(o.accept?{'Accept':o.accept}:{},o.body?{'Content-Type':'application/json'}:{})),body:o.body?JSON.stringify(o.body):undefined});
+  if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}const er=new Error(m||('HTTP '+r.status));er.status=r.status;throw er}
+  if(o.text)return r.text();
+  return r.status===204?null:r.json();
+}
+const repoBase=()=>`/repos/${St.cfg.owner}/${St.cfg.repo}`;
+const P=(...a)=>[St.cfg.dir].concat(a).join('/');
+const U=p=>St.cfg.site+p.split('/').map(encodeURIComponent).join('/');
+const catalogUrl=()=>U(P('catalog.json'));
+
+/* ---- الرفع: تشفير مجزّأ (يوفّر الذاكرة ويُظهر التقدّم) ثم إرسال مباشر بدون نسخ إضافية ----
+   تقدّم الملف: 0–10% تجهيز، 10–98% رفع، 100% عند تأكيد GitHub. */
+const ENC_CHUNK=3*1024*1024; /* من مضاعفات الـ3 بايت ليتصل base64 بسلاسة */
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const abortErr=()=>{const er=new Error('abort');er.code='abort';return er};
+const b64Chunk=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const t=String(r.result);res(t.slice(t.indexOf(',')+1))};r.onerror=()=>rej(r.error||new Error('read'));r.readAsDataURL(blob)});
+async function encodeBlob(blob,onEnc,ctl){
+  const parts=['{"encoding":"base64","content":"'];
+  for(let o=0;o<blob.size;o+=ENC_CHUNK){
+    if(ctl.dead)throw abortErr();
+    parts.push(await b64Chunk(blob.slice(o,o+ENC_CHUNK)));
+    if(onEnc)onEnc(Math.min(1,(o+ENC_CHUNK)/blob.size));
+  }
+  parts.push('"}');
+  return new Blob(parts,{type:'application/json'});
+}
+function sendBlob(body,ctl,onUp){return new Promise((res,rej)=>{
+  if(ctl.dead)return rej(abortErr());
+  const x=new XMLHttpRequest();ctl.x=x;
+  x.open('POST',API+repoBase()+'/git/blobs');
+  const h=hdrs({'Content-Type':'application/json'});for(const k in h)x.setRequestHeader(k,h[k]);
+  x.upload.onprogress=e=>{if(e.lengthComputable&&onUp)onUp(e.loaded/e.total)};
+  x.onload=()=>{if(x.status>=200&&x.status<300){try{res(JSON.parse(x.responseText).sha)}catch(e){rej(e)}}else{let m='';try{m=JSON.parse(x.responseText).message}catch(e){}const er=new Error(m||('HTTP '+x.status));er.status=x.status;rej(er)}};
+  x.onerror=()=>rej(new TypeError('network'));
+  x.ontimeout=()=>rej(new TypeError('network'));
+  x.onabort=()=>rej(abortErr());
+  x.send(body);
+})}
+async function uploadBlob(blob,onProg){
+  const ctl={x:null,dead:false,abort(){this.dead=true;try{this.x&&this.x.abort()}catch(e){}}};
+  const set=St.up.ctls;set.add(ctl);
+  const say=(p,m)=>{if(onProg)onProg(p,m)};
+  try{
+    say(0.01,'جارٍ تجهيز الملف…');
+    const body=await encodeBlob(blob,e=>say(0.10*e,'جارٍ تجهيز الملف…'),ctl);
+    for(let attempt=0;;attempt++){
+      try{
+        const sha=await sendBlob(body,ctl,u=>say(0.10+0.88*u,u>=1?'جارٍ التأكيد من GitHub…':'جارٍ الرفع…'));
+        say(1,'تم الرفع');return sha;
+      }catch(e){
+        const retry=!ctl.dead&&attempt<2&&(e instanceof TypeError||[429,500,502,503,504].includes(e.status)||(e.status===403&&/rate limit|abuse/i.test(e.message||'')));
+        if(!retry)throw e;
+        say(0.10,'تعذّر الإرسال، إعادة المحاولة…');
+        await sleep((attempt+1)*(e.status===403?8000:2000));
+      }
+    }
+  }finally{set.delete(ctl)}
+}
+async function readCatalogAt(ref){
+  try{
+    const t=await gh(`${repoBase()}/contents/${P('catalog.json')}?ref=${encodeURIComponent(ref)}`,{accept:'application/vnd.github.raw+json',text:true});
+    const j=JSON.parse(t);return Array.isArray(j.items)?j.items:(Array.isArray(j)?j:[]);
+  }catch(e){if(e.status===404)return [];throw e}
+}
+/* يجمع كل التعديلات (ملفات جديدة/محذوفة + تعديل الكتالوج) في commit واحد */
+async function commitChanges(msg,o){
+  const add=[...new Map((o.add||[]).map(a=>[a.path,a])).values()],del=o.del||[],base=repoBase();
+  for(let attempt=0;attempt<4;attempt++){
+    const ref=await gh(`${base}/git/ref/heads/${St.cfg.branch}`);
+    const parent=ref.object.sha;
+    const pc=await gh(`${base}/git/commits/${parent}`);
+    const items=o.mutate(await readCatalogAt(parent));
+    const cat={version:1,updatedAt:Date.now(),items};
+    const mk=withDel=>[...add.map(a=>({path:a.path,mode:'100644',type:'blob',sha:a.sha})),...(withDel?del.map(p=>({path:p,mode:'100644',type:'blob',sha:null})):[]),{path:P('catalog.json'),mode:'100644',type:'blob',content:JSON.stringify(cat,null,1)}];
+    let tree;
+    try{tree=await gh(`${base}/git/trees`,{method:'POST',body:{base_tree:pc.tree.sha,tree:mk(true)}})}
+    catch(e){if(del.length&&e.status===422)tree=await gh(`${base}/git/trees`,{method:'POST',body:{base_tree:pc.tree.sha,tree:mk(false)}});else throw e}
+    const c=await gh(`${base}/git/commits`,{method:'POST',body:{message:msg,tree:tree.sha,parents:[parent]}});
+    try{await gh(`${base}/git/refs/heads/${St.cfg.branch}`,{method:'PATCH',body:{sha:c.sha,force:false}});St.items=items;onCommitted(msg,cat.updatedAt);return}
+    catch(e){if((e.status!==422&&e.status!==409)||attempt===3)throw e}
+  }
+}
+async function loadCatalog(){
+  St.loaded=false;St.err='';refreshView();
+  try{St.items=await readCatalogAt(St.cfg.branch)}catch(e){St.err=friendly(e)}
+  St.loaded=true;St.sel.forEach(id=>{if(!St.items.some(i=>i.id===id))St.sel.delete(id)});
+  refreshView();
+}
+function refreshView(){if(St.tab==='list')drawList();else if(St.tab==='home')drawHome()}
+
+/* ===== متابعة النشر: بعد كل commit ننتظر حتى يظهر الكتالوج الجديد على GitHub Pages، ثم نُشعر التطبيق ليحدّث نفسه فورًا ===== */
+const ACT='sada_acts';
+const acts=()=>{try{return JSON.parse(lsGet(ACT)||'[]')}catch(e){return []}};
+function logAct(m){const a=acts();a.unshift({m,t:Date.now()});lsSet(ACT,JSON.stringify(a.slice(0,40)))}
+const hhmm=t=>new Date(t).toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'});
+const dmy=t=>new Date(t).toLocaleDateString('ar',{day:'numeric',month:'short'})+' '+hhmm(t);
+function pubInfo(){
+  const p=St.pubs;
+  if(p.s==='wait')return ['wait','⏳ جارٍ النشر','يجري نشر التغيير على GitHub Pages (غالبًا دقيقة إلى دقيقتين). سيظهر في التطبيق تلقائيًا عند اكتماله دون أن يخرج المستخدم منه.'];
+  if(p.s==='ok')return ['ok','✓ منشور','اكتمل النشر وأُرسل إشعار للتطبيق ليحدّث نفسه (آخر تحديث '+hhmm(p.t)+').'];
+  if(p.s==='slow')return ['slow','تأخر النشر','تأخر النشر أكثر من المعتاد. افتح تبويب Actions في المستودع وتأكد من نجاح آخر عملية نشر.'];
+  return ['hide','',''];
+}
+function updPub(){
+  const [c,t,d]=pubInfo(),el=$('#pubpill');
+  if(el){el.className='pill '+c;el.textContent=t}
+  const card=$('#pubcard');if(card){card.classList.toggle('hide',c==='hide');card.innerHTML=`<span class="pill ${c}" style="display:inline-block;margin-bottom:6px">${esc(t)}</span><div class="note" style="margin:4px 0 0">${esc(d)}</div>`}
+}
+function ping(){
+  try{const b=new BroadcastChannel('sada-sync');b.postMessage({t:'catalog',at:Date.now()});b.close()}catch(e){}
+  try{localStorage.setItem('sada.ping',String(Date.now()))}catch(e){}
+}
+let pubTok=0;
+async function trackPublish(upd){
+  const tok=++pubTok,t0=Date.now();St.pubs={s:'wait',t:t0};updPub();
+  while(tok===pubTok&&St.cfg&&Date.now()-t0<300000){
+    await new Promise(r=>setTimeout(r,Date.now()-t0<40000?4000:8000));
+    if(tok!==pubTok||!St.cfg)return;
+    try{
+      const r=await fetch(catalogUrl()+'?t='+Date.now(),{cache:'no-store'});
+      if(r.ok){const j=await r.json();if((j.updatedAt||0)>=upd){St.pubs={s:'ok',t:Date.now()};updPub();ping();toast('✓ ظهر المحتوى في التطبيق');return}}
+    }catch(e){}
+  }
+  if(tok===pubTok){St.pubs={s:'slow',t:Date.now()};updPub()}
+}
+function onCommitted(msg,upd){logAct(msg);trackPublish(upd)}
+const PUBMSG='سيظهر في التطبيق بعد أن ينشر GitHub Pages التغيير (غالبًا دقيقة إلى دقيقتين)';
+
+/* ============ الدخول ============ */
+async function doLogin(){
+  const m=$('#lm'),b=$('#login'),say=t=>{m.textContent=t;m.classList.remove('hide')};
+  const tk=$('#tk').value.trim();
+  const rp=$('#rp').value.trim().replace(/^https?:\/\/github\.com\//i,'').replace(/\.git$/i,'').replace(/^\/+|\/+$/g,'').split('/');
+  let br=$('#br').value.trim(),dir=$('#dr').value.trim().replace(/^\/+|\/+$/g,'').replace(/[^\w\-./]/g,'')||CONFIG.dir||'data',custom=$('#st').value.trim();
+  if(!tk){say('الصق توكن GitHub');return}
+  if(rp.length<2||!rp[0]||!rp[1]){say('اكتب المستودع بالشكل owner/repo');return}
+  const owner=rp[0],repo=rp[1];
+  b.disabled=true;m.classList.add('hide');
+  St.cfg={token:tk,owner,repo,branch:br||'main',dir,site:''};
+  try{
+    const info=await gh(`/repos/${owner}/${repo}`);
+    if(info.permissions&&info.permissions.push===false)throw Object.assign(new Error('x'),{status:403});
+    if(!br)St.cfg.branch=info.default_branch||'main';
+    await gh(`${repoBase()}/git/ref/heads/${St.cfg.branch}`);
+    let site=custom;
+    if(!site){
+      try{const pg=await gh(`${repoBase()}/pages`);site=pg.html_url||''}catch(e){}
+      if(!site)site=repo.toLowerCase()===(owner+'.github.io').toLowerCase()?`https://${owner.toLowerCase()}.github.io/`:`https://${owner.toLowerCase()}.github.io/${repo}/`;
+    }
+    if(!/^https:\/\//i.test(site)){throw new Error('رابط الموقع غير صالح')}
+    if(!site.endsWith('/'))site+='/';
+    St.cfg.site=site;St.cfg.siteCustom=custom;
+    saveCfg(St.cfg);
+  }catch(er){St.cfg=null;say(friendly(er));b.disabled=false;return}
+  St.tab='home';history.replaceState({t:'home'},'');draw();loadCatalog();
+}
+function logout(){
+  if(St.up.busy){toast('انتظر انتهاء الرفع أو ألغه أولًا');return}
+  stopPlay();clearCfg();St.cfg=null;St.items=[];St.loaded=false;St.sel.clear();draw();
+}
+
+/* ============ الرسم ============ */
+const NAV=[['home','الرئيسية','home'],['list','المنشورات','list'],['up','رفع','upload'],['ln','رابط','link'],['setup','الإعداد','settings']];
+function syncNav(){
+  const n=$('#bnav');if(!n)return;n.classList.toggle('hide',!St.cfg);
+  if(!St.cfg){n.innerHTML='';return}
+  n.innerHTML=NAV.map(([k,t,i])=>k==='up'?`<button class="main${St.tab===k?' on':''}" data-tab="${k}" aria-label="${t}"><span class="mi">${ico(i)}</span><span>${t}</span></button>`:`<button class="${St.tab===k?'on':''}" data-tab="${k}">${ico(i)}<span>${t}</span></button>`).join('');
+}
+function go(t,noPush){
+  if(St.tab===t&&!noPush)return;
+  St.tab=t;if(!noPush){try{history.pushState({t},'')}catch(e){}}
+  syncNav();drawPane();window.scrollTo(0,0);
+}
+function draw(){
+  if(!St.cfg){
+    syncNav();
+    let last={};try{last=JSON.parse(lsGet(LK)||'{}')}catch(e){}
+    root.innerHTML=`<div class="center"><h1 style="text-align:center;margin:0 0 4px;font-size:clamp(20px,6vw,26px);line-height:1.6">إدارة تطبيق الشيخ عزالدين كشة</h1><div class="empty" style="padding:8px 16px 16px">هذه اللوحة للمسؤول فقط<br><small>تعمل عبر مستودع GitHub وGitHub Pages</small></div>
+    <div class="card">
+    <label class="field"><span>توكن GitHub (Fine-grained، صلاحية Contents: Read and write)</span><input id="tk" type="password" dir="ltr" autocomplete="current-password" placeholder="github_pat_…"></label>
+    <label class="field"><span>المستودع (owner/repo)</span><input id="rp" dir="ltr" value="${esc(last.repo||CONFIG.repo)}" placeholder="اسم-الحساب/اسم-المستودع"></label>
+    <label class="field"><span>الفرع</span><input id="br" dir="ltr" value="${esc(last.branch||CONFIG.branch)}"></label>
+    <label class="field"><span>المجلد داخل المستودع</span><input id="dr" dir="ltr" value="${esc(last.dir||CONFIG.dir)}"></label>
+    <label class="field"><span>رابط الموقع (اختياري، يُحدَّد تلقائيًا)</span><input id="st" dir="ltr" placeholder="https://owner.github.io/repo/" value="${esc(last.site||CONFIG.site)}"></label>
+    <div class="note err hide" id="lm"></div><button class="btn" id="login" style="width:100%">دخول</button>
+    <div class="note">طريقة إنشاء التوكن في تبويب «الإعداد» بعد الدخول، أو: GitHub ← Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens.</div></div></div>`;
+    return;
+  }
+  root.innerHTML=`<div class="hdr"><h1>إدارة تطبيق الشيخ عزالدين كشة</h1><span class="pill hide" id="pubpill"></span><button class="ib" data-a="reload" aria-label="تحديث">${ico('refresh')}</button><button class="ib" id="out" aria-label="تسجيل الخروج">${ico('out')}</button></div><div id="pane"></div>`;
+  syncNav();drawPane();updPub();
+}
+function drawPane(){
+  const p=$('#pane');if(!p)return;
+  if(St.tab==='home')drawHome();
+  else if(St.tab==='list'){
+    p.innerHTML=`<div class="stats" id="stats"></div>
+    <div class="tools"><input id="q" type="search" placeholder="ابحث بالعنوان أو القارئ أو الوصف" value="${esc(St.q)}">
+    <select id="fs" aria-label="الترتيب">${[['new','الأحدث'],['old','الأقدم'],['name','الاسم'],['size','الحجم'],['dur','المدة']].map(([k,n])=>`<option value="${k}"${St.sort===k?' selected':''}>${n}</option>`).join('')}</select></div>
+    <div class="chips" id="chips"></div><div class="seg" id="seg"></div>
+    <div class="acts hide" id="batch" style="justify-content:flex-start"></div><div id="list"></div>`;drawList()}
+  else if(St.tab==='up')drawUp();
+  else if(St.tab==='ln')drawLn();
+  else drawSetup();
+}
+function visible(){
+  const q=St.q.trim().toLowerCase();
+  const a=St.items.filter(i=>(St.cat==='all'||i.category===St.cat)&&(St.vis==='all'||(St.vis==='pub'&&i.published)||(St.vis==='hid'&&!i.published)||(St.vis==='feat'&&i.featured))&&(!q||[i.title,i.artist,i.description].some(x=>x&&String(x).toLowerCase().includes(q))));
+  const f={new:(x,y)=>(y.createdAt||0)-(x.createdAt||0),old:(x,y)=>(x.createdAt||0)-(y.createdAt||0),name:(x,y)=>String(x.title).localeCompare(String(y.title),'ar'),size:(x,y)=>(y.size||0)-(x.size||0),dur:(x,y)=>(y.duration||0)-(x.duration||0)}[St.sort]||0;
+  return f?a.sort(f):a;
+}
+const rowMeta=i=>`${esc(i.artist||'—')} • ${esc(catLabel(i.category))} • ${fmtSize(i.size)}${i.duration?' • '+fmt(i.duration):''}${i.source==='link'?' • رابط':''}`;
+/* ---------- الرئيسية ---------- */
+function drawHome(){
+  const p=$('#pane');if(!p||St.tab!=='home')return;
+  if(!St.loaded){p.innerHTML='<div class="empty">جارٍ تحميل الكتالوج…</div>';return}
+  if(St.err){p.innerHTML=`<div class="note err">${esc(St.err)}</div>`;return}
+  const all=St.items,pub=all.filter(i=>i.published).length,feat=all.filter(i=>i.featured).length,sz=all.reduce((a,i)=>a+(i.size||0),0);
+  const per=CATS.map(([k,n])=>[n,all.filter(i=>i.category===k).length]),mx=Math.max(1,...per.map(x=>x[1]));
+  const latest=all.slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).slice(0,5),log=acts().slice(0,8);
+  p.innerHTML=`<div class="stats"><div class="stat"><b>${all.length}</b><span>إجمالي الملفات</span></div><div class="stat"><b>${pub}</b><span>منشور</span></div><div class="stat"><b>${all.length-pub}</b><span>مخفي</span></div><div class="stat"><b>${feat}</b><span>مميز</span></div><div class="stat"><b>${fmtSize(sz)}</b><span>الحجم</span></div></div>
+  <div class="card hide" id="pubcard"></div>
+  <div class="qa"><button data-go="up">${ico('upload')}<span>رفع ملفات</span></button><button data-go="ln">${ico('link')}<span>إضافة برابط</span></button><button data-a="reload">${ico('refresh')}<span>تحديث</span></button></div>
+  <div class="sec"><h3>التصنيفات</h3><button data-go="list">عرض الكل</button></div>
+  <div class="card">${per.map(([n,c])=>`<div class="cbar"><span>${esc(n)}</span><span class="tr"><i style="width:${Math.round(c/mx*100)}%"></i></span><b>${c}</b></div>`).join('')}</div>
+  <div class="sec"><h3>آخر المضاف</h3><button data-go="list">المنشورات</button></div>
+  <div class="card" style="padding:4px 8px">${latest.length?latest.map(i=>{const pl=St.play===i.id&&!$('#au').paused;return `<div class="row" data-id="${esc(i.id)}"><div class="cv">${cover(i)}</div><div class="meta" data-a="edit"><div class="t">${i.featured?'★ ':''}${esc(i.title)}</div><div class="s">${rowMeta(i)}</div></div><span class="badge${i.published?' ok':''}">${i.published?'منشور':'مخفي'}</span><button class="ib" data-a="play" aria-label="استماع">${ico(pl?'pause':'play')}</button></div>`}).join(''):'<div class="empty" style="padding:20px">لا توجد ملفات بعد.</div>'}</div>
+  <div class="sec"><h3>آخر العمليات</h3></div>
+  <div class="card">${log.length?log.map(a=>`<div class="act"><span>${esc(a.m)}</span><span>${dmy(a.t)}</span></div>`).join(''):'<div class="empty" style="padding:14px">لا توجد عمليات مسجلة بعد.</div>'}</div>`;
+  updPub();
+}
+/* ---------- المنشورات ---------- */
+function drawList(){
+  const l=$('#list');if(!l)return;
+  const all=St.items,pub=all.filter(i=>i.published).length,sz=all.reduce((a,i)=>a+(i.size||0),0),feat=all.filter(i=>i.featured).length;
+  $('#stats').innerHTML=`<div class="stat"><b>${all.length}</b><span>إجمالي الملفات</span></div><div class="stat"><b>${pub}</b><span>منشور</span></div><div class="stat"><b>${all.length-pub}</b><span>مخفي</span></div><div class="stat"><b>${fmtSize(sz)}</b><span>الحجم</span></div>`;
+  $('#chips').innerHTML=[['all','الكل']].concat(CATS).map(([k,n])=>`<button class="chip${St.cat===k?' on':''}" data-cc="${k}">${n} (${k==='all'?all.length:all.filter(i=>i.category===k).length})</button>`).join('');
+  $('#seg').innerHTML=[['all','الكل'],['pub','منشور ('+pub+')'],['hid','مخفي ('+(all.length-pub)+')'],['feat','مميز ('+feat+')']].map(([k,n])=>`<button class="${St.vis===k?'on':''}" data-seg="${k}">${n}</button>`).join('');
+  const b=$('#batch'),n=St.sel.size;b.classList.toggle('hide',!n);
+  if(n)b.innerHTML=`<span style="color:var(--muted);align-self:center;margin-inline-end:4px">${n} محدد</span><button class="btn sm ghost" data-a="bpub">نشر</button><button class="btn sm ghost" data-a="bhide">إخفاء</button><button class="btn sm ghost" data-a="bfeat">★ تمييز</button><button class="btn sm ghost" data-a="bunfeat">إلغاء التمييز</button><button class="btn sm ghost" data-a="bcat">نقل لتصنيف</button><button class="btn sm ghost" data-a="bart">تعيين القارئ</button><button class="btn sm danger" data-a="bdel">حذف</button><button class="btn sm ghost" data-a="bclr">إلغاء التحديد</button>`;
+  if(!St.loaded){l.innerHTML='<div class="empty">جارٍ تحميل الكتالوج…</div>';return}
+  if(St.err){l.innerHTML=`<div class="note err">${esc(St.err)}</div>`;return}
+  const v=visible();
+  if(!all.length){l.innerHTML=`<div class="empty">لا توجد ملفات في الكتالوج بعد.<br>افتح «رفع» أو «رابط» من القائمة السفلية.</div>`;return}
+  if(!v.length){l.innerHTML='<div class="empty">لا توجد نتائج مطابقة.</div>';return}
+  const allSel=v.every(i=>St.sel.has(i.id));
+  l.innerHTML=`<div style="display:flex;justify-content:space-between;color:var(--muted);font-size:13px;padding:2px 6px 8px"><span>${v.length} ملف</span><button data-a="selall" style="color:var(--accent)">${allSel?'إلغاء تحديد الكل':'تحديد الكل'}</button></div>`+
+  v.map(i=>{const on=St.sel.has(i.id),pl=St.play===i.id&&!$('#au').paused;
+    return `<div class="row${on?' sel':''}" data-id="${esc(i.id)}"><span class="ck${on?' on':''}" data-a="sel">${on?ico('check'):''}</span><div class="cv">${cover(i)}</div><div class="meta" data-a="edit"><div class="t">${i.featured?'★ ':''}${esc(i.title)}</div><div class="s">${rowMeta(i)}</div></div><span class="badge${i.published?' ok':''}">${i.published?'منشور':'مخفي'}</span>
+    <button class="ib" data-a="play" aria-label="استماع">${ico(pl?'pause':'play')}</button><button class="ib star${i.featured?' on':''}" data-a="feat" aria-label="تمييز">${ico('star')}</button><button class="ib" data-a="vis" aria-label="${i.published?'إخفاء':'نشر'}">${ico(i.published?'eyeoff':'eye')}</button><button class="ib" data-a="del" aria-label="حذف" style="color:var(--danger)">${ico('trash')}</button></div>`}).join('');
+}
+/* ---------- رفع ملفات ---------- */
+function drawUp(){
+  const u=St.up,p=$('#pane');
+  p.innerHTML=`<div class="card"><div class="note">تُرفع الملفات إلى مستودع GitHub في commit واحد، ويستضيفها GitHub Pages. الحد الأقصى للملف الواحد ${MAXMB} MB (حد GitHub). للمحاضرات الأطول: اضغط الملف بصيغة MP3 بجودة 64kbps أحادي (الكلام واضح وحجمه صغير)، أو استخدم تبويب «إضافة برابط».</div>
+  <button class="btn ghost" data-a="pick" ${u.busy?'disabled':''}>${ico('music')} اختيار ملفات صوتية</button>
+  <div id="uq"></div>
+  <label class="field"><span>التصنيف</span><select id="uc">${CATS.map(([k,n])=>`<option value="${k}"${u.cat===k?' selected':''}>${n}</option>`).join('')}</select></label>
+  <label class="field"><span>الوصف (اختياري، يُطبَّق على كل الملفات)</span><textarea id="ud" maxlength="1000">${esc(u.desc)}</textarea></label>
+  <div style="display:flex;align-items:center;gap:10px;margin:8px 0"><div class="cv" id="ucv">${u.coverURL?`<img src="${u.coverURL}" alt="">`:`<div class="ph" style="--h:260">${ico('music')}</div>`}</div><button class="btn sm ghost" data-a="cover">صورة غلاف (اختياري)</button><button class="btn sm ghost${u.cover?'':' hide'}" data-a="nocover">إزالة</button></div>
+  <label class="opt"><span>نشر فورًا للمستخدمين</span><span class="sw"><input type="checkbox" id="up" ${u.pub?'checked':''}><i></i></span></label>
+  <div class="oall ${u.busy?'':'hide'}" id="oall"><div class="prow"><div class="pbar"><i id="oallBar" style="width:1%"></i></div><b class="pct" id="oallPct">1%</b></div><div class="note" id="oallTxt"></div></div>
+  <div class="note hide" id="um"></div>
+  <div class="acts"><button class="btn ghost ${u.busy?'':'hide'}" data-a="ucancel">إلغاء الرفع</button><button class="btn" id="ugo" data-a="upload" ${u.busy?'disabled':''}>${ico('upload')} رفع ونشر</button></div></div>`;
+  drawQ();
+}
+const pctOf=it=>it.state==='done'||it.prog>=1?100:Math.min(99,Math.max(1,Math.round((it.prog||0)*100)));
+let lastPaint=0;
+function paintQ(it,force){
+  const n=performance.now();if(!force&&n-lastPaint<90&&it.prog<1)return;lastPaint=n;
+  const el=document.querySelector(`.qi[data-i="${St.up.queue.indexOf(it)}"]`);
+  if(el){const pc=pctOf(it),b=el.querySelector('.pbar i'),l=el.querySelector('.pct'),st=el.querySelector('.st');
+    if(b)b.style.width=pc+'%';if(l)l.textContent=pc+'%';if(st)st.textContent=it.msg||''}
+  paintAll();
+}
+function paintAll(stage){
+  const b=$('#oallBar'),l=$('#oallPct'),t=$('#oallTxt');if(!b)return;
+  const run=St.up.run||[];let pc;
+  const tot=run.reduce((a,i)=>a+i.file.size,0)||1,dn=run.reduce((a,i)=>a+i.file.size*Math.min(1,i.prog||0),0),fin=run.filter(i=>i.prog>=1).length;
+  if(stage==='done')pc=100;else if(stage==='commit')pc=99;else pc=Math.min(98,Math.max(1,Math.round(dn/tot*98)));
+  b.style.width=pc+'%';l.textContent=pc+'%';
+  t.textContent=stage==='done'?'اكتمل الرفع والحفظ':stage==='commit'?'جارٍ الحفظ في المستودع (commit)…':`${fin} من ${run.length} ملفات • ${fmtSize(dn)} من ${fmtSize(tot)}`;
+}
+function drawQ(){
+  const el=$('#uq');if(!el)return;const u=St.up;
+  el.innerHTML=u.queue.map((it,i)=>`<div class="qi ${it.state}" data-i="${i}"><div style="display:flex;justify-content:space-between;gap:8px"><b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(it.file.name)}</b><span style="color:var(--muted);font-size:12.5px;flex:none">${fmtSize(it.file.size)} • ${fmt(it.dur)}</span></div>
+  <input data-f="title" value="${esc(it.title)}" placeholder="العنوان" maxlength="150" ${u.busy||it.state==='done'?'disabled':''}><input data-f="artist" value="${esc(it.artist)}" placeholder="القارئ / الفنان / المحاضر" maxlength="120" ${u.busy||it.state==='done'?'disabled':''}>
+  ${(it.state==='run'||it.state==='done')?`<div class="prow"><div class="pbar"><i style="width:${pctOf(it)}%"></i></div><span class="pct">${pctOf(it)}%</span></div>`:''}<div class="st">${esc(it.msg||'')}</div>${u.busy||it.state==='done'||it.state==='run'?'':`<button class="btn sm ghost" data-a="qrm" style="margin-top:6px">إزالة من القائمة</button>`}</div>`).join('');
+}
+async function addFiles(list){
+  const u=St.up;const files=list.filter(f=>(f.type&&f.type.startsWith('audio/'))||EXT.test(f.name));
+  if(!files.length){toast('لا توجد ملفات صوتية مدعومة في اختيارك');return}
+  toast('جارٍ قراءة '+files.length+' ملف…');
+  const seen=new Set(u.queue.map(q=>q.file.name+'|'+q.file.size)),fresh=[];
+  for(const f of files){const k=f.name+'|'+f.size;if(seen.has(k))continue;seen.add(k);fresh.push(f)}
+  const out=new Array(fresh.length);let idx=0;
+  const worker=async()=>{while(idx<fresh.length){const n=idx++,f=fresh[n],big=f.size>MAXB;
+    const [pr,tag]=big?[{ok:false,duration:0},{}]:await Promise.all([probe(f),readID3(f)]);
+    out[n]={file:f,dur:pr.duration||0,title:tag.title||f.name.replace(EXT,'').replace(/_/g,' ').trim(),artist:tag.artist||'',state:(pr.ok&&!big)?'idle':'bad',prog:0,
+      msg:big?`الملف أكبر من ${MAXMB} MB (اضغطه أو استخدم «إضافة برابط»)`:(pr.ok?'':'تعذر قراءة الملف كملف صوتي صالح (لن يُرفع)'),tagCover:tag.cover||null}}};
+  await Promise.all([worker(),worker(),worker(),worker()]);
+  out.forEach(it=>it&&u.queue.push(it));
+  if(St.tab==='up')drawQ();
+}
+function setUpMsg(t,kind){const m=$('#um');if(!m)return;m.textContent=t||'';m.classList.toggle('hide',!t);m.classList.toggle('err',kind==='err');m.classList.toggle('warn',kind==='warn')}
+async function coverFor(it,id,local){
+  const u=St.up;
+  if(u.cover){
+    if(!u.cShared){const path=P('covers',id+'.jpg');u.cShared={path,sha:await uploadBlob(u.cover)}}
+    local.push({path:u.cShared.path,sha:u.cShared.sha});return u.cShared.path;
+  }
+  if(it.tagCover){
+    let blob=null;try{blob=await (await fetch(it.tagCover)).blob()}catch(e){}
+    if(blob){const path=P('covers',id+'.jpg');local.push({path,sha:await uploadBlob(blob)});return path}
+  }
+  return null;
+}
+/* رفع متوازٍ: حتى 3 ملفات معًا وبمجموع حجم لا يتجاوز ~160MB في الذاكرة (يتكيّف تلقائيًا مع حجم المحاضرات) */
+const MAX_PAR=3,MEM_BUDGET=160*1024*1024;
+async function uploadAll(){
+  const u=St.up;if(u.busy)return;
+  const items=u.queue.filter(q=>q.state==='idle'||q.state==='fail');
+  if(!items.length){setUpMsg('اختر ملفًا صالحًا أولًا.','err');return}
+  if(items.some(q=>!q.title.trim())){setUpMsg('أدخل عنوانًا لكل ملف.','err');return}
+  if(!navigator.onLine){setUpMsg('لا يوجد اتصال بالإنترنت.','err');return}
+  u.busy=true;u.cancel=false;u.cShared=null;u.ctls.clear();u.run=items;u.cat=$('#uc').value;u.desc=$('#ud').value.trim();u.pub=$('#up').checked;setUpMsg('');
+  items.forEach(it=>{it.prog=0;it.msg='بانتظار الدور…'});
+  drawUp();paintAll();
+  /* الغلاف المشترك يُرفع مرة واحدة قبل البدء */
+  if(u.cover){
+    try{const path=P('covers',Date.now()+'-'+rnd()+'.jpg');u.cShared={path,sha:await uploadBlob(u.cover)}}
+    catch(e){u.busy=false;u.run=[];drawUp();setUpMsg((u.cancel?'أُلغي الرفع':friendly(e))+' — لم يُرفع شيء','err');return}
+  }
+  const results=new Array(items.length);let bad=0,inflight=0,active=0;const waiters=[];
+  const acquire=async sz=>{while(active>=MAX_PAR||(active>0&&inflight+sz>MEM_BUDGET)){await new Promise(r=>waiters.push(r))}inflight+=sz;active++};
+  const release=sz=>{inflight-=sz;active--;waiters.splice(0).forEach(r=>r())};
+  await Promise.all(items.map(async(it,n)=>{
+    await acquire(it.file.size);
+    try{
+      if(u.cancel){it.state='idle';it.prog=0;it.msg='لم يُرفع (أُلغي)';paintQ(it,true);return}
+      it.state='run';it.prog=0.01;it.msg='جارٍ تجهيز الملف…';drawQ();
+      const id=Date.now()+'-'+rnd(),ext=extOf(it.file.name)||'mp3',ap=P('audio',id+'.'+ext),mime=it.file.type||MIMES[ext]||'audio/mpeg';
+      const sha=await uploadBlob(it.file,(p,m)=>{it.prog=p;if(m)it.msg=m;paintQ(it)});
+      const local=[{path:ap,sha}];
+      const cp=await coverFor(it,id,local);
+      it.prog=1;it.msg='تم الرفع، بانتظار الحفظ في المستودع…';paintQ(it,true);
+      const now=Date.now();
+      results[n]={it,add:local,rec:{id,title:it.title.trim(),artist:it.artist.trim()||null,description:u.desc||null,category:u.cat,audioUrl:U(ap),coverUrl:cp?U(cp):null,storagePath:ap,coverPath:cp,
+        duration:it.dur||null,size:it.file.size,mime,published:u.pub,source:'upload',createdAt:now+n,updatedAt:now+n}};
+    }catch(e){it.state=u.cancel?'idle':'fail';it.msg=u.cancel?'أُلغي الرفع':friendly(e)+' — لم يُنشر شيء';it.prog=0;if(!u.cancel)bad++;drawQ()}
+    finally{release(it.file.size)}
+  }));
+  const done=results.filter(Boolean),adds=[],recs=[],ready=[];
+  if(u.cShared&&done.length)adds.push({path:u.cShared.path,sha:u.cShared.sha});
+  done.forEach(r=>{adds.push(...r.add);recs.push(r.rec);ready.push(r.it)});
+  let ok=0;
+  if(recs.length){
+    paintAll('commit');
+    try{
+      await commitChanges('إضافة '+recs.length+' ملف صوتي',{add:adds,mutate:a=>recs.slice().reverse().concat(a)});
+      ready.forEach(it=>{it.state='done';it.prog=1;it.msg='تم الحفظ'+(u.pub?' والنشر':' (محفوظ كمخفي)')});ok=ready.length;paintAll('done');
+    }catch(e){ready.forEach(it=>{it.state='fail';it.prog=0;it.msg=friendly(e)+' — لم يُنشر شيء'});bad+=ready.length}
+  }
+  u.busy=false;u.ctls.clear();
+  const keep=u.run;
+  drawUp();
+  if(ok&&!bad)paintAll('done');
+  setUpMsg(`انتهى: نجح ${ok}`+(bad?` • فشل ${bad}`:'')+(u.cancel?' • أُلغيت بقية الملفات':'')+(ok?'. '+PUBMSG:''),bad?'err':'warn');
+  if(ok&&!bad&&!u.cancel){u.queue=u.queue.filter(q=>q.state!=='done')}
+  u.run=[];
+  if(St.tab==='list')drawList();
+}
+/* ---------- إضافة برابط ---------- */
+function drawLn(){
+  const p=$('#pane');St.ln.force=false;St.ln.lastUrl='';
+  p.innerHTML=`<div class="card"><div class="note">للملفات المستضافة في أي مكان (Google Drive، Dropbox، GitHub، موقعك، أرشيف…). الصق الرابط كما هو: روابط <b>Google Drive</b> وDropbox وGitHub تُحوَّل تلقائيًا إلى رابط مباشر، وأي رابط آخر يُقبل كما هو. لا يُرفع شيء إلى المستودع، ويُحفظ الرابط فقط في الكتالوج.<br>في Google Drive يجب أن تكون المشاركة «أي شخص لديه الرابط».</div>
+  <label class="field"><span>رابط الملف الصوتي *</span><input id="lu" type="url" dir="ltr" placeholder="https://…"></label>
+  <label class="field"><span>العنوان *</span><input id="lt" maxlength="150"></label>
+  <label class="field"><span>القارئ / الفنان / المحاضر</span><input id="la" maxlength="120"></label>
+  <label class="field"><span>الوصف</span><textarea id="ld" maxlength="1000"></textarea></label>
+  <label class="field"><span>رابط صورة الغلاف (اختياري)</span><input id="lc" type="url" dir="ltr" placeholder="https://…/cover.jpg"></label>
+  <label class="field"><span>التصنيف</span><select id="lg">${CATS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></label>
+  <label class="opt"><span>نشر فورًا للمستخدمين</span><span class="sw"><input type="checkbox" id="lp" checked><i></i></span></label>
+  <div class="note hide" id="lm2"></div>
+  <div class="acts"><button class="btn" data-a="lnsave" id="lgo">حفظ ونشر</button></div></div>`;
+}
+async function saveLink(){
+  const m=$('#lm2'),say=(t,k)=>{m.textContent=t;m.classList.remove('hide');m.classList.toggle('err',k==='err');m.classList.toggle('warn',k==='warn')};
+  const rawUrl=$('#lu').value.trim(),title=$('#lt').value.trim();
+  const nu=normalizeUrl(rawUrl),url=nu.url;
+  let cov=$('#lc').value.trim();if(cov)cov=normalizeUrl(cov).url;
+  if(!okUrl(url)){say('الرابط غير صالح. الصق رابطًا كاملًا للملف الصوتي','err');return}
+  if(!title){say('أدخل العنوان','err');return}
+  if(cov&&!okUrl(cov)){say('رابط الغلاف غير صالح','err');return}
+  if(!navigator.onLine){say('لا يوجد اتصال بالإنترنت','err');return}
+  const b=$('#lgo'),L=St.ln,skip=L.force&&L.lastUrl===url;
+  let pr={ok:false,duration:0};b.disabled=true;
+  if(!skip){say('جارٍ فحص الرابط'+(nu.site?' ('+nu.site+')':'')+'…');pr=await probeUrl(url)}
+  if(!skip&&!pr.ok){
+    L.force=true;L.lastUrl=url;b.disabled=false;b.textContent='حفظ على أي حال';
+    say('لم يستطع المتصفح فحص هذا الرابط (قد يمنع الموقع الفحص رغم أنه يعمل). إن كنت واثقًا أنه رابط مباشر لملف صوتي فاضغط «حفظ على أي حال». يمكنك معاينته من «المنشورات» بعد الحفظ وحذفه إن لم يعمل.'+(nu.site==='Google Drive'?' تأكد أن مشاركة الملف «أي شخص لديه الرابط».':''),'warn');
+    return;
+  }
+  say('جارٍ الحفظ في المستودع…');
+  const now=Date.now(),rec={id:now+'-'+rnd(),title,artist:$('#la').value.trim()||null,description:$('#ld').value.trim()||null,category:$('#lg').value,audioUrl:url,originalUrl:rawUrl!==url?rawUrl:null,coverUrl:cov||null,storagePath:null,coverPath:null,
+    duration:pr.duration||null,size:null,mime:null,published:$('#lp').checked,source:'link',createdAt:now,updatedAt:now};
+  try{
+    await commitChanges('إضافة رابط: '+title.slice(0,60),{mutate:a=>[rec].concat(a)});
+    toast('تمت الإضافة. '+PUBMSG,5000);go('list');
+  }catch(e){b.disabled=false;say(friendly(e)+' — لم يُنشر شيء','err')}
+}
+/* ---------- الإعداد ---------- */
+const SNIP=`// داخل التطبيق: اقرأ الكتالوج من GitHub Pages
+const CATALOG_URL = "__URL__";
+const res = await fetch(CATALOG_URL + "?t=" + Date.now()); // t لتجاوز الكاش
+const data = await res.json();
+const list = data.items.filter(i => i.published); // المنشور فقط
+// لكل عنصر: id, title, artist, description, category, featured,
+// audioUrl, coverUrl, duration, size, createdAt`;
+const TH=()=>lsGet('sada_theme')||'auto';
+function applyTheme(){const t=TH();if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t)}
+function drawSetup(){
+  const c=St.cfg,url=catalogUrl();
+  $('#pane').innerHTML=`<div class="card"><h3>الأمان والمظهر</h3>
+  <label class="opt"><span>🔒 قفل الدخول</span><span class="sw"><input type="checkbox" id="lockSw" ${LOCK?'checked':''}><i></i></span></label>
+  <div class="note"><b>مُعطَّل (الافتراضي):</b> يبقى التوكن محفوظًا على هذا الجهاز وتفتح اللوحة مباشرة.<br><b>مُفعَّل:</b> يُحفظ التوكن لهذه الجلسة فقط، ويُطلب لصقه من جديد كلما أغلقت الصفحة.</div>
+  <label class="field"><span>مظهر اللوحة</span><select id="thSel"><option value="auto"${TH()==='auto'?' selected':''}>تلقائي (حسب الجهاز)</option><option value="dark"${TH()==='dark'?' selected':''}>داكن</option><option value="light"${TH()==='light'?' selected':''}>فاتح</option></select></label></div>
+  <div class="card"><h3>الاتصال الحالي</h3>
+  <div class="note">المستودع: <code>${esc(c.owner+'/'+c.repo)}</code><br>الفرع: <code>${esc(c.branch)}</code> • المجلد: <code>${esc(c.dir)}</code><br>رابط الموقع: <code>${esc(c.site)}</code><br>رابط الكتالوج (الذي يقرؤه التطبيق):</div>
+  <pre>${esc(url)}</pre>
+  <div class="acts"><button class="btn sm ghost" data-a="cpurl">نسخ رابط الكتالوج</button><button class="btn sm ghost" data-a="ping">إشعار التطبيق بالتحديث</button><button class="btn sm danger" data-a="logout">تسجيل الخروج</button></div></div>
+  <div class="card"><h3>نسخ احتياطي</h3><div class="note">احفظ نسخة من قائمة المحتوى (الكتالوج) أو استعدها. الاستعادة تدمج العناصر حسب المعرّف (id) ولا تحذف الموجود.</div>
+  <div class="acts" style="justify-content:flex-start"><button class="btn sm ghost" data-a="export">${ico('down')} تصدير الكتالوج</button><button class="btn sm ghost" data-a="import">${ico('upload')} استيراد / استعادة</button></div></div>
+  <details class="card"><summary>خطوات الإعداد (مرة واحدة)</summary>
+  <ol class="steps">
+   <li><b>إنشاء التوكن:</b> GitHub ← Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens ← Generate new token. اختر <b>Only select repositories</b> وحدّد مستودعك فقط، ثم Repository permissions ← <code>Contents</code> = <b>Read and write</b>. (يُفضَّل أيضًا <code>Pages</code> = Read لقراءة رابط الموقع تلقائيًا.) انسخ التوكن والصقه في شاشة الدخول.</li>
+   <li><b>تفعيل Pages:</b> في المستودع: Settings ← Pages ← Build and deployment ← Source = <b>GitHub Actions</b>. ضع ملف <code>.github/workflows/static.yml</code> في المستودع، وسيعمل تلقائيًا مع كل commit.</li>
+   <li><b>الاختبار:</b> ارفع ملفًا صغيرًا وراقب شارة «جارٍ النشر» أعلى الشاشة؛ تتحول إلى «منشور» عندما يظهر المحتوى في الكتالوج.</li>
+   <li><b>ربط التطبيق:</b> يقرأ التطبيق الكتالوج من الرابط أعلاه ويحدّث نفسه كل 20 ثانية تقريبًا، وفورًا عند إشعاره.</li>
+  </ol><pre id="snip">${esc(SNIP.replace('__URL__',url))}</pre><div class="acts"><button class="btn sm ghost" data-a="cpsnip">نسخ المثال</button></div></details>
+  <details class="card"><summary>ملاحظات مهمة</summary><div class="note">• كل تغيير (رفع/تعديل/حذف) يُنشأ كـ commit ويحتاج دقيقة تقريبًا حتى ينشره Pages، وبعدها يظهر في التطبيق تلقائيًا.<br>• إن كان المستودع <b>عامًّا</b> فكل الملفات وقائمة الكتالوج (حتى «المخفي») يمكن لأي شخص يعرف الرابط الوصول إليها. الإخفاء يخفيها عن التطبيق فقط وليس سريًّا.<br>• GitHub Pages لا يُناسب مكتبات صوتية ضخمة: الحد المقترح للموقع 1 GB وللنطاق 100 GB شهريًا. الملف الواحد حتى 100 MB، وللأكبر استخدم «رابط».<br>• كلما كبر المستودع طال نشر Pages قليلًا بعد كل رفع.<br>• الحذف يزيل الملف من آخر نسخة، لكنه يبقى في سجل Git القديم.<br>• لا تشارك التوكن ولا تضعه في أي ملف. التوكن محفوظ على جهازك فقط، ويمكنك إلغاؤه من GitHub في أي وقت.</div></details>`;
+}
+/* ---------- نوافذ ---------- */
+const ov=$('#ov');let ovH=false,skipPop=0;
+function openOv(html){$('#ovBody').innerHTML=html;ov.classList.add('open');if(!ovH){ovH=true;try{history.pushState({ov:1},'')}catch(e){ovH=false}}}
+function closeOv(fromPop){
+  ov.classList.remove('open');St.edit=null;
+  if(ovH&&!fromPop){ovH=false;skipPop++;try{history.back()}catch(e){skipPop--}}else ovH=false;
+}
+window.addEventListener('popstate',e=>{
+  if(skipPop>0){skipPop--;return}
+  if(ov.classList.contains('open')){closeOv(true);return}
+  if(!St.cfg)return;
+  go((e.state&&e.state.t)||'home',true);
+});
+function confirmBox(msg,label){return new Promise(res=>{
+  openOv(`<h3>${esc(msg)}</h3><div class="acts"><button class="btn ghost" data-r="0">إلغاء</button><button class="btn danger" data-r="1">${esc(label||'تأكيد')}</button></div>`);
+  $('#ovBody').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;$('#ovBody').onclick=null;closeOv();res(b.dataset.r==='1')};
+})}
+function openEdit(it){
+  St.edit={id:it.id,cover:null,orig:it};
+  openOv(`<h3>تعديل البيانات</h3>
+  ${it.source==='link'?`<label class="field"><span>رابط الملف الصوتي</span><input id="eU" type="url" dir="ltr" value="${esc(it.audioUrl||'')}"></label>`:''}
+  <label class="field"><span>العنوان *</span><input id="eT" maxlength="150" value="${esc(it.title)}"></label>
+  <label class="field"><span>القارئ / الفنان / المحاضر</span><input id="eA" maxlength="120" value="${esc(it.artist||'')}"></label>
+  <label class="field"><span>الوصف</span><textarea id="eD" maxlength="1000">${esc(it.description||'')}</textarea></label>
+  <label class="field"><span>التصنيف</span><select id="eC">${CATS.map(([k,n])=>`<option value="${k}"${it.category===k?' selected':''}>${n}</option>`).join('')}</select></label>
+  ${it.source==='link'?`<label class="field"><span>رابط الغلاف</span><input id="eCU" type="url" dir="ltr" value="${esc(it.coverUrl||'')}"></label>`:`<div style="display:flex;align-items:center;gap:10px;margin:8px 0"><div class="cv" id="eCv">${cover(it)}</div><button class="btn sm ghost" data-e="cover">تغيير الغلاف</button></div>`}
+  <label class="opt"><span>منشور</span><span class="sw"><input type="checkbox" id="eP" ${it.published?'checked':''}><i></i></span></label>
+  <label class="opt"><span>★ مميز (يظهر أولًا في التطبيق)</span><span class="sw"><input type="checkbox" id="eF" ${it.featured?'checked':''}><i></i></span></label>
+  <div class="note err hide" id="eM"></div>
+  <div class="acts"><button class="btn ghost" data-e="x">إغلاق</button><button class="btn" data-e="save">حفظ</button></div>`);
+}
+async function saveEdit(){
+  const e=St.edit,it=e.orig,m=$('#eM'),say=t=>{m.textContent=t;m.classList.remove('hide')};
+  const title=$('#eT').value.trim();if(!title){say('العنوان مطلوب');return}
+  const btn=document.querySelector('[data-e=save]');btn.disabled=true;
+  const f={title,artist:$('#eA').value.trim()||null,description:$('#eD').value.trim()||null,category:$('#eC').value,published:$('#eP').checked,featured:$('#eF').checked,updatedAt:Date.now()};
+  const add=[],del=[];
+  try{
+    if(it.source==='link'){
+      const au2=normalizeUrl($('#eU').value).url;
+      if(!okUrl(au2)){btn.disabled=false;say('رابط الملف الصوتي غير صالح');return}
+      if(au2!==it.audioUrl){f.audioUrl=au2;f.duration=null}
+      let cu=($('#eCU').value||'').trim();if(cu)cu=normalizeUrl(cu).url;
+      if(cu&&!okUrl(cu)){btn.disabled=false;say('رابط الغلاف غير صالح');return}f.coverUrl=cu||null;
+    }else if(e.cover){
+      const np=P('covers',Date.now()+'-'+rnd()+'.jpg');
+      add.push({path:np,sha:await uploadBlob(e.cover)});f.coverUrl=U(np);f.coverPath=np;
+      if(it.coverPath&&!St.items.some(x=>x.id!==it.id&&x.coverPath===it.coverPath))del.push(it.coverPath);
+    }
+    await commitChanges('تعديل: '+title.slice(0,60),{add,del,mutate:a=>a.map(x=>x.id===it.id?Object.assign({},x,f):x)});
+    closeOv();toast('تم حفظ التعديلات. '+PUBMSG,5000);refreshView();
+  }catch(er){btn.disabled=false;say(friendly(er))}
+}
+async function patchItems(ids,fields,msg,ok){
+  const S=new Set(ids);
+  try{
+    await commitChanges(msg,{mutate:a=>a.map(x=>S.has(x.id)?Object.assign({},x,fields,{updatedAt:Date.now()}):x)});
+    toast(ok+' '+PUBMSG,5000);refreshView();
+  }catch(e){toast(friendly(e))}
+}
+const setPub=(ids,v)=>patchItems(ids,{published:v},(v?'نشر ':'إخفاء ')+ids.length+' عنصر',v?'تم النشر.':'تم الإخفاء (يمكن إظهارها لاحقًا).');
+const setFeat=(ids,v)=>patchItems(ids,{featured:v},(v?'تمييز ':'إلغاء تمييز ')+ids.length+' عنصر',v?'تم التمييز.':'أُلغي التمييز.');
+function pickCat(){
+  openOv(`<h3>نقل ${St.sel.size} عنصر إلى تصنيف</h3><div class="menu">${CATS.map(([k,n])=>`<button data-mc="${k}">${ico('folder')} ${n}</button>`).join('')}</div><div class="acts"><button class="btn ghost" data-e="x">إلغاء</button></div>`);
+}
+function pickArtist(){
+  openOv(`<h3>تعيين القارئ / الفنان لـ ${St.sel.size} عنصر</h3><label class="field"><span>الاسم</span><input id="bA" maxlength="120"></label><div class="acts"><button class="btn ghost" data-e="x">إلغاء</button><button class="btn" data-e="bartsave">تطبيق</button></div>`);
+}
+async function delItems(items){
+  const S=new Set(items.map(i=>i.id)),used=new Set(St.items.filter(i=>!S.has(i.id)).map(i=>i.coverPath).filter(Boolean));
+  const del=[];items.forEach(i=>{if(i.storagePath)del.push(i.storagePath);if(i.coverPath&&!used.has(i.coverPath))del.push(i.coverPath)});
+  try{
+    await commitChanges('حذف '+items.length+' عنصر',{del:[...new Set(del)],mutate:a=>a.filter(x=>!S.has(x.id))});
+    if(St.play&&S.has(St.play))stopPlay();
+    St.sel.clear();refreshView();toast(`تم حذف ${items.length} من الكتالوج. `+PUBMSG,5000);
+  }catch(e){toast(friendly(e))}
+}
+/* ---------- نسخ احتياطي ---------- */
+function exportCat(){
+  const t=JSON.stringify({version:1,exportedAt:Date.now(),items:St.items},null,1);
+  try{const b=new Blob([t],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='catalog-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}catch(e){}
+  copy(t);
+}
+function openImport(){
+  openOv(`<h3>استيراد / استعادة الكتالوج</h3><div class="note">الصق محتوى ملف النسخة الاحتياطية (JSON). تُدمج العناصر حسب المعرّف، ويُستبدل ما يطابقه.</div><textarea class="big" id="impT" placeholder='{"items":[…]}'></textarea><div class="note err hide" id="impM"></div><div class="acts"><button class="btn ghost" data-e="x">إلغاء</button><button class="btn" data-e="impgo">استيراد</button></div>`);
+}
+async function doImport(){
+  const m=$('#impM'),say=t=>{m.textContent=t;m.classList.remove('hide')};let j;
+  try{j=JSON.parse($('#impT').value)}catch(e){say('النص ليس JSON صالحًا');return}
+  const rows=(Array.isArray(j)?j:j.items);
+  if(!Array.isArray(rows)){say('لم يُعثر على قائمة items');return}
+  const ok=rows.filter(x=>x&&x.id&&x.title&&okUrl(x.audioUrl));
+  if(!ok.length){say('لا توجد عناصر صالحة (تحتاج id وtitle وaudioUrl بصيغة https)');return}
+  const btn=document.querySelector('[data-e=impgo]');btn.disabled=true;
+  try{
+    const M=new Map(ok.map(x=>[x.id,x]));
+    await commitChanges('استيراد '+ok.length+' عنصر',{mutate:a=>a.map(x=>M.has(x.id)?M.get(x.id):x).concat(ok.filter(x=>!a.some(y=>y.id===x.id)))});
+    closeOv();toast('تم استيراد '+ok.length+' عنصر. '+PUBMSG,5000);refreshView();
+  }catch(e){btn.disabled=false;say(friendly(e))}
+}
+/* ---------- معاينة ---------- */
+const au=$('#au');
+try{au.referrerPolicy='no-referrer'}catch(e){}
+function playItem(it){
+  if(St.play===it.id){au.paused?au.play().catch(()=>{}):au.pause();return}
+  St.play=it.id;au.src=it.audioUrl;$('#plT').textContent=it.title;$('#pl').classList.add('show');au.play().catch(()=>toast('تعذر تشغيل المقطع'));drawList();
+}
+function stopPlay(){au.pause();au.removeAttribute('src');au.load();St.play=null;$('#pl').classList.remove('show');drawList()}
+au.addEventListener('play',drawList);au.addEventListener('pause',drawList);au.addEventListener('error',()=>{if(au.getAttribute('src'))toast('تعذر تشغيل المقطع. إن كان ملفًا مرفوعًا حديثًا فانتظر اكتمال نشر Pages ثم أعد المحاولة')});
+$('#plX').onclick=stopPlay;$('#plBtn').innerHTML=ico('play');$('#plBtn').onclick=()=>au.paused?au.play().catch(()=>{}):au.pause();
+
+/* ============ الأحداث ============ */
+$('#bnav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab)});
+root.addEventListener('click',async e=>{
+  if(e.target.closest('#login')){doLogin();return}
+  if(e.target.closest('#out')){logout();return}
+  const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+  const sg=e.target.closest('[data-seg]');if(sg){St.vis=sg.dataset.seg;drawList();return}
+  const cc=e.target.closest('[data-cc]');if(cc){St.cat=cc.dataset.cc;drawList();return}
+  const a=e.target.closest('[data-a]');if(!a)return;const act=a.dataset.a,row=e.target.closest('.row'),id=row&&row.dataset.id,it=id&&St.items.find(x=>x.id===id);
+  if(act==='reload')loadCatalog();
+  else if(act==='logout')logout();
+  else if(act==='sel'||(act==='selall')){
+    if(act==='sel'&&it){St.sel.has(id)?St.sel.delete(id):St.sel.add(id)}
+    else{const v=visible();if(v.every(i=>St.sel.has(i.id)))v.forEach(i=>St.sel.delete(i.id));else v.forEach(i=>St.sel.add(i.id))}
+    drawList();
+  }
+  else if(act==='play'&&it)playItem(it);
+  else if(act==='edit'&&it)openEdit(it);
+  else if(act==='feat'&&it)setFeat([id],!it.featured);
+  else if(act==='vis'&&it)setPub([id],!it.published);
+  else if(act==='del'&&it){if(await confirmBox('حذف «'+it.title+'» نهائيًا من الكتالوج؟ سيختفي من جميع المستخدمين.'+(it.storagePath?' وسيُحذف الملف من المستودع أيضًا.':'')+' (للإخفاء المؤقت استخدم زر العين)','حذف نهائي'))delItems([it])}
+  else if(act==='bpub')setPub([...St.sel],true);
+  else if(act==='bhide')setPub([...St.sel],false);
+  else if(act==='bfeat')setFeat([...St.sel],true);
+  else if(act==='bunfeat')setFeat([...St.sel],false);
+  else if(act==='bcat')pickCat();
+  else if(act==='bart')pickArtist();
+  else if(act==='bdel'){const items=St.items.filter(i=>St.sel.has(i.id));if(items.length&&await confirmBox('حذف '+items.length+' ملف نهائيًا من الكتالوج؟','حذف نهائي'))delItems(items)}
+  else if(act==='bclr'){St.sel.clear();drawList()}
+  else if(act==='pick')$('#fAudio').click();
+  else if(act==='cover'){$('#fCover').dataset.mode='up';$('#fCover').click()}
+  else if(act==='nocover'){const u=St.up;if(u.coverURL)URL.revokeObjectURL(u.coverURL);u.cover=null;u.coverURL='';drawUp()}
+  else if(act==='qrm'){const i=+e.target.closest('.qi').dataset.i;St.up.queue.splice(i,1);drawQ()}
+  else if(act==='ucancel'){St.up.cancel=true;St.up.ctls.forEach(c=>c.abort())}
+  else if(act==='upload')uploadAll();
+  else if(act==='lnsave')saveLink();
+  else if(act==='cpurl')copy(catalogUrl());
+  else if(act==='cpsnip')copy(SNIP.replace('__URL__',catalogUrl()));
+  else if(act==='ping'){ping();toast('أُرسل إشعار للتطبيق ليحدّث نفسه')}
+  else if(act==='export')exportCat();
+  else if(act==='import')openImport();
+});
+root.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='q'){St.q=t.value;drawList()}
+  else if(t.dataset&&t.dataset.f){const i=+t.closest('.qi').dataset.i;St.up.queue[i][t.dataset.f]=t.value}
+  else if(t.id==='ud')St.up.desc=t.value;
+  else if(t.id==='lu'&&St.ln.force){St.ln.force=false;const b=$('#lgo');if(b)b.textContent='حفظ ونشر'}
+});
+root.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='fs'){St.sort=t.value;drawList()}
+  else if(t.id==='uc')St.up.cat=t.value;else if(t.id==='up')St.up.pub=t.checked;
+  else if(t.id==='thSel'){lsSet('sada_theme',t.value);applyTheme()}
+  else if(t.id==='lockSw'){
+    LOCK=t.checked;lsSet('sada_lock',LOCK?'1':'0');
+    if(St.cfg)saveCfg(St.cfg);
+    toast(LOCK?'تم تفعيل القفل: يُحفظ التوكن لهذه الجلسة فقط':'تم إيقاف القفل: سيبقى التوكن محفوظًا على هذا الجهاز');
+  }
+});
+ov.addEventListener('click',async e=>{
+  if(e.target===ov){closeOv();return}
+  const mc=e.target.closest('[data-mc]');
+  if(mc){const ids=[...St.sel],k=mc.dataset.mc;closeOv();patchItems(ids,{category:k},'نقل '+ids.length+' عنصر إلى '+catLabel(k),'تم النقل.');return}
+  const b=e.target.closest('[data-e]');if(!b)return;
+  if(b.dataset.e==='x')closeOv();
+  else if(b.dataset.e==='save')saveEdit();
+  else if(b.dataset.e==='cover'){$('#fCover').dataset.mode='edit';$('#fCover').click()}
+  else if(b.dataset.e==='bartsave'){const v=$('#bA').value.trim(),ids=[...St.sel];closeOv();patchItems(ids,{artist:v||null},'تعيين القارئ لـ '+ids.length+' عنصر','تم التعيين.')}
+  else if(b.dataset.e==='impgo')doImport();
+});
+$('#fAudio').onchange=e=>{const l=Array.from(e.target.files||[]);e.target.value='';if(l.length)addFiles(l)};
+$('#fCover').onchange=async e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  const blob=await shrinkImage(f,600);if(!blob){toast('تعذر قراءة الصورة');return}
+  if(e.target.dataset.mode==='edit'&&St.edit){St.edit.cover=blob;const c=$('#eCv');if(c)c.innerHTML=`<img src="${URL.createObjectURL(blob)}" alt="">`}
+  else{const u=St.up;if(u.coverURL)URL.revokeObjectURL(u.coverURL);u.cover=blob;u.coverURL=URL.createObjectURL(blob);if(St.tab==='up')drawUp()}
+};
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('تم النسخ')}catch(e){
+  try{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('تم النسخ')}catch(_){toast('تعذر النسخ، حدّد النص يدويًا')}}}
+window.addEventListener('beforeunload',e=>{if(St.up.busy){e.preventDefault();e.returnValue=''}});
+window.addEventListener('offline',()=>toast('انقطع الاتصال بالإنترنت'));
+
+/* ============ تشغيل ============ */
+applyTheme();
+St.cfg=loadCfg();
+try{history.replaceState({t:St.tab},'')}catch(e){}
+draw();
+if(St.cfg)loadCatalog();
+})();
+</script>
+</body>
+</html>
