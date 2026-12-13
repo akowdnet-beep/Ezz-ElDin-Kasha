@@ -94,14 +94,17 @@ code{direction:ltr;unicode-bidi:isolate;background:var(--surface2);padding:1px 6
 .wrap{padding-bottom:calc(150px + var(--sb))}
 .player{bottom:calc(76px + var(--sb))}
 .toast{bottom:calc(156px + var(--sb))}
-.bnav{position:fixed;inset-inline:0;bottom:0;z-index:30;display:flex;align-items:flex-end;background:color-mix(in srgb,var(--surface) 94%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + var(--sb))}
+.bnav{position:fixed;inset-inline:0;bottom:0;z-index:30;display:flex;align-items:center;background:color-mix(in srgb,var(--surface) 94%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:7px 6px calc(7px + var(--sb));min-height:66px;box-sizing:border-box}
 .bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 4px;border-radius:12px;color:var(--muted);font-size:11.5px;position:relative;min-width:0}
 .bnav button.on{color:var(--accent);font-weight:700}
 .bnav button.on::before{content:"";position:absolute;top:-7px;width:26px;height:3px;border-radius:3px;background:var(--accent)}
 .bnav .ic{width:24px;height:24px}
 .bnav button.main{color:var(--text)}
-.bnav button.main .mi{width:50px;height:50px;margin-top:-26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accent),#5b8cff);color:#fff;box-shadow:0 6px 16px rgba(124,92,255,.45)}
+.bnav button.main .mi{width:40px;height:40px;margin-top:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accent),#5b8cff);color:#fff;box-shadow:0 4px 12px rgba(124,92,255,.30)}
 .bnav button.main.on::before{display:none}
+.bnav button{overflow:visible}
+.bnav button.main .mi .ic{width:22px;height:22px}
+@media(max-width:380px){.bnav button{font-size:10px;padding-inline:0}.bnav .ic{width:21px;height:21px}.bnav button.main .mi{width:36px;height:36px}}
 .pill{flex:none;font-size:11.5px;padding:4px 10px;border-radius:999px;background:var(--surface2);color:var(--muted);white-space:nowrap}
 .pill.wait{background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--accent)}
 .pill.ok{background:color-mix(in srgb,var(--ok) 22%,transparent);color:var(--ok)}
@@ -179,8 +182,9 @@ details.card[open] summary{margin-bottom:8px}
    - الصلاحية: توكن GitHub (Fine-grained) بصلاحية Contents: Read and write.
    - لا يوجد في هذا الملف أي سر. التوكن يُحفظ على جهازك فقط.
    ========================================================================== */
-const CATS=[['quran','القرآن الكريم'],['lectures','المحاضرات'],['anasheed','الأناشيد'],['lessons','الدروس'],['audiobooks','الكتب الصوتية'],['other','أخرى']];
+let CATS=[['quran','القرآن الكريم'],['lectures','المحاضرات'],['anasheed','الأناشيد'],['lessons','الدروس'],['audiobooks','الكتب الصوتية'],['other','أخرى']];
 const catLabel=k=>(CATS.find(c=>c[0]===k)||['',k||'أخرى'])[1];
+const cleanCats=a=>Array.isArray(a)&&a.length?a.filter(x=>x&&x.id&&x.name).map(x=>[String(x.id),String(x.name)]):[['quran','القرآن الكريم'],['lectures','المحاضرات'],['anasheed','الأناشيد'],['lessons','الدروس'],['audiobooks','الكتب الصوتية'],['other','أخرى']];
 /* ==========================================================================
    >>> إعدادات المستودع: عدّلها مرة واحدة بعد إنشاء حسابك ومستودعك الجديد <<<
    repo   : اسم-الحساب/اسم-المستودع   مثال: sheikh-kasha/kasha-app
@@ -320,7 +324,7 @@ function friendly(e){
 }
 
 /* ============ GitHub API ============ */
-const St={cfg:null,items:[],loaded:false,err:'',tab:'home',q:'',cat:'all',vis:'all',sort:'new',pubs:{s:'idle',t:0},sel:new Set(),
+const St={cfg:null,categories:CATS,items:[],loaded:false,err:'',tab:'home',q:'',cat:'all',vis:'all',sort:'new',pubs:{s:'idle',t:0},sel:new Set(),
   up:{queue:[],busy:false,cancel:false,cat:'quran',desc:'',pub:true,cover:null,coverURL:'',ctls:new Set(),cShared:null,run:[]},
   ln:{force:false,lastUrl:''},edit:null,play:null};
 const root=$('#root');
@@ -389,7 +393,7 @@ async function uploadBlob(blob,onProg){
 async function readCatalogAt(ref){
   try{
     const t=await gh(`${repoBase()}/contents/${P('catalog.json')}?ref=${encodeURIComponent(ref)}`,{accept:'application/vnd.github.raw+json',text:true});
-    const j=JSON.parse(t);return Array.isArray(j.items)?j.items:(Array.isArray(j)?j:[]);
+    const j=JSON.parse(t);if(Array.isArray(j.categories))CATS=cleanCats(j.categories);St.categories=CATS;return Array.isArray(j.items)?j.items:(Array.isArray(j)?j:[]);
   }catch(e){if(e.status===404)return [];throw e}
 }
 /* يجمع كل التعديلات (ملفات جديدة/محذوفة + تعديل الكتالوج) في commit واحد */
@@ -400,7 +404,9 @@ async function commitChanges(msg,o){
     const parent=ref.object.sha;
     const pc=await gh(`${base}/git/commits/${parent}`);
     const items=o.mutate(await readCatalogAt(parent));
-    const cat={version:1,updatedAt:Date.now(),items};
+    const categories=o.categories||CATS.map(([id,name])=>({id,name}));
+    CATS=cleanCats(categories);St.categories=CATS;
+    const cat={version:2,updatedAt:Date.now(),categories,items};
     const mk=withDel=>[...add.map(a=>({path:a.path,mode:'100644',type:'blob',sha:a.sha})),...(withDel?del.map(p=>({path:p,mode:'100644',type:'blob',sha:null})):[]),{path:P('catalog.json'),mode:'100644',type:'blob',content:JSON.stringify(cat,null,1)}];
     let tree;
     try{tree=await gh(`${base}/git/trees`,{method:'POST',body:{base_tree:pc.tree.sha,tree:mk(true)}})}
@@ -490,7 +496,7 @@ function logout(){
 }
 
 /* ============ الرسم ============ */
-const NAV=[['home','الرئيسية','home'],['list','المنشورات','list'],['up','رفع','upload'],['ln','رابط','link'],['setup','الإعداد','settings']];
+const NAV=[['home','الرئيسية','home'],['list','المنشورات','list'],['up','رفع','upload'],['cats','التصنيفات','layers'],['ln','رابط','link'],['setup','الإعداد','settings']];
 function syncNav(){
   const n=$('#bnav');if(!n)return;n.classList.toggle('hide',!St.cfg);
   if(!St.cfg){n.innerHTML='';return}
@@ -530,6 +536,7 @@ function drawPane(){
     <div class="acts hide" id="batch" style="justify-content:flex-start"></div><div id="list"></div>`;drawList()}
   else if(St.tab==='up')drawUp();
   else if(St.tab==='ln')drawLn();
+  else if(St.tab==='cats')drawCategories();
   else drawSetup();
 }
 function visible(){
@@ -738,6 +745,36 @@ async function saveLink(){
     toast('تمت الإضافة. '+PUBMSG,5000);go('list');
   }catch(e){b.disabled=false;say(friendly(e)+' — لم يُنشر شيء','err')}
 }
+/* ---------- إدارة التصنيفات ---------- */
+function drawCategories(){
+  const rows=CATS.map(([id,name])=>{const count=St.items.filter(x=>x.category===id).length;return `<div class="row" style="align-items:center"><div class="grow"><b>${esc(name)}</b><div class="note">${count} ملف صوتي • المعرف: <code>${esc(id)}</code></div></div><button class="btn sm ghost" data-a="catEdit" data-id="${esc(id)}">تعديل الاسم</button><button class="btn sm danger" data-a="catDel" data-id="${esc(id)}">حذف</button></div>`}).join('');
+  $('#pane').innerHTML=`<div class="card"><h3>إدارة التصنيفات</h3><div class="note">أضف تصنيفات جديدة أو غيّر أسماء الحالية أو احذف غير المستخدم. ستظهر التغييرات تلقائيًا في تطبيق المستمعين بعد تحديث الكتالوج.</div><button class="btn" data-a="catAdd">＋ إضافة تصنيف جديد</button></div><div class="card"><h3>التصنيفات الحالية (${CATS.length})</h3>${rows||'<div class="empty">لا توجد تصنيفات</div>'}</div>`;
+}
+async function saveCategories(next,msg){
+  if(!next.length){toast('يجب الإبقاء على تصنيف واحد على الأقل');return}
+  const old=CATS;CATS=next;St.categories=CATS;
+  try{await commitChanges(msg,{categories:CATS.map(([id,name])=>({id,name})),mutate:a=>a});St.cat='all';drawCategories();toast('تم حفظ التصنيفات ونشرها');}
+  catch(e){CATS=old;St.categories=old;toast(friendly(e));}
+}
+function categoryAction(act,id){
+  if(act==='catAdd'){
+    const name=prompt('اكتب اسم التصنيف الجديد:');if(!name||!name.trim())return;
+    const n=name.trim();if(CATS.some(x=>x[1].toLowerCase()===n.toLowerCase())){toast('هذا التصنيف موجود بالفعل');return}
+    let key=n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||('cat-'+Date.now());if(CATS.some(x=>x[0]===key))key+='-'+Date.now().toString(36);
+    saveCategories([...CATS,[key,n]],'إضافة تصنيف: '+n);return;
+  }
+  const at=CATS.findIndex(x=>x[0]===id);if(at<0)return;
+  if(act==='catEdit'){
+    const name=prompt('تعديل اسم التصنيف:',CATS[at][1]);if(!name||!name.trim())return;
+    const next=CATS.map((x,i)=>i===at?[x[0],name.trim()]:x);saveCategories(next,'تعديل تصنيف');
+  }else if(act==='catDel'){
+    if(CATS.length===1){toast('لا يمكن حذف آخر تصنيف');return}
+    const fallback=CATS.find(x=>x[0]!==id)[0];
+    if(!confirm('حذف التصنيف؟ سيتم نقل الملفات التابعة له إلى: '+catLabel(fallback)))return;
+    const next=CATS.filter(x=>x[0]!==id);const old=CATS;CATS=next;
+    commitChanges('حذف تصنيف',{categories:next.map(([id,name])=>({id,name})),mutate:a=>a.map(x=>x.category===id?Object.assign({},x,{category:fallback,updatedAt:Date.now()}):x)}).then(()=>{St.categories=CATS;drawCategories();toast('تم حذف التصنيف ونقل ملفاته')}).catch(e=>{CATS=old;St.categories=old;toast(friendly(e))});
+  }
+}
 /* ---------- الإعداد ---------- */
 const SNIP=`// داخل التطبيق: اقرأ الكتالوج من GitHub Pages
 const CATALOG_URL = "__URL__";
@@ -904,6 +941,7 @@ root.addEventListener('click',async e=>{
   const sg=e.target.closest('[data-seg]');if(sg){St.vis=sg.dataset.seg;drawList();return}
   const cc=e.target.closest('[data-cc]');if(cc){St.cat=cc.dataset.cc;drawList();return}
   const a=e.target.closest('[data-a]');if(!a)return;const act=a.dataset.a,row=e.target.closest('.row'),id=row&&row.dataset.id,it=id&&St.items.find(x=>x.id===id);
+  if(act==='catAdd'||act==='catEdit'||act==='catDel'){categoryAction(act,a.dataset.id);return}
   if(act==='reload')loadCatalog();
   else if(act==='logout')logout();
   else if(act==='sel'||(act==='selall')){
