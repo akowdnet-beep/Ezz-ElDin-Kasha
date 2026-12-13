@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797204146640,
+ "updatedAt": 1797204170751,
  "categories": [
   {
    "id": "quran",
@@ -20,7 +20,7 @@
   },
   {
    "id": "audiobooks",
-   "name": "خطب جمعة"
+   "name": "منوع"
   },
   {
    "id": "other",
