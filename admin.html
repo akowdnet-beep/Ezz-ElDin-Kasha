@@ -168,6 +168,7 @@ details.card[open] summary{margin-bottom:8px}
 <div class="toast" id="toast"></div>
 <input type="file" id="fAudio" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.flac" multiple class="hide">
 <input type="file" id="fCover" accept="image/*" class="hide">
+<input type="file" id="fReplaceAudio" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.flac" class="hide">
 
 <script>
 (()=>{'use strict';
@@ -575,7 +576,7 @@ function drawList(){
   l.innerHTML=`<div style="display:flex;justify-content:space-between;color:var(--muted);font-size:13px;padding:2px 6px 8px"><span>${v.length} ملف</span><button data-a="selall" style="color:var(--accent)">${allSel?'إلغاء تحديد الكل':'تحديد الكل'}</button></div>`+
   v.map(i=>{const on=St.sel.has(i.id),pl=St.play===i.id&&!$('#au').paused;
     return `<div class="row${on?' sel':''}" data-id="${esc(i.id)}"><span class="ck${on?' on':''}" data-a="sel">${on?ico('check'):''}</span><div class="cv">${cover(i)}</div><div class="meta" data-a="edit"><div class="t">${i.featured?'★ ':''}${esc(i.title)}</div><div class="s">${rowMeta(i)}</div></div><span class="badge${i.published?' ok':''}">${i.published?'منشور':'مخفي'}</span>
-    <button class="ib" data-a="play" aria-label="استماع">${ico(pl?'pause':'play')}</button><button class="ib star${i.featured?' on':''}" data-a="feat" aria-label="تمييز">${ico('star')}</button><button class="ib" data-a="vis" aria-label="${i.published?'إخفاء':'نشر'}">${ico(i.published?'eyeoff':'eye')}</button><button class="ib" data-a="del" aria-label="حذف" style="color:var(--danger)">${ico('trash')}</button></div>`}).join('');
+    <button class="ib" data-a="edit" title="تعديل البيانات" aria-label="تعديل البيانات">${ico('edit')}</button><button class="ib" data-a="play" title="استماع" aria-label="استماع">${ico(pl?'pause':'play')}</button><button class="ib star${i.featured?' on':''}" data-a="feat" title="تمييز" aria-label="تمييز">${ico('star')}</button><button class="ib" data-a="vis" title="${i.published?'إخفاء':'نشر'}" aria-label="${i.published?'إخفاء':'نشر'}">${ico(i.published?'eyeoff':'eye')}</button><button class="ib" data-a="del" title="حذف نهائي" aria-label="حذف" style="color:var(--danger)">${ico('trash')}</button></div>`}).join('');
 }
 /* ---------- رفع ملفات ---------- */
 function drawUp(){
@@ -756,7 +757,11 @@ function drawSetup(){
   <div class="card"><h3>الاتصال الحالي</h3>
   <div class="note">المستودع: <code>${esc(c.owner+'/'+c.repo)}</code><br>الفرع: <code>${esc(c.branch)}</code> • المجلد: <code>${esc(c.dir)}</code><br>رابط الموقع: <code>${esc(c.site)}</code><br>رابط الكتالوج (الذي يقرؤه التطبيق):</div>
   <pre>${esc(url)}</pre>
-  <div class="acts"><button class="btn sm ghost" data-a="cpurl">نسخ رابط الكتالوج</button><button class="btn sm ghost" data-a="ping">إشعار التطبيق بالتحديث</button><button class="btn sm danger" data-a="logout">تسجيل الخروج</button></div></div>
+  <div class="acts"><button class="btn sm ghost" data-a="cpurl">نسخ رابط الكتالوج</button><button class="btn sm ghost" data-a="ping">إشعار التطبيق بالتحديث</button><button class="btn sm ghost" data-a="testconn">فحص الاتصال والصلاحيات</button><button class="btn sm danger" data-a="logout">تسجيل الخروج</button></div></div>
+  <div class="card"><h3>إدارة المحتوى والتشغيل</h3>
+  <div class="note">يمكنك من تبويب «المنشورات» تعديل العنوان والقارئ والوصف والتصنيف، تغيير الغلاف، استبدال الملف الصوتي، إخفاء المحتوى أو نشره، وحذف ملف واحد أو عدة ملفات دفعة واحدة.</div>
+  <div class="acts" style="justify-content:flex-start"><button class="btn sm ghost" data-a="reload">إعادة تحميل الكتالوج</button><button class="btn sm ghost" data-a="export">نسخة احتياطية الآن</button></div>
+  <div class="note warn">تنبيه التخزين: المستودع الحالي هو GitHub. الملفات الكبيرة جدًا قد تفشل بسبب حدود GitHub وحجم طلبات API. للملفات الصوتية الكبيرة بصورة مستمرة، الأفضل نقل ملفات الصوت إلى تخزين مخصص مثل Firebase Storage أو خدمة تخزين تدعم الرفع المجزأ، مع إبقاء الكتالوج وروابط الصوت متوافقة مع التطبيق.</div></div>
   <div class="card"><h3>نسخ احتياطي</h3><div class="note">احفظ نسخة من قائمة المحتوى (الكتالوج) أو استعدها. الاستعادة تدمج العناصر حسب المعرّف (id) ولا تحذف الموجود.</div>
   <div class="acts" style="justify-content:flex-start"><button class="btn sm ghost" data-a="export">${ico('down')} تصدير الكتالوج</button><button class="btn sm ghost" data-a="import">${ico('upload')} استيراد / استعادة</button></div></div>
   <details class="card"><summary>خطوات الإعداد (مرة واحدة)</summary>
@@ -786,9 +791,10 @@ function confirmBox(msg,label){return new Promise(res=>{
   $('#ovBody').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;$('#ovBody').onclick=null;closeOv();res(b.dataset.r==='1')};
 })}
 function openEdit(it){
-  St.edit={id:it.id,cover:null,orig:it};
+  St.edit={id:it.id,cover:null,audioFile:null,orig:it};
   openOv(`<h3>تعديل البيانات</h3>
   ${it.source==='link'?`<label class="field"><span>رابط الملف الصوتي</span><input id="eU" type="url" dir="ltr" value="${esc(it.audioUrl||'')}"></label>`:''}
+  <div class="card" style="padding:10px;margin:8px 0"><b>ملف الصوت الحالي</b><div class="note" id="eAudioInfo">${esc(it.storagePath||it.audioUrl||'غير محدد')}</div><button class="btn sm ghost" type="button" data-e="replace">استبدال الملف الصوتي من الجهاز</button><div class="note" id="eAudioPick">لم يتم اختيار ملف بديل.</div></div>
   <label class="field"><span>العنوان *</span><input id="eT" maxlength="150" value="${esc(it.title)}"></label>
   <label class="field"><span>القارئ / الفنان / المحاضر</span><input id="eA" maxlength="120" value="${esc(it.artist||'')}"></label>
   <label class="field"><span>الوصف</span><textarea id="eD" maxlength="1000">${esc(it.description||'')}</textarea></label>
@@ -806,7 +812,17 @@ async function saveEdit(){
   const f={title,artist:$('#eA').value.trim()||null,description:$('#eD').value.trim()||null,category:$('#eC').value,published:$('#eP').checked,featured:$('#eF').checked,updatedAt:Date.now()};
   const add=[],del=[];
   try{
-    if(it.source==='link'){
+    if(e.audioFile){
+      const file=e.audioFile,ext=extOf(file.name)||'mp3';
+      const path=P('audio',Date.now()+'-'+rnd()+'.'+ext);
+      const sha=await uploadBlob(file,(p,msg)=>{if(msg)say(msg+' • '+Math.round(p*100)+'%')});
+      add.push({path,sha});
+      if(it.storagePath)del.push(it.storagePath);
+      f.audioUrl=U(path);f.storagePath=path;f.size=file.size;f.mime=file.type||MIMES[ext]||'audio/mpeg';
+      try{const pr=await probe(file);f.duration=pr.duration||null}catch(_){f.duration=null}
+      f.source='upload';
+    }
+    if(it.source==='link'&&!e.audioFile){
       const au2=normalizeUrl($('#eU').value).url;
       if(!okUrl(au2)){btn.disabled=false;say('رابط الملف الصوتي غير صالح');return}
       if(au2!==it.audioUrl){f.audioUrl=au2;f.duration=null}
@@ -920,6 +936,12 @@ root.addEventListener('click',async e=>{
   else if(act==='ping'){ping();toast('أُرسل إشعار للتطبيق ليحدّث نفسه')}
   else if(act==='export')exportCat();
   else if(act==='import')openImport();
+  else if(act==='testconn'){
+    const b=a;b.disabled=true;toast('جارٍ فحص المستودع والكتالوج…');
+    try{const info=await gh(repoBase());if(info.permissions&&info.permissions.push===false)throw Object.assign(new Error('لا توجد صلاحية كتابة على المستودع'),{status:403});const rows=await readCatalogAt(St.cfg.branch);St.items=rows;St.loaded=true;St.err='';refreshView();toast('الاتصال سليم • صلاحية المستودع متاحة • '+rows.length+' ملف في الكتالوج');}
+    catch(er){toast('فشل الفحص: '+friendly(er),6000)}
+    finally{b.disabled=false}
+  }
 });
 root.addEventListener('input',e=>{
   const t=e.target;
@@ -939,6 +961,20 @@ root.addEventListener('change',e=>{
     toast(LOCK?'تم تفعيل القفل: يُحفظ التوكن لهذه الجلسة فقط':'تم إيقاف القفل: سيبقى التوكن محفوظًا على هذا الجهاز');
   }
 });
+$('#fReplaceAudio').onchange=async e=>{
+  const file=e.target.files&&e.target.files[0];e.target.value='';
+  if(!file||!St.edit)return;
+  const info=$('#eAudioPick');
+  const valid=(file.type&&file.type.startsWith('audio/'))||EXT.test(file.name);
+  if(!valid){if(info)info.textContent='الملف المختار ليس ملفًا صوتيًا مدعومًا.';return}
+  if(file.size>MAXB){if(info)info.textContent='حجم الملف يتجاوز حد GitHub الحالي ('+MAXMB+' MB). استخدم رابطًا مباشرًا أو تخزينًا خارجيًا.';return}
+  if(info)info.textContent='جارٍ فحص الملف…';
+  const pr=await probe(file);
+  if(!pr.ok){if(info)info.textContent='تعذر التحقق من الملف. اختر ملفًا صوتيًا صالحًا.';return}
+  St.edit.audioFile=file;
+  if(info)info.textContent='الملف البديل: '+file.name+' • '+fmtSize(file.size)+' • '+fmt(pr.duration||0);
+};
+
 ov.addEventListener('click',async e=>{
   if(e.target===ov){closeOv();return}
   const mc=e.target.closest('[data-mc]');
@@ -946,6 +982,7 @@ ov.addEventListener('click',async e=>{
   const b=e.target.closest('[data-e]');if(!b)return;
   if(b.dataset.e==='x')closeOv();
   else if(b.dataset.e==='save')saveEdit();
+  else if(b.dataset.e==='replace')$('#fReplaceAudio').click();
   else if(b.dataset.e==='cover'){$('#fCover').dataset.mode='edit';$('#fCover').click()}
   else if(b.dataset.e==='bartsave'){const v=$('#bA').value.trim(),ids=[...St.sel];closeOv();patchItems(ids,{artist:v||null},'تعيين القارئ لـ '+ids.length+' عنصر','تم التعيين.')}
   else if(b.dataset.e==='impgo')doImport();
