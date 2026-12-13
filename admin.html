@@ -666,7 +666,7 @@ function drawQ(){
   const el=$('#uq');if(!el)return;const u=St.up;
   el.innerHTML=u.queue.map((it,i)=>`<div class="qi ${it.state}" data-i="${i}"><div style="display:flex;justify-content:space-between;gap:8px"><b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(it.file.name)}</b><span style="color:var(--muted);font-size:12.5px;flex:none">${fmtSize(it.file.size)} • ${fmt(it.dur)}</span></div>
   <input data-f="title" value="${esc(it.title)}" placeholder="العنوان" maxlength="150" ${u.busy||it.state==='done'?'disabled':''}><input data-f="artist" value="${esc(it.artist)}" placeholder="القارئ / الفنان / المحاضر" maxlength="120" ${u.busy||it.state==='done'?'disabled':''}>
-  ${(it.state==='run'||it.state==='done')?`<div class="prow"><div class="pbar"><i style="width:${pctOf(it)}%"></i></div><span class="pct">${pctOf(it)}%</span></div>`:''}<div class="st">${esc(it.msg||'')}</div>${u.busy||it.state==='done'||it.state==='run'?'':`<button class="btn sm ghost" data-a="qrm" style="margin-top:6px">إزالة من القائمة</button>`}</div>`).join('');
+  <div class="st">${esc(it.msg||'')}</div>${u.busy||it.state==='done'||it.state==='run'?'':`<button class="btn sm ghost" data-a="qrm" style="margin-top:6px">إزالة من القائمة</button>`}</div>`).join('');
 }
 async function addFiles(list){
   const u=St.up;const files=list.filter(f=>(f.type&&f.type.startsWith('audio/'))||EXT.test(f.name));
