@@ -660,7 +660,8 @@ function progStart(){if(!raf&&P.playing&&!document.hidden)raf=requestAnimationFr
 
 /* ============ عرض المكتبة ============ */
 const TABS=[['online','الصوتيات'],['fav','المفضلة'],['pls','القوائم']];
-const CATS=[['quran','القرآن الكريم'],['lectures','المحاضرات'],['anasheed','الأناشيد'],['lessons','الدروس'],['audiobooks','الكتب الصوتية'],['other','أخرى']];
+let CATS=[['quran','القرآن الكريم'],['lectures','المحاضرات'],['anasheed','الأناشيد'],['lessons','الدروس'],['audiobooks','الكتب الصوتية'],['other','أخرى']];
+const cleanCats=a=>Array.isArray(a)&&a.length?a.filter(x=>x&&x.id&&x.name).map(x=>[String(x.id),String(x.name)]):CATS;
 const catLabel=k=>(CATS.find(c=>c[0]===k)||['',k||'أخرى'])[1];
 function sortFn(){const s=S.set.sort;return s==='name'?(a,b)=>a.title.localeCompare(b.title,'ar'):s==='duration'?(a,b)=>(b.duration||0)-(a.duration||0):(a,b)=>b.added-a.added}
 const sortedAll=()=>[...Remote.list].sort(sortFn());
@@ -882,8 +883,10 @@ async function loadRemote(manual){
     const r=await fetch(CATALOG_URL+'?t='+Date.now(),{cache:'no-store',signal:ctrl.signal});
     if(!r.ok)throw new Error(r.status===404?'لم يُعثر على الكتالوج. تأكد من نشر GitHub Pages ومن رابط الكتالوج':'خطأ من الخادم ('+r.status+')');
     const j=await r.json();
+    if(!Array.isArray(j)&&Array.isArray(j.categories))CATS=cleanCats(j.categories);
     const rows=(Array.isArray(j)?j:(j.items||[])).filter(x=>x&&x.published!==false);
     const prev=new Set(Remote.list.map(t=>t.id));
+    if(!Array.isArray(j)&&Array.isArray(j.categories))CATS=cleanCats(j.categories);
     setCatalog(rows);
     const sig=remoteSig();if(sig!==Remote.sig)changed=true;Remote.sig=sig;
     const fresh=Remote.list.filter(t=>!prev.has(t.id));
@@ -892,7 +895,7 @@ async function loadRemote(manual){
       toast(fresh.length===1?'أُضيف الآن: '+fresh[0].title:'أُضيف الآن '+fresh.length+' مقاطع جديدة');renderTabs();
     }
     Remote.time=Date.now();Remote.state='ok';Remote.err='';
-    try{const js=JSON.stringify({time:Remote.time,rows});if(js.length<4000000)localStorage.setItem('sada.remote',js)}catch(e){}
+    try{const js=JSON.stringify({time:Remote.time,rows,categories:CATS.map(([id,name])=>({id,name}))});if(js.length<4000000)localStorage.setItem('sada.remote',js)}catch(e){}
     if(manual&&!auto)toast('تم تحديث المحتوى المنشور ('+Remote.list.length+')');
   }catch(e){
     if(!auto){Remote.err=friendly(e);Remote.state=Remote.list.length?'stale':'error';if(manual)toast(Remote.err)}
