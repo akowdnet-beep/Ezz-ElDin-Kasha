@@ -1,6 +1,32 @@
 {
- "version": 1,
- "updatedAt": 1797193616524,
+ "version": 2,
+ "updatedAt": 1797199109422,
+ "categories": [
+  {
+   "id": "quran",
+   "name": "القرآن الكريم"
+  },
+  {
+   "id": "lectures",
+   "name": "المحاضرات"
+  },
+  {
+   "id": "anasheed",
+   "name": "نصائح الفجر"
+  },
+  {
+   "id": "lessons",
+   "name": "الدروس"
+  },
+  {
+   "id": "audiobooks",
+   "name": "الكتب الصوتية"
+  },
+  {
+   "id": "other",
+   "name": "أخرى"
+  }
+ ],
  "items": [
   {
    "id": "1797193165013-rw4vog",
