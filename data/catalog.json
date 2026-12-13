@@ -1,0 +1,24 @@
+{
+ "version": 1,
+ "updatedAt": 1797190661835,
+ "items": [
+  {
+   "id": "1797190639907-mb1llg",
+   "title": "اذان الشيخ اسعد السر",
+   "artist": "مؤسسة المثنى للإبداع الرقمي",
+   "description": "مؤسسة المثنى للإبداع الرقمي",
+   "category": "other",
+   "audioUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/audio/1797190639907-mb1llg.mp3",
+   "coverUrl": null,
+   "storagePath": "data/audio/1797190639907-mb1llg.mp3",
+   "coverPath": null,
+   "duration": 132.5625,
+   "size": 5305054,
+   "mime": "audio/mpeg",
+   "published": true,
+   "source": "upload",
+   "createdAt": 1797190659181,
+   "updatedAt": 1797190659181
+  }
+ ]
+}
