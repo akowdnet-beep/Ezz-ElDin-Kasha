@@ -100,11 +100,9 @@ html,body{overscroll-behavior:none;overscroll-behavior-y:none}
   padding:0 env(safe-area-inset-right) var(--sb) env(safe-area-inset-left);box-sizing:border-box;border-radius:0;overflow:hidden;
   background:var(--surface);border-top:1px solid color-mix(in srgb,var(--text) 8%,transparent);
   transform:translate3d(0,0,0);will-change:transform;-webkit-user-select:none;user-select:none;touch-action:manipulation}
-.bn-ind{position:absolute;left:0;top:0;height:100%;width:0;pointer-events:none;opacity:0;
-  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 34%,var(--surface)) 0%,color-mix(in srgb,var(--accent) 14%,var(--surface)) 100%);
+.bn-ind{position:absolute;left:0;top:0;height:100%;width:0;pointer-events:none;opacity:0;background:color-mix(in srgb,var(--accent) 15%,var(--surface));
   transition:transform .45s cubic-bezier(.3,1,.4,1),width .45s cubic-bezier(.3,1,.4,1),opacity .25s}
-.bn-ind::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 2px 14px 1px color-mix(in srgb,var(--accent) 70%,transparent)}
-.bn-ind::after{content:"";position:absolute;left:0;right:0;top:0;height:70%;background:radial-gradient(ellipse 70% 100% at 50% 0,color-mix(in srgb,var(--accent) 38%,transparent),transparent 75%)}
+.bn-ind::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--accent)}
 .bnav.ready .bn-ind{opacity:1}
 .bnav.nomove .bn-ind{transition:none}
 .bnav button{position:relative;z-index:1;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 0 5px;color:var(--muted);font-size:11px;line-height:1.2;transition:color .3s}
@@ -113,8 +111,8 @@ html,body{overscroll-behavior:none;overscroll-behavior-y:none}
 .bnav button:active .bi{transform:scale(.88)}
 .bnav .ni{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke-width .3s,filter .3s}
 .bnav button .lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.bnav button.on{color:var(--text);font-weight:700}
-.bnav button.on .ni{stroke:var(--accent);stroke-width:2.1;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--accent) 65%,transparent))}
+.bnav button.on{color:var(--accent);font-weight:700}
+.bnav button.on .ni{stroke-width:2.1}
 .bnav button.on .bi{transform:translateY(-1px)}
 .bnav button.pop .bi{animation:bnPop .4s cubic-bezier(.3,1,.4,1)}
 @keyframes bnPop{0%{transform:translateY(4px) scale(.85);opacity:.6}100%{transform:translateY(-1px) scale(1);opacity:1}}
