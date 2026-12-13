@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797204960952,
+ "updatedAt": 1797205514792,
  "categories": [
   {
    "id": "quran",
@@ -30,8 +30,8 @@
  "items": [
   {
    "id": "1797201970745-74zc43",
-   "title": "خطبة جمعة بعنوان الكِبر للشيخ عزالدين كشة",
-   "artist": "مؤسسة المثنى للإبداع الرقمي",
+   "title": "خطبة جمعة بعنوان الكِبر",
+   "artist": "للشيخ عزالدين كشة",
    "description": "مؤسسة المثنى للإبداع الرقمي",
    "category": "lectures",
    "audioUrl": "https://dl.dropboxusercontent.com/scl/fi/s8sfgymd5xsep7a3u01is/_-MP3_160K.mp3?rlkey=cfvxb3dwlseyhacdbrnrduvay&st=32u0gaf8&raw=1",
@@ -45,7 +45,7 @@
    "published": true,
    "source": "link",
    "createdAt": 1797201970745,
-   "updatedAt": 1797204957483,
+   "updatedAt": 1797205505190,
    "featured": false
   },
   {
