@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797204279404,
+ "updatedAt": 1797204339548,
  "categories": [
   {
    "id": "quran",
@@ -24,7 +24,7 @@
   },
   {
    "id": "other",
-   "name": "منوع"
+   "name": "مرئي"
   }
  ],
  "items": [
