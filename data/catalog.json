@@ -1,7 +1,25 @@
 {
  "version": 1,
- "updatedAt": 1797190661835,
+ "updatedAt": 1797191123339,
  "items": [
+  {
+   "id": "1797191109624-0ixi26",
+   "title": "صِحابُ الدِّين | كلمات:هيا أحمد",
+   "artist": "مؤسسة المثنى للإبداع الرقمي",
+   "description": "مؤسسة المثنى للإبداع الرقمي",
+   "category": "quran",
+   "audioUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/audio/1797191109624-0ixi26.mp3",
+   "coverUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/covers/1797191109624-0ixi26.jpg",
+   "storagePath": "data/audio/1797191109624-0ixi26.mp3",
+   "coverPath": "data/covers/1797191109624-0ixi26.jpg",
+   "duration": 147,
+   "size": 2949307,
+   "mime": "audio/mpeg",
+   "published": true,
+   "source": "upload",
+   "createdAt": 1797191121311,
+   "updatedAt": 1797191121311
+  },
   {
    "id": "1797190639907-mb1llg",
    "title": "اذان الشيخ اسعد السر",
