@@ -300,9 +300,9 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
 <div class="ov" id="dlg"><div class="panel"><div id="dlgBody"></div></div></div>
 <div class="toast" id="toast"></div>
 
-<audio id="audio" preload="metadata"></audio>
-<audio id="audioR" preload="none"></audio>
-<audio id="audioF" crossorigin="anonymous" preload="none"></audio>
+<audio id="audio" preload="metadata" playsinline></audio>
+<audio id="audioR" preload="none" playsinline></audio>
+<audio id="audioF" crossorigin="anonymous" preload="none" playsinline></audio>
 <script>
 (()=>{'use strict';
 /* ==========================================================================
@@ -335,6 +335,11 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');cl
 /* عنصران صوتيان: المحلي يمر عبر المعالج الصوتي (معادل/جهير)، والمنشور يُبث مباشرة دون معالجة
    حتى لا يتعطل التشغيل إذا لم تُفعَّل ترويسات CORS على مساحة التخزين */
 const aLoc=$('#audio'),aRem=$('#audioR'),aFx=$('#audioF');let audio=aLoc;
+[aLoc,aRem,aFx].forEach(el=>{
+  el.setAttribute('playsinline','');
+  el.preload='metadata';
+  el.autoplay=false;
+});
 
 const DEF={theme:'dark',viz:true,volume:1,repeat:'off',shuffle:false,sort:'added',eqOn:true,preset:'flat',gains:[0,0,0,0,0],bass:0,virt:0,vizStyle:'bars',live:true};
 const S={set:Object.assign({},DEF,lsGet('sada.set',{})),q:'',tab:'online',detail:null,limit:300,items:[]};
@@ -547,6 +552,7 @@ on('loadedmetadata',()=>{const t=getT(P.cur);if(t&&isFinite(audio.duration)&&aud
 on('seeked',()=>msPos());
 on('timeupdate',()=>{
   tick();
+  checkSleepDeadline();
   const t=getT(P.cur);
   if(t&&!P.counted&&audio.currentTime>=Math.min(10,(dur()||20)/2)){P.counted=true;t.plays=(t.plays||0)+1}
   const now=Date.now();if(now-lastSave>5000){lastSave=now;saveLast()}
@@ -558,51 +564,107 @@ window.addEventListener('online',()=>{
   if(remoteOK())loadRemote(false);
   const t=getT(P.cur);if(t&&t.remote&&P.net==='error'&&P.intent){toast('عاد الاتصال، جارٍ إعادة المحاولة');retryPlay()}
 });
-/* ============ Media Session (إشعارات / سماعات / شاشة القفل — حسب دعم البيئة) ============ */
+/* ============ Media Session (إشعارات / سماعات / شاشة القفل) ============
+   تعتمد إتاحة لوحة الإشعار ومفاتيح السماعة على دعم Android WebView داخل App Creator.
+   هذه الواجهة تسجل أوامر النظام وتحدّث بيانات المقطع وحالة التشغيل باستمرار. */
+let mediaSessionReady=false;
 function setupMediaSession(){
-  if(!('mediaSession' in navigator))return;
+  if(!('mediaSession' in navigator))return false;
   const ms=navigator.mediaSession;
-  const h=(a,f)=>{try{ms.setActionHandler(a,f)}catch(e){}};
-  h('play',()=>{play()});
-  h('pause',()=>{pause()});
-  h('stop',()=>{pause()});
-  h('previoustrack',()=>{prev()});
-  h('nexttrack',()=>{next()});
+  const h=(action,fn)=>{try{ms.setActionHandler(action,fn);return true}catch(e){return false}};
+  h('play',()=>{wakeFX();play()});
+  h('pause',()=>pause());
+  h('stop',()=>pause());
+  h('previoustrack',()=>prev());
+  h('nexttrack',()=>next());
   h('seekbackward',d=>seekTo(audio.currentTime-((d&&d.seekOffset)||10)));
   h('seekforward',d=>seekTo(audio.currentTime+((d&&d.seekOffset)||10)));
-  h('seekto',d=>{if(d&&typeof d.seekTime==='number')seekTo(d.seekTime)});
+  h('seekto',d=>{
+    if(d&&typeof d.seekTime==='number'){
+      try{if(d.fastSeek&&typeof audio.fastSeek==='function')audio.fastSeek(d.seekTime);else seekTo(d.seekTime)}catch(e){seekTo(d.seekTime)}
+    }
+  });
+  h('skipad',()=>{});
+  mediaSessionReady=true;
+  return true;
 }
 function msPos(){
   if(!('mediaSession' in navigator)||!navigator.mediaSession.setPositionState)return;
-  const d=audio.duration;if(!isFinite(d)||d<=0)return;
-  try{navigator.mediaSession.setPositionState({duration:d,playbackRate:audio.playbackRate||1,position:Math.max(0,Math.min(audio.currentTime||0,d))})}catch(e){}
+  const d=audio.duration;
+  if(!isFinite(d)||d<=0)return;
+  try{
+    navigator.mediaSession.setPositionState({
+      duration:d,
+      playbackRate:audio.playbackRate||1,
+      position:Math.max(0,Math.min(audio.currentTime||0,d))
+    });
+  }catch(e){}
 }
 let _mk='';
-const imgType=u=>{const m=/^data:(image\/[a-z+.-]+)/i.exec(u||'');return m?m[1]:/\.png(\?|$)/i.test(u||'')?'image/png':/\.webp(\?|$)/i.test(u||'')?'image/webp':'image/jpeg'};
+const imgType=u=>{
+  const m=/^data:(image\/[a-z+.-]+)/i.exec(u||'');
+  return m?m[1]:/\.png(\?|$)/i.test(u||'')?'image/png':/\.webp(\?|$)/i.test(u||'')?'image/webp':'image/jpeg';
+};
 function updateMediaMeta(){
   if(!('mediaSession' in navigator))return;
   const ms=navigator.mediaSession,t=getT(P.cur);
   try{
-    if(!t){ms.playbackState='none';return}
+    if(!t){
+      ms.playbackState='none';
+      ms.metadata=null;
+      _mk='';
+      return;
+    }
     const k=[t.id,t.title,t.artist,t.album,t.cover].join('|');
     if(k!==_mk&&window.MediaMetadata){
-      _mk=k;let art=[];
-      if(t.cover){let src=t.cover;try{src=new URL(t.cover,location.href).href}catch(e){}const ty=imgType(t.cover);art=['96x96','128x128','256x256','512x512'].map(z=>({src,sizes:z,type:ty}))}
-      ms.metadata=new MediaMetadata({title:t.title||'',artist:t.artist||'',album:t.album||document.title,artwork:art});
+      _mk=k;
+      let art=[];
+      if(t.cover){
+        let src=t.cover;
+        try{src=new URL(t.cover,location.href).href}catch(e){}
+        const ty=imgType(t.cover);
+        art=['96x96','128x128','256x256','512x512'].map(z=>({src,sizes:z,type:ty}));
+      }
+      ms.metadata=new MediaMetadata({
+        title:t.title||'مقطع صوتي',
+        artist:t.artist||'الشيخ عزالدين كشة',
+        album:t.album||document.title,
+        artwork:art
+      });
     }
     ms.playbackState=(P.playing||(P.intent&&audio.readyState<3))?'playing':'paused';
     msPos();
   }catch(e){}
 }
-
+/* بعض نسخ WebView لا ترسل أحداث MediaSession للسماعات؛ ندعم مفاتيح الوسائط
+   القياسية كمسار إضافي عندما تصل إلى الصفحة. */
+document.addEventListener('keydown',e=>{
+  const k=e.key;
+  if(k==='MediaPlayPause'){e.preventDefault();toggle()}
+  else if(k==='MediaPlay'){e.preventDefault();play()}
+  else if(k==='MediaPause'){e.preventDefault();pause()}
+  else if(k==='MediaTrackNext'){e.preventDefault();next()}
+  else if(k==='MediaTrackPrevious'){e.preventDefault();prev()}
+});
 /* ============ مؤقت النوم ============ */
 const sleep={end:0,eot:false,timer:null};
 function sleepClear(){sleep.end=0;sleep.eot=false;clearInterval(sleep.timer);sleep.timer=null;$('#bSleep').classList.remove('on')}
 function sleepSet(min){
   sleepClear();
   if(min==='eot'){sleep.eot=true}
-  else{sleep.end=Date.now()+min*60000;sleep.timer=setInterval(()=>{if(Date.now()>=sleep.end){sleepClear();fadeOut()}},1000)}
+  else{
+    sleep.end=Date.now()+min*60000;
+    /* المؤقت الدوري مساعد فقط؛ فحص الموعد النهائي يتم أيضًا مع كل تحديث للصوت
+       وعند عودة التطبيق من الخلفية لأن Android قد يؤخر مؤقتات JavaScript. */
+    sleep.timer=setInterval(checkSleepDeadline,1000);
+  }
   $('#bSleep').classList.add('on');
+}
+function checkSleepDeadline(){
+  if(sleep.end&&Date.now()>=sleep.end){
+    sleepClear();
+    fadeOut();
+  }
 }
 function fadeOut(){
   const v=S.set.volume;let i=0;
@@ -663,7 +725,14 @@ function vizLoop(id){
   requestAnimationFrame(()=>vizLoop(id));
 }
 cv.addEventListener('click',()=>{const i=VSTY.findIndex(x=>x[0]===(S.set.vizStyle||'bars'));const n=VSTY[(i+1)%VSTY.length];S.set.vizStyle=n[0];saveSet();toast('شكل المرئيات: '+n[1])});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)saveLast();else{wakeFX();updateNow();tick();progStart();if(remoteOK()&&navigator.onLine&&S.set.live)loadRemote('auto')}vizCheck()});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)saveLast();
+  else{
+    wakeFX();checkSleepDeadline();updateNow();tick();progStart();
+    if(remoteOK()&&navigator.onLine&&S.set.live)loadRemote('auto');
+  }
+  vizCheck();
+});
 window.addEventListener('pagehide',saveLast);
 
 /* ============ مزامنة شريط التقدم مع الصوت (حلقة رسم سلسة أثناء التشغيل) ============ */
