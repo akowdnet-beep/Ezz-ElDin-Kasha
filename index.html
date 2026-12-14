@@ -468,9 +468,29 @@ async function load(id,o={}){
 async function play(){
   if(!P.cur){const first=sortedAll()[0];if(first)return start(first.id,sortedAll().map(t=>t.id));toast('لا يوجد محتوى منشور بعد');return}
   P.intent=true;ensureFX();if(audio===aFx)attachSrc(aFx);setVol(S.set.volume);
-  try{if(FX.ctx&&FX.ctx.state!=='running')await FX.ctx.resume()}catch(e){}
+  wakeFX();
   try{await audio.play()}catch(e){if(e&&e.name==='NotAllowedError')toast('اضغط تشغيل مرة أخرى');else if(e&&e.name!=='AbortError')onError()}
+  guardSilence();
 }
+/* إيقاظ المعالج الصوتي دون انتظار: الانتظار كان يعلّق التشغيل عند الضغط من السماعة/الإشعار فلا يخرج صوت */
+function wakeFX(){try{if(FX.ctx&&FX.ctx.state!=='running'){const p=FX.ctx.resume();if(p&&p.catch)p.catch(()=>{})}}catch(e){}}
+/* إن بقي المعالج متوقفًا (يحدث أحيانًا عند التشغيل من السماعة/الخلفية) يظهر التشغيل لكن بلا صوت:
+   نحوّل المقطع المنشور تلقائيًا إلى عنصر صوت عادي ليعمل الصوت فورًا */
+let silT=0;
+function guardSilence(){
+  clearTimeout(silT);
+  silT=setTimeout(()=>{
+    if(audio.paused||!P.intent||!FX.ctx||FX.ctx.state==='running')return;
+    if(!(audio===aLoc||(audio===aFx&&aFx._src)))return;
+    wakeFX();
+    silT=setTimeout(()=>{
+      if(audio.paused||!P.intent||!FX.ctx||FX.ctx.state==='running')return;
+      const t=getT(P.cur);
+      if(t&&t.remote&&audio===aFx)load(P.cur,{autoplay:true,startAt:audio.currentTime||0,plain:true});
+    },800);
+  },500);
+}
+['pointerdown','touchstart','click','keydown'].forEach(ev=>document.addEventListener(ev,wakeFX,{passive:true,capture:true}));
 function pause(){P.intent=false;audio.pause()}
 function toggle(){audio.paused?play():pause()}
 function step(dir,auto){
@@ -517,19 +537,20 @@ on('loadstart',()=>{const t=getT(P.cur);if(t&&t.remote)setNet('loading')});
 on('waiting',()=>{const t=getT(P.cur);if(t&&t.remote)setNet(navigator.onLine?'loading':'error',navigator.onLine?'':'انقطع الاتصال بالإنترنت')});
 on('stalled',()=>{const t=getT(P.cur);if(t&&t.remote&&!navigator.onLine)setNet('error','انقطع الاتصال بالإنترنت')});
 on('canplay',()=>{if(P.net!=='ok')setNet('ok');updateNow()});
-on('play',()=>{P.playing=true;const t=getT(P.cur);if(t)t.lastPlayed=Date.now();updateNow();vizCheck();progStart()});
+on('play',()=>{P.playing=true;wakeFX();const t=getT(P.cur);if(t)t.lastPlayed=Date.now();updateNow();vizCheck();progStart()});
 on('pause',()=>{P.playing=false;updateNow();saveLast()});
 on('ended',()=>{if(sleep.eot){sleepClear();pause();return}step(1,true)});
 on('error',()=>{if(audio.getAttribute('src'))onError()});
 on('playing',()=>{P.err=0;setNet('ok');const t=getT(P.cur);if(t&&t.bad){t.bad=false}
   if(t&&t.remote&&t.fxFailed&&audio===aRem){const h=hostOf(t.url);if(h&&!NC.has(h)){NC.add(h);lsSet('sada.nocors',[...NC])}}});
 on('loadedmetadata',()=>{const t=getT(P.cur);if(t&&isFinite(audio.duration)&&audio.duration>0)t.duration=audio.duration;tick()});
+on('seeked',()=>msPos());
 on('timeupdate',()=>{
   tick();
   const t=getT(P.cur);
   if(t&&!P.counted&&audio.currentTime>=Math.min(10,(dur()||20)/2)){P.counted=true;t.plays=(t.plays||0)+1}
   const now=Date.now();if(now-lastSave>5000){lastSave=now;saveLast()}
-  if('mediaSession' in navigator&&navigator.mediaSession.setPositionState&&isFinite(audio.duration)&&audio.duration>0){try{navigator.mediaSession.setPositionState({duration:audio.duration,playbackRate:1,position:Math.min(audio.currentTime,audio.duration)})}catch(e){}}
+  msPos();
 });
 });
 window.addEventListener('offline',()=>toast('لا يوجد اتصال بالإنترنت'));
@@ -542,15 +563,36 @@ function setupMediaSession(){
   if(!('mediaSession' in navigator))return;
   const ms=navigator.mediaSession;
   const h=(a,f)=>{try{ms.setActionHandler(a,f)}catch(e){}};
-  h('play',play);h('pause',pause);h('previoustrack',prev);h('nexttrack',next);
-  h('seekbackward',()=>seekTo(audio.currentTime-10));h('seekforward',()=>seekTo(audio.currentTime+10));
+  h('play',()=>{play()});
+  h('pause',()=>{pause()});
+  h('stop',()=>{pause()});
+  h('previoustrack',()=>{prev()});
+  h('nexttrack',()=>{next()});
+  h('seekbackward',d=>seekTo(audio.currentTime-((d&&d.seekOffset)||10)));
+  h('seekforward',d=>seekTo(audio.currentTime+((d&&d.seekOffset)||10)));
   h('seekto',d=>{if(d&&typeof d.seekTime==='number')seekTo(d.seekTime)});
-  h('stop',pause);
 }
+function msPos(){
+  if(!('mediaSession' in navigator)||!navigator.mediaSession.setPositionState)return;
+  const d=audio.duration;if(!isFinite(d)||d<=0)return;
+  try{navigator.mediaSession.setPositionState({duration:d,playbackRate:audio.playbackRate||1,position:Math.max(0,Math.min(audio.currentTime||0,d))})}catch(e){}
+}
+let _mk='';
+const imgType=u=>{const m=/^data:(image\/[a-z+.-]+)/i.exec(u||'');return m?m[1]:/\.png(\?|$)/i.test(u||'')?'image/png':/\.webp(\?|$)/i.test(u||'')?'image/webp':'image/jpeg'};
 function updateMediaMeta(){
-  if(!('mediaSession' in navigator)||!window.MediaMetadata)return;
-  const t=getT(P.cur);if(!t)return;
-  try{navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:t.artist||'',album:t.album||'',artwork:t.cover?[{src:t.cover,sizes:'256x256',type:'image/jpeg'}]:[]})}catch(e){}
+  if(!('mediaSession' in navigator))return;
+  const ms=navigator.mediaSession,t=getT(P.cur);
+  try{
+    if(!t){ms.playbackState='none';return}
+    const k=[t.id,t.title,t.artist,t.album,t.cover].join('|');
+    if(k!==_mk&&window.MediaMetadata){
+      _mk=k;let art=[];
+      if(t.cover){let src=t.cover;try{src=new URL(t.cover,location.href).href}catch(e){}const ty=imgType(t.cover);art=['96x96','128x128','256x256','512x512'].map(z=>({src,sizes:z,type:ty}))}
+      ms.metadata=new MediaMetadata({title:t.title||'',artist:t.artist||'',album:t.album||document.title,artwork:art});
+    }
+    ms.playbackState=(P.playing||(P.intent&&audio.readyState<3))?'playing':'paused';
+    msPos();
+  }catch(e){}
 }
 
 /* ============ مؤقت النوم ============ */
@@ -621,7 +663,7 @@ function vizLoop(id){
   requestAnimationFrame(()=>vizLoop(id));
 }
 cv.addEventListener('click',()=>{const i=VSTY.findIndex(x=>x[0]===(S.set.vizStyle||'bars'));const n=VSTY[(i+1)%VSTY.length];S.set.vizStyle=n[0];saveSet();toast('شكل المرئيات: '+n[1])});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)saveLast();else{updateNow();tick();progStart();if(remoteOK()&&navigator.onLine&&S.set.live)loadRemote('auto')}vizCheck()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveLast();else{wakeFX();updateNow();tick();progStart();if(remoteOK()&&navigator.onLine&&S.set.live)loadRemote('auto')}vizCheck()});
 window.addEventListener('pagehide',saveLast);
 
 /* ============ مزامنة شريط التقدم مع الصوت (حلقة رسم سلسة أثناء التشغيل) ============ */
