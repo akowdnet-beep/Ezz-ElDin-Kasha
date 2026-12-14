@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797228125267,
+ "updatedAt": 1797241822068,
  "categories": [
   {
    "id": "quran",
@@ -32,6 +32,25 @@
   }
  ],
  "items": [
+  {
+   "id": "1797241819609-2jgcb4",
+   "title": "2 _ البعد عن المعاصي",
+   "artist": "الشيخ عزالدين كشة",
+   "description": "مؤسسة المثنى للإبداع الرقمي",
+   "category": "cat-1797228008456",
+   "audioUrl": "https://dl.dropboxusercontent.com/scl/fi/6uonnsshokmj4auidjghe/download_1797241439735_124535632.mp3?rlkey=peumv2fg5ql6iu0hvhnlfc71o&st=o7sknmro&raw=1",
+   "originalUrl": "https://www.dropbox.com/scl/fi/6uonnsshokmj4auidjghe/download_1797241439735_124535632.mp3?rlkey=peumv2fg5ql6iu0hvhnlfc71o&st=o7sknmro&dl=0",
+   "coverUrl": "https://dl.dropboxusercontent.com/scl/fi/s6zmdp9qxip88xmhenne2/_.png?rlkey=rx04306hqplk35kj4g7892aa3&st=mak8eane&raw=1",
+   "storagePath": null,
+   "coverPath": null,
+   "duration": 890.88,
+   "size": null,
+   "mime": null,
+   "published": true,
+   "source": "link",
+   "createdAt": 1797241819609,
+   "updatedAt": 1797241819609
+  },
   {
    "id": "1797228121884-n5c2mm",
    "title": "1 _ إلتزام التوحيد",
