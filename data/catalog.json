@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797634014261,
+ "updatedAt": 1797634046833,
  "categories": [
   {
    "id": "quran",
@@ -70,8 +70,8 @@
   },
   {
    "id": "1797633676448-ac3crn-p1",
-   "title": "الشيخ/ عزالدين كشة - من اراد ان يموت والله راض عنه — الجزء 1 من 3",
-   "artist": "مؤسسة المثنى للإبداع الرقمي",
+   "title": "من اراد ان يموت والله راض عنه — الجزء 1 من 3",
+   "artist": "الشيخ عزالدين كشة",
    "description": null,
    "category": "quran",
    "audioUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/audio/1797633676448-ac3crn-p1.mp3",
@@ -84,7 +84,8 @@
    "published": true,
    "source": "upload",
    "createdAt": 1797633676450,
-   "updatedAt": 1797633676450
+   "updatedAt": 1797634044546,
+   "featured": false
   },
   {
    "id": "1797633533602-i43w8l",
