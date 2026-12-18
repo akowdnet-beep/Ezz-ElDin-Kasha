@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797633471954,
+ "updatedAt": 1797633596877,
  "categories": [
   {
    "id": "quran",
@@ -32,6 +32,24 @@
   }
  ],
  "items": [
+  {
+   "id": "1797633533602-i43w8l",
+   "title": "الشيخ عز الدين كشة :: زيادة الاسعار",
+   "artist": "مؤسسة المثنى للإبداع الرقمي",
+   "description": null,
+   "category": "quran",
+   "audioUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/audio/1797633533602-i43w8l.mp3",
+   "coverUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/covers/1797633533602-i43w8l.jpg",
+   "storagePath": "data/audio/1797633533602-i43w8l.mp3",
+   "coverPath": "data/covers/1797633533602-i43w8l.jpg",
+   "duration": 2238.145306,
+   "size": 35831933,
+   "mime": "audio/mpeg",
+   "published": true,
+   "source": "upload",
+   "createdAt": 1797633533602,
+   "updatedAt": 1797633533602
+  },
   {
    "id": "1797633434937-3l0yhm",
    "title": "3- إتباع الهوى - الشيخ عزالدين كشة | المشكاة",
