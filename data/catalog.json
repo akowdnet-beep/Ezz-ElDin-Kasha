@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797241822068,
+ "updatedAt": 1797633471954,
  "categories": [
   {
    "id": "quran",
@@ -32,6 +32,24 @@
   }
  ],
  "items": [
+  {
+   "id": "1797633434937-3l0yhm",
+   "title": "3- إتباع الهوى - الشيخ عزالدين كشة | المشكاة",
+   "artist": "قناة الاستجابة الفضائية",
+   "description": null,
+   "category": "cat-1797228008456",
+   "audioUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/audio/1797633434937-3l0yhm.mp3",
+   "coverUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/covers/1797633434937-3l0yhm.jpg",
+   "storagePath": "data/audio/1797633434937-3l0yhm.mp3",
+   "coverPath": "data/covers/1797633434937-3l0yhm.jpg",
+   "duration": 814.008,
+   "size": 16300508,
+   "mime": "audio/mpeg",
+   "published": true,
+   "source": "upload",
+   "createdAt": 1797633434938,
+   "updatedAt": 1797633434938
+  },
   {
    "id": "1797241819609-2jgcb4",
    "title": "2 _ البعد عن المعاصي",
