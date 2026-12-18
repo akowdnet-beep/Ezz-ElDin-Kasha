@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797633878170,
+ "updatedAt": 1797633938953,
  "categories": [
   {
    "id": "quran",
@@ -88,21 +88,22 @@
   },
   {
    "id": "1797633533602-i43w8l",
-   "title": "الشيخ عز الدين كشة :: زيادة الاسعار",
-   "artist": "مؤسسة المثنى للإبداع الرقمي",
-   "description": null,
+   "title": "زيادة الاسعار",
+   "artist": "الشيخ عزالدين كشة",
+   "description": "مؤسسة المثنى للإبداع الرقمي",
    "category": "quran",
    "audioUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/audio/1797633533602-i43w8l.mp3",
-   "coverUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/covers/1797633533602-i43w8l.jpg",
+   "coverUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/covers/1797633935010-7aumag.jpg",
    "storagePath": "data/audio/1797633533602-i43w8l.mp3",
-   "coverPath": "data/covers/1797633533602-i43w8l.jpg",
+   "coverPath": "data/covers/1797633935010-7aumag.jpg",
    "duration": 2238.145306,
    "size": 35831933,
    "mime": "audio/mpeg",
    "published": true,
    "source": "upload",
    "createdAt": 1797633533602,
-   "updatedAt": 1797633533602
+   "updatedAt": 1797633935010,
+   "featured": false
   },
   {
    "id": "1797633434937-3l0yhm",
