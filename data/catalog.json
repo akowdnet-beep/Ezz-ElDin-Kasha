@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797633805268,
+ "updatedAt": 1797633878170,
  "categories": [
   {
    "id": "quran",
@@ -111,16 +111,17 @@
    "description": null,
    "category": "cat-1797228008456",
    "audioUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/audio/1797633434937-3l0yhm.mp3",
-   "coverUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/covers/1797633434937-3l0yhm.jpg",
+   "coverUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/covers/1797633874501-7mq42x.jpg",
    "storagePath": "data/audio/1797633434937-3l0yhm.mp3",
-   "coverPath": "data/covers/1797633434937-3l0yhm.jpg",
+   "coverPath": "data/covers/1797633874501-7mq42x.jpg",
    "duration": 814.008,
    "size": 16300508,
    "mime": "audio/mpeg",
    "published": true,
    "source": "upload",
    "createdAt": 1797633434938,
-   "updatedAt": 1797633434938
+   "updatedAt": 1797633874501,
+   "featured": false
   },
   {
    "id": "1797241819609-2jgcb4",
