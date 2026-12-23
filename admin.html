@@ -212,9 +212,12 @@ const cleanCats=a=>Array.isArray(a)&&a.length?a.filter(x=>x&&x.id&&x.name).map(x
    site   : اتركه فارغًا ليُحدَّد تلقائيًا (https://اسم-الحساب.github.io/اسم-المستودع/)
    ========================================================================== */
 const CONFIG={repo:'akowdnet-beep/Ezz-ElDin-Kasha',branch:'main',dir:'data',site:''};
-/* واجهة GitHub لا تقبل من المتصفح أكثر من ≈40MB للملف الواحد؛ فيُقسَّم ملف MP3 الأكبر منه تلقائيًا إلى أجزاء */
-const SPLIT_ABOVE=40*1024*1024,PART_TARGET=30*1024*1024;
-const SPLIT_MB=Math.round(SPLIT_ABOVE/1048576);
+/* المحاضرة تُرفع كاملة كعنصر واحد مهما كان حجمها ولا تُقسَّم أبدًا إلى محاضرات منفصلة:
+   - حتى 90MB: ملف واحد مباشرة في المستودع (حد GitHub للملف الواحد 100MB).
+   - أكبر من ذلك: تُرفع أجزاء داخلية مؤقتة فقط، ثم يجمعها GitHub Actions تلقائيًا
+     في ملف واحد كامل على GitHub Releases (حتى 2GB) ويحذف الأجزاء المؤقتة. */
+const WHOLE_MAX=90*1024*1024,PART_TARGET=30*1024*1024;
+const WHOLE_MB=Math.round(WHOLE_MAX/1048576);
 
 /* ============ تخزين محلي ============ */
 const GK='kasha_gh',LK='kasha_gh_last';
@@ -336,7 +339,7 @@ function friendly(e){
   if(s===401)return 'التوكن غير صالح أو منتهي. أنشئ توكنًا جديدًا وسجّل الدخول من جديد';
   if(s===403)return /rate limit/i.test(m)?'تجاوزت حد الطلبات مؤقتًا. انتظر قليلًا':'ليست لديك صلاحية الكتابة. تأكد أن التوكن يملك Contents: Read and write على هذا المستودع';
   if(s===404)return 'لم يُعثر على المستودع أو الفرع، أو أن التوكن لا يملك صلاحية الوصول إليه';
-  if(s===413)return 'الملف كبير جدًا على GitHub (الحد '+SPLIT_MB+' MB للجزء الواحد)';
+  if(s===413)return 'رفض GitHub حجم الطلب. أعد المحاولة، وإن تكرر فالملف أكبر من الحد المدعوم (2GB)';
   if(s===409||s===422)return 'تعارض أثناء الحفظ، أعد المحاولة ('+m+')';
   if(e instanceof TypeError||/network|failed to fetch/i.test(m))return 'تعذر الاتصال بـ GitHub. تحقق من الإنترنت';
   return m;
@@ -389,56 +392,6 @@ function sendBlob(body,ctl,onUp){return new Promise((res,rej)=>{
   x.onabort=()=>rej(abortErr());
   x.send(body);
 })}
-/* ---- تقسيم MP3 عند حدود الإطارات (بدون إعادة ترميز ولا استهلاك ذاكرة) ---- */
-const MP3_BR1=[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320,0],MP3_BR2=[0,8,16,24,32,40,48,56,64,80,96,112,128,144,160,0];
-function mp3Len(a,i){
-  if(i+4>a.length||a[i]!==0xFF||(a[i+1]&0xE0)!==0xE0)return 0;
-  const ver=(a[i+1]>>3)&3,layer=(a[i+1]>>1)&3,bi=(a[i+2]>>4)&15,si=(a[i+2]>>2)&3,pad=(a[i+2]>>1)&1;
-  if(ver===1||layer!==1||bi===0||bi===15||si===3)return 0;
-  const m1=ver===3,br=(m1?MP3_BR1:MP3_BR2)[bi]*1000,sr=(m1?[44100,48000,32000]:ver===2?[22050,24000,16000]:[11025,12000,8000])[si];
-  return Math.floor((m1?144:72)*br/sr)+pad;
-}
-function mp3Sync(a,from){
-  for(let i=from;i+4<=a.length;i++){
-    const l=mp3Len(a,i);if(!l)continue;
-    if(i+l+4>a.length)return -1;
-    if(mp3Len(a,i+l))return i;
-  }
-  return -1;
-}
-async function mp3Valid(file){
-  try{
-    let off=0;const h=new Uint8Array(await file.slice(0,10).arrayBuffer());
-    if(h[0]===0x49&&h[1]===0x44&&h[2]===0x33)off=10+((h[6]<<21)|(h[7]<<14)|(h[8]<<7)|h[9])+((h[5]&0x10)?10:0);
-    return mp3Sync(new Uint8Array(await file.slice(off,off+262144).arrayBuffer()),0)>=0;
-  }catch(e){return false}
-}
-/* ترويسة Xing/Info/VBRI في أول إطار تذكر مدة الملف الكامل؛ نعطّلها في الجزء الأول حتى لا يعرض المشغّل مدة خاطئة */
-async function mp3InfoPos(file){
-  try{
-    let off=0;const h=new Uint8Array(await file.slice(0,10).arrayBuffer());
-    if(h[0]===0x49&&h[1]===0x44&&h[2]===0x33)off=10+((h[6]<<21)|(h[7]<<14)|(h[8]<<7)|h[9])+((h[5]&0x10)?10:0);
-    const w=new Uint8Array(await file.slice(off,off+262144).arrayBuffer()),at=mp3Sync(w,0);
-    if(at<0)return -1;
-    const end=Math.min(w.length,at+mp3Len(w,at));
-    for(let i=at+4;i+4<=end;i++){const t=String.fromCharCode(w[i],w[i+1],w[i+2],w[i+3]);if(t==='Xing'||t==='Info'||t==='VBRI')return off+i}
-  }catch(e){}
-  return -1;
-}
-function mp3Part(file,cuts,k,infoPos,mime){
-  const a=cuts[k],b=cuts[k+1];
-  if(k===0&&infoPos>=0&&infoPos+4<=b)return new Blob([file.slice(a,infoPos),new Uint8Array(4),file.slice(infoPos+4,b)],{type:mime});
-  return file.slice(a,b,mime);
-}
-async function mp3Splits(file){
-  const n=Math.ceil(file.size/PART_TARGET),step=file.size/n,cuts=[0];
-  for(let k=1;k<n;k++){
-    const want=Math.floor(step*k),at=mp3Sync(new Uint8Array(await file.slice(want,want+262144).arrayBuffer()),0);
-    if(at<0)throw new Error('تعذّر تقسيم الملف: ليس MP3 صالحًا');
-    cuts.push(want+at);
-  }
-  cuts.push(file.size);return cuts;
-}
 async function uploadBlob(blob,onProg){
   const ctl={x:null,dead:false,abort(){this.dead=true;try{this.x&&this.x.abort()}catch(e){}}};
   const set=St.up.ctls;set.add(ctl);
@@ -668,7 +621,7 @@ function drawList(){
 /* ---------- رفع ملفات ---------- */
 function drawUp(){
   const u=St.up,p=$('#pane');
-  p.innerHTML=`<div class="card"><div class="note">تُرفع الملفات إلى مستودع GitHub في commit واحد، ويستضيفها GitHub Pages. الملفات الأكبر من ${SPLIT_MB} MB بصيغة MP3 تُقسَّم تلقائيًا إلى أجزاء متتالية، ويظهر كل جزء كعنصر مستقل بعنوان «… — الجزء 1 من N»، لأن GitHub لا يقبل أكثر من ذلك للملف الواحد من المتصفح. ويبلغ الحد التقريبي لحجم الموقع كله على GitHub Pages نحو 1GB.</div>
+  p.innerHTML=`<div class="card"><div class="note">تُرفع كل محاضرة كاملة كعنصر واحد مهما كان حجمها، ولا تُقسَّم أبدًا إلى أجزاء منفصلة. حتى ${WHOLE_MB} MB تُحفظ مباشرة في المستودع، والأكبر من ذلك يُجمَّع تلقائيًا في الخلفية ملفًا واحدًا كاملًا على GitHub Releases (حتى 2GB) ثم يظهر منشورًا. قد يستغرق التجميع دقائق للملفات الضخمة.</div>
   <button class="btn ghost" data-a="pick" ${u.busy?'disabled':''}>${ico('music')} اختيار ملفات صوتية</button>
   <div id="uq"></div>
   <label class="field"><span>التصنيف</span><select id="uc">${CATS.map(([k,n])=>`<option value="${k}"${u.cat===k?' selected':''}>${n}</option>`).join('')}</select></label>
@@ -710,13 +663,13 @@ async function addFiles(list){
   const seen=new Set(u.queue.map(q=>q.file.name+'|'+q.file.size)),fresh=[];
   for(const f of files){const k=f.name+'|'+f.size;if(seen.has(k))continue;seen.add(k);fresh.push(f)}
   const out=new Array(fresh.length);let idx=0;
-  const worker=async()=>{while(idx<fresh.length){const n=idx++,f=fresh[n],large=f.size>SPLIT_ABOVE;
-    let parts=0,bigMsg='';
-    if(large){if(await mp3Valid(f))parts=Math.ceil(f.size/PART_TARGET);else bigMsg=`الملف أكبر من ${SPLIT_MB} MB وليس MP3 فلا يمكن تقسيمه. حوّله إلى MP3 أو استخدم «إضافة برابط»`}
+  const worker=async()=>{while(idx<fresh.length){const n=idx++,f=fresh[n],large=f.size>WHOLE_MAX;
+    const parts=large?Math.ceil(f.size/PART_TARGET):0;
+    const bigMsg=f.size>=2*1024*1024*1024?'الملف 2GB أو أكبر، وهو حد GitHub Releases. اضغطه أو استخدم «إضافة برابط»':'';
     const [pr,tag]=bigMsg?[{ok:false,duration:0},{}]:await Promise.all([probe(f),readID3(f)]);
     const good=!bigMsg&&(pr.ok||parts>0);
     out[n]={file:f,dur:pr.duration||0,title:tag.title||f.name.replace(EXT,'').replace(/_/g,' ').trim(),artist:tag.artist||'',state:good?'idle':'bad',prog:0,
-      msg:bigMsg||(parts?`ملف كبير: سيُرفع تلقائيًا على ${parts} أجزاء (كل جزء ≈ ${Math.round(f.size/parts/1048576)} MB)`:(pr.ok?'':'تعذر قراءة الملف كملف صوتي صالح (لن يُرفع)')),tagCover:tag.cover||null}}};
+      msg:bigMsg||(parts?'ملف كبير: سيُرفع كاملًا كمحاضرة واحدة دون تقسيم (تجميع تلقائي في الخلفية)':(pr.ok?'':'تعذر قراءة الملف كملف صوتي صالح (لن يُرفع)')),tagCover:tag.cover||null}}};
   await Promise.all([worker(),worker(),worker(),worker()]);
   out.forEach(it=>it&&u.queue.push(it));
   if(St.tab==='up')drawQ();
@@ -762,17 +715,24 @@ async function uploadAll(){
       const local=[],recs=[];
       const mk=(rid,ap,cp,title,blob,dur,k,tot)=>({id:rid,title,artist:it.artist.trim()||null,description:u.desc||null,category:u.cat,audioUrl:U(ap),coverUrl:cp?U(cp):null,storagePath:ap,coverPath:cp,
         duration:dur,size:blob.size,mime,published:u.pub,source:'upload',createdAt:now+n*1000+(tot-1-k),updatedAt:now+n*1000+(tot-1-k)});
-      if(it.file.size>SPLIT_ABOVE){
-        const cuts=await mp3Splits(it.file),np=cuts.length-1,infoPos=await mp3InfoPos(it.file);let doneB=0;
+      if(it.file.size>WHOLE_MAX){
+        /* أجزاء داخلية مؤقتة فقط: عنصر واحد في الكتالوج، ويجمعها GitHub Actions
+           في ملف كامل واحد على Releases ثم يحذف الأجزاء وينشر العنصر. */
+        const np=Math.ceil(it.file.size/PART_TARGET),chunkPaths=[];let doneB=0;
         const cp=await coverFor(it,id,local);
         for(let k=0;k<np;k++){
           if(u.cancel)throw abortErr();
-          const blob=mp3Part(it.file,cuts,k,infoPos,mime),rid=id+'-p'+(k+1),ap=P('audio',rid+'.'+ext),base=doneB;
-          const sha=await uploadBlob(blob,(p,m)=>{it.prog=Math.min(.99,(base+blob.size*p)/it.file.size);if(m)it.msg='الجزء '+(k+1)+' من '+np+' • '+m;paintQ(it)});
-          local.push({path:ap,sha});doneB+=blob.size;
-          let dur=null;try{dur=(await probe(blob)).duration||null}catch(_){}
-          recs.push(mk(rid,ap,cp,it.title.trim()+' — الجزء '+(k+1)+' من '+np,blob,dur,k,np));
+          const blob=it.file.slice(k*PART_TARGET,Math.min(it.file.size,(k+1)*PART_TARGET));
+          const ap=P('pending',id,'part-'+String(k).padStart(3,'0')),base=doneB;
+          const sha=await uploadBlob(blob,(p,m)=>{it.prog=Math.min(.97,(base+blob.size*p)/it.file.size);if(m)it.msg='جارٍ رفع المحاضرة كاملة… '+m;paintQ(it)});
+          local.push({path:ap,sha});chunkPaths.push(ap);doneB+=blob.size;
         }
+        const manifest={id,ext,parts:chunkPaths,publish:u.pub};
+        const mPath=P('pending',id+'.json');
+        local.push({path:mPath,sha:await uploadBlob(new Blob([JSON.stringify(manifest)],{type:'application/json'}))});
+        const rec=mk(id,chunkPaths[0],cp,it.title.trim(),it.file,it.dur||null,0,1);
+        rec.published=false;rec.processing=true;rec.pendingPublish=u.pub;rec.chunkPaths=chunkPaths;rec.manifestPath=mPath;rec.storagePath=null;
+        recs.push(rec);
       }else{
         const ap=P('audio',id+'.'+ext);
         const sha=await uploadBlob(it.file,(p,m)=>{it.prog=p;if(m)it.msg=m;paintQ(it)});
@@ -794,6 +754,17 @@ async function uploadAll(){
     try{
       await commitChanges('إضافة '+recs.length+' ملف صوتي',{add:adds,mutate:a=>recs.slice().reverse().concat(a)});
       ready.forEach(it=>{it.state='done';it.prog=1;it.msg='تم الحفظ'+(u.pub?' والنشر':' (محفوظ كمخفي)')});ok=ready.length;paintAll('done');
+      const bigIds=recs.filter(r=>r.processing).map(r=>r.id);
+      if(bigIds.length){
+        ready.forEach(it=>{if(it.file.size>WHOLE_MAX)it.msg='جارٍ تجميع المحاضرة كاملة في الخلفية… قد يستغرق دقائق'});drawQ();
+        for(let w=0;w<60&&!u.cancel;w++){
+          await sleep(10000);
+          try{const itemsNow=await readCatalogAt(St.cfg.branch);
+            if(bigIds.every(bid=>{const r=itemsNow.find(x=>x.id===bid);return r&&!r.processing})){St.items=itemsNow;break}
+          }catch(_){}
+        }
+        ready.forEach(it=>{if(it.file.size>WHOLE_MAX)it.msg='تم رفع المحاضرة كاملة'+(u.pub?' ونشرها':' (محفوظة كمخفية)')});drawQ();
+      }
     }catch(e){ready.forEach(it=>{it.state='fail';it.prog=0;it.msg=friendly(e)+' — لم يُنشر شيء'});bad+=ready.length}
   }
   u.busy=false;u.ctls.clear();
@@ -907,7 +878,7 @@ function drawSetup(){
    <li><b>الاختبار:</b> ارفع ملفًا صغيرًا وراقب شارة «جارٍ النشر» أعلى الشاشة؛ تتحول إلى «منشور» عندما يظهر المحتوى في الكتالوج.</li>
    <li><b>ربط التطبيق:</b> يقرأ التطبيق الكتالوج من الرابط أعلاه ويحدّث نفسه كل 20 ثانية تقريبًا، وفورًا عند إشعاره.</li>
   </ol><pre id="snip">${esc(SNIP.replace('__URL__',url))}</pre><div class="acts"><button class="btn sm ghost" data-a="cpsnip">نسخ المثال</button></div></details>
-  <details class="card"><summary>ملاحظات مهمة</summary><div class="note">• كل تغيير (رفع/تعديل/حذف) يُنشأ كـ commit ويحتاج دقيقة تقريبًا حتى ينشره Pages، وبعدها يظهر في التطبيق تلقائيًا.<br>• إن كان المستودع <b>عامًّا</b> فكل الملفات وقائمة الكتالوج (حتى «المخفي») يمكن لأي شخص يعرف الرابط الوصول إليها. الإخفاء يخفيها عن التطبيق فقط وليس سريًّا.<br>• GitHub Pages لا يُناسب مكتبات صوتية ضخمة: الحد المقترح للموقع 1 GB وللنطاق 100 GB شهريًا. الملف الواحد حتى 100 MB، وللأكبر استخدم «رابط».<br>• كلما كبر المستودع طال نشر Pages قليلًا بعد كل رفع.<br>• الحذف يزيل الملف من آخر نسخة، لكنه يبقى في سجل Git القديم.<br>• لا تشارك التوكن ولا تضعه في أي ملف. التوكن محفوظ على جهازك فقط، ويمكنك إلغاؤه من GitHub في أي وقت.</div></details>`;
+  <details class="card"><summary>ملاحظات مهمة</summary><div class="note">• كل تغيير (رفع/تعديل/حذف) يُنشأ كـ commit ويحتاج دقيقة تقريبًا حتى ينشره Pages، وبعدها يظهر في التطبيق تلقائيًا.<br>• إن كان المستودع <b>عامًّا</b> فكل الملفات وقائمة الكتالوج (حتى «المخفي») يمكن لأي شخص يعرف الرابط الوصول إليها. الإخفاء يخفيها عن التطبيق فقط وليس سريًّا.<br>• GitHub Pages لا يُناسب مكتبات صوتية ضخمة: الحد المقترح للموقع 1 GB وللنطاق 100 GB شهريًا. الملف حتى 90 MB يُحفظ في المستودع، والأكبر يُجمَّع تلقائيًا كاملًا على GitHub Releases حتى 2GB دون تقسيم المحاضرة.<br>• كلما كبر المستودع طال نشر Pages قليلًا بعد كل رفع.<br>• الحذف يزيل الملف من آخر نسخة، لكنه يبقى في سجل Git القديم.<br>• لا تشارك التوكن ولا تضعه في أي ملف. التوكن محفوظ على جهازك فقط، ويمكنك إلغاؤه من GitHub في أي وقت.</div></details>`;
 }
 /* ---------- نوافذ ---------- */
 const ov=$('#ov');let ovH=false,skipPop=0;
@@ -950,6 +921,7 @@ async function saveEdit(){
   try{
     if(e.audioFile){
       const file=e.audioFile,ext=extOf(file.name)||'mp3';
+      if(file.size>WHOLE_MAX){btn.disabled=false;say('الملف البديل أكبر من '+WHOLE_MB+' MB: ارفعه من تبويب «رفع» كمحاضرة كاملة ثم احذف القديمة');return}
       const path=P('audio',Date.now()+'-'+rnd()+'.'+ext);
       const sha=await uploadBlob(file,(p,msg)=>{if(msg)say(msg+' • '+Math.round(p*100)+'%')});
       add.push({path,sha});
@@ -990,7 +962,8 @@ function pickArtist(){
 }
 async function delItems(items){
   const S=new Set(items.map(i=>i.id)),used=new Set(St.items.filter(i=>!S.has(i.id)).map(i=>i.coverPath).filter(Boolean));
-  const del=[];items.forEach(i=>{if(i.storagePath)del.push(i.storagePath);if(i.coverPath&&!used.has(i.coverPath))del.push(i.coverPath)});
+  const del=[];items.forEach(i=>{if(i.storagePath)del.push(i.storagePath);(i.chunkPaths||[]).forEach(p=>del.push(p));if(i.manifestPath)del.push(i.manifestPath);if(i.coverPath&&!used.has(i.coverPath))del.push(i.coverPath)});
+  for(const i of items){if(i.releaseAssetId){try{await gh(`${repoBase()}/releases/assets/${i.releaseAssetId}`,{method:'DELETE'})}catch(e){if(e.status!==404)throw e}}}
   try{
     await commitChanges('حذف '+items.length+' عنصر',{del:[...new Set(del)],mutate:a=>a.filter(x=>!S.has(x.id))});
     if(St.play&&S.has(St.play))stopPlay();
@@ -1104,7 +1077,7 @@ $('#fReplaceAudio').onchange=async e=>{
   const info=$('#eAudioPick');
   const valid=(file.type&&file.type.startsWith('audio/'))||EXT.test(file.name);
   if(!valid){if(info)info.textContent='الملف المختار ليس ملفًا صوتيًا مدعومًا.';return}
-  if(file.size>SPLIT_ABOVE){if(info)info.textContent='الملف أكبر من '+SPLIT_MB+' MB: ارفعه من تبويب «رفع» ليُقسَّم تلقائيًا.';return}
+  if(file.size>WHOLE_MAX){if(info)info.textContent='الملف أكبر من '+WHOLE_MB+' MB: ارفعه من تبويب «رفع» كمحاضرة كاملة دون تقسيم.';return}
   if(info)info.textContent='جارٍ فحص الملف…';
   const pr=await probe(file);
   if(!pr.ok){if(info)info.textContent='تعذر التحقق من الملف. اختر ملفًا صوتيًا صالحًا.';return}
