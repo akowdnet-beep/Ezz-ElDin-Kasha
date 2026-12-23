@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797634046833,
+ "updatedAt": 1798053626530,
  "categories": [
   {
    "id": "quran",
@@ -32,61 +32,6 @@
   }
  ],
  "items": [
-  {
-   "id": "1797633676448-ac3crn-p3",
-   "title": "الشيخ/ عزالدين كشة - من اراد ان يموت والله راض عنه — الجزء 3 من 3",
-   "artist": "مؤسسة المثنى للإبداع الرقمي",
-   "description": null,
-   "category": "quran",
-   "audioUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/audio/1797633676448-ac3crn-p3.mp3",
-   "coverUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/covers/1797633674832-ys3f1l.jpg",
-   "storagePath": "data/audio/1797633676448-ac3crn-p3.mp3",
-   "coverPath": "data/covers/1797633674832-ys3f1l.jpg",
-   "duration": 1296.888,
-   "size": 25937760,
-   "mime": "audio/mpeg",
-   "published": true,
-   "source": "upload",
-   "createdAt": 1797633676448,
-   "updatedAt": 1797633676448
-  },
-  {
-   "id": "1797633676448-ac3crn-p2",
-   "title": "الشيخ/ عزالدين كشة - من اراد ان يموت والله راض عنه — الجزء 2 من 3",
-   "artist": "مؤسسة المثنى للإبداع الرقمي",
-   "description": null,
-   "category": "quran",
-   "audioUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/audio/1797633676448-ac3crn-p2.mp3",
-   "coverUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/covers/1797633674832-ys3f1l.jpg",
-   "storagePath": "data/audio/1797633676448-ac3crn-p2.mp3",
-   "coverPath": "data/covers/1797633674832-ys3f1l.jpg",
-   "duration": 1296.888,
-   "size": 25937760,
-   "mime": "audio/mpeg",
-   "published": true,
-   "source": "upload",
-   "createdAt": 1797633676449,
-   "updatedAt": 1797633676449
-  },
-  {
-   "id": "1797633676448-ac3crn-p1",
-   "title": "من اراد ان يموت والله راض عنه — الجزء 1 من 3",
-   "artist": "الشيخ عزالدين كشة",
-   "description": null,
-   "category": "quran",
-   "audioUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/audio/1797633676448-ac3crn-p1.mp3",
-   "coverUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/covers/1797633674832-ys3f1l.jpg",
-   "storagePath": "data/audio/1797633676448-ac3crn-p1.mp3",
-   "coverPath": "data/covers/1797633674832-ys3f1l.jpg",
-   "duration": 1291.824,
-   "size": 25938255,
-   "mime": "audio/mpeg",
-   "published": true,
-   "source": "upload",
-   "createdAt": 1797633676450,
-   "updatedAt": 1797634044546,
-   "featured": false
-  },
   {
    "id": "1797633533602-i43w8l",
    "title": "زيادة الاسعار",
