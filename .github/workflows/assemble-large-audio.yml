@@ -1,6 +1,7 @@
 name: Assemble large audio lectures
 
-# المحاضرات الأكبر من 90MB يرفعها كود الإدارة أجزاءً داخلية مؤقتة في data/pending/
+# المحاضرات الأكبر من 25MB يرفعها كود الإدارة أجزاءً داخلية مؤقتة (15MB) في data/pending/
+# لأن حدّ طلب Git Blob API الفعلي نحو 42MB خامًا، فلا يصح إرسال 40-90MB دفعة واحدة.
 # مع ملف manifest. هذا السير يجمعها في ملف واحد كامل على GitHub Releases
 # (حتى 2GB)، ويحدّث الكتالوج بعنصر واحد منشور، ويحذف الأجزاء المؤقتة.
 on:
@@ -58,6 +59,9 @@ jobs:
                   for part in parts:
                       fh.write((root / part).read_bytes())
               size = out.stat().st_size
+              expected = m.get('size')
+              if expected and size != expected:
+                  sys.exit(f"Size mismatch for {out.name}: assembled {size} != manifest {expected}; keeping chunks")
               print(f"Assembled {out.name}: {size} bytes from {len(parts)} chunks")
               subprocess.run(['gh', 'release', 'upload', 'audio-files', str(out), '--clobber'],
                              check=True)
