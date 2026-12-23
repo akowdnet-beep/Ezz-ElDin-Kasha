@@ -1,0 +1,97 @@
+name: Assemble large audio lectures
+
+# المحاضرات الأكبر من 90MB يرفعها كود الإدارة أجزاءً داخلية مؤقتة في data/pending/
+# مع ملف manifest. هذا السير يجمعها في ملف واحد كامل على GitHub Releases
+# (حتى 2GB)، ويحدّث الكتالوج بعنصر واحد منشور، ويحذف الأجزاء المؤقتة.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/pending/*.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: assemble-large-audio
+  cancel-in-progress: false
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Assemble pending lectures into single Release files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          manifests=(data/pending/*.json)
+          if [ ${#manifests[@]} -eq 0 ]; then echo "No pending lectures"; exit 0; fi
+
+          # إصدار ثابت تُحفظ فيه المحاضرات الكبيرة كاملة
+          if ! gh release view audio-files >/dev/null 2>&1; then
+            gh release create audio-files --title "المحاضرات الكبيرة" \
+              --notes "ملفات صوتية كاملة أكبر من حد ملف المستودع، تُدار تلقائيًا من كود الإدارة." || true
+          fi
+
+          python3 - <<'PY'
+          import json, os, pathlib, subprocess, sys
+
+          root = pathlib.Path('.')
+          catalog_path = root / 'data/catalog.json'
+          catalog = json.loads(catalog_path.read_text(encoding='utf-8'))
+          items = {i['id']: i for i in catalog.get('items', [])}
+          repo = os.environ['GITHUB_REPOSITORY']
+          changed = False
+
+          for mf in sorted((root / 'data/pending').glob('*.json')):
+              m = json.loads(mf.read_text(encoding='utf-8'))
+              lid, ext, parts = m['id'], m.get('ext', 'mp3'), m['parts']
+              out = root / f"{lid}.{ext}"
+              with open(out, 'wb') as fh:
+                  for part in parts:
+                      fh.write((root / part).read_bytes())
+              size = out.stat().st_size
+              print(f"Assembled {out.name}: {size} bytes from {len(parts)} chunks")
+              subprocess.run(['gh', 'release', 'upload', 'audio-files', str(out), '--clobber'],
+                             check=True)
+              asset_id = subprocess.check_output(
+                  ['gh', 'api', f"repos/{repo}/releases/tags/audio-files",
+                   '--jq', f'.assets[] | select(.name=="{out.name}") | .id'],
+                  text=True).strip()
+              item = items.get(lid)
+              if item is not None:
+                  item['audioUrl'] = f"https://github.com/{repo}/releases/download/audio-files/{out.name}"
+                  item['size'] = size
+                  item['published'] = bool(m.get('publish', True))
+                  item['releaseAssetId'] = int(asset_id) if asset_id.isdigit() else None
+                  for k in ('processing', 'pendingPublish', 'chunkPaths', 'manifestPath'):
+                      item.pop(k, None)
+              for part in parts:
+                  (root / part).unlink(missing_ok=True)
+              mf.unlink(missing_ok=True)
+              out.unlink(missing_ok=True)
+              changed = True
+
+          if changed:
+              import time
+              catalog['updatedAt'] = int(time.time() * 1000)
+              catalog_path.write_text(json.dumps(catalog, ensure_ascii=False, indent=1),
+                                      encoding='utf-8')
+          PY
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/catalog.json data/pending
+          if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
+          git commit -m "تجميع محاضرة كبيرة كاملة ونشرها دون تقسيم"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin main && break
+            sleep 5
+          done
