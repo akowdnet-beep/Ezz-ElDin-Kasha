@@ -1025,7 +1025,7 @@ function vizCheck(){
 function sizeViz(){const r=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==w*r||cv.height!==h*r){cv.width=w*r;cv.height=h*r}vizColors()}
 function spectrum(n){
   const out=SPEC;
-  const vk=(P.id||'')+'|'+(audio===aFx?'fx':audio===aRem?'rem':'loc');if(vk!==vizKey){vizKey=vk;vizZero=0;vizProbe=0} if(realOK()&&!vizStatic){
+  const vk=(P.cur||'')+'|'+(audio===aFx?'fx':audio===aRem?'rem':'loc');if(vk!==vizKey){vizKey=vk;vizZero=0;vizProbe=0} if(realOK()&&!vizStatic){
     const an=FX.n.an;if(!vizData||vizData.length!==an.frequencyBinCount)vizData=new Uint8Array(an.frequencyBinCount);
     if(FX.ctx&&FX.ctx.state==='suspended')FX.ctx.resume().catch(()=>{});an.getByteFrequencyData(vizData);let pk=0;for(let i=0;i<vizData.length;i++)if(vizData[i]>pk)pk=vizData[i];if(pk>2){vizZero=0;vizProbe=0}const silent=pk<=2&&!audio.paused&&++vizZero>=30&&++vizProbe%60!==0;if(!silent){const L=vizData.length*.7;
     for(let i=0;i<n;i++){const lo=Math.floor(Math.pow(i/n,1.5)*L),hi=Math.max(lo+1,Math.floor(Math.pow((i+1)/n,1.5)*L));let m=0;for(let j=lo;j<hi;j++)if(vizData[j]>m)m=vizData[j];out[i]=Math.min(1,m/255*1.12)}
