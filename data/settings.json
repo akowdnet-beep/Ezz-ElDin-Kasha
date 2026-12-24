@@ -18,8 +18,8 @@
   ]
  },
  "playerCover": {
-  "shape": "circle",
-  "effect": "none",
+  "shape": "square",
+  "effect": "pulse",
   "spin": "slow",
   "size": 100,
   "borderWidth": 0,
@@ -28,7 +28,7 @@
  },
  "title": {
   "text": "الشيخ عزالدين كشة",
-  "effect": "shine",
+  "effect": "pulse",
   "speed": 3,
   "intensity": 45,
   "colors": [
@@ -126,7 +126,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798097981518,
+ "updatedAt": 1798098470048,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  }
