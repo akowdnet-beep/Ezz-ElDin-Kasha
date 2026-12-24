@@ -91,24 +91,28 @@ code{direction:ltr;unicode-bidi:isolate;background:var(--surface2);padding:1px 6
 .hide{display:none!important}
 .center{min-height:80vh;display:flex;flex-direction:column;justify-content:center}
 
-.wrap{padding-bottom:calc(96px + var(--sb))}
-.player{bottom:calc(76px + var(--sb))}
-.toast{bottom:calc(156px + var(--sb))}
+.wrap{padding-bottom:calc(28px + var(--sb))}
+.player{bottom:calc(88px + var(--sb))}
+.toast{bottom:calc(168px + var(--sb))}
 /* ===== هيكل الصفحة: القائمة جزء من التخطيط نفسه فلا تتحرك أبدًا، والتمرير داخل #scr فقط ===== */
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{display:flex;flex-direction:column;height:100vh;height:100dvh}
 #scr{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:none;-webkit-overflow-scrolling:touch}
-.bnav{--bh:62px;position:relative;flex:none;z-index:30;width:100%;height:calc(var(--bh) + var(--sb));display:flex;align-items:stretch;
+.bnav{--bh:74px;position:relative;flex:none;z-index:30;width:100%;height:calc(var(--bh) + var(--sb));display:flex;align-items:stretch;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;touch-action:pan-x;
   padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left);box-sizing:border-box;
   background:var(--surface);border-top:1px solid color-mix(in srgb,var(--text) 8%,transparent);
   -webkit-user-select:none;user-select:none;touch-action:manipulation}
-.bnav button{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 0 var(--sb);color:var(--muted);font-size:11px;line-height:1.2;transition:color .25s}
+.bnav button{position:relative;flex:0 0 80px;min-width:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 0 var(--sb);color:var(--muted);font-size:11px;line-height:1.2;transition:color .25s}
 .bnav button::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--accent) 15%,var(--surface));opacity:0;transition:opacity .25s}
 .bnav button::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--accent);opacity:0;transition:opacity .25s}
 .bnav button.on::before,.bnav button.on::after{opacity:1}
 .bnav button>*{position:relative;z-index:1}
 .bnav button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
-.bnav .bi{display:flex;transition:transform .15s}
+.bnav .bi{display:flex;font-size:23px;line-height:1;transition:transform .15s}
+.bnav::-webkit-scrollbar{height:4px}.bnav::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+.savebar{position:sticky;top:0;z-index:7;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bg);padding:8px 0 10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.savebar .note{flex:1;min-width:160px;margin:0}
+[data-sec].hide{display:none!important}
 .bnav button:active .bi{transform:scale(.86)}
 .bnav .ni{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke-width .25s}
 .bnav button .lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -116,7 +120,7 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh}
 .bnav button.on .ni{stroke-width:2.1}
 .bnav button.pop .bi{animation:bnPop .45s cubic-bezier(.3,1.4,.5,1)}
 @keyframes bnPop{0%{transform:translateY(5px) scale(.8)}55%{transform:translateY(-4px) scale(1.18)}100%{transform:none}}
-@media(max-width:380px){.bnav button{font-size:10px}.bnav .ni{width:23px;height:23px}}
+@media(max-width:380px){.bnav button{font-size:10.5px;flex-basis:74px;min-width:74px}.bnav .ni{width:23px;height:23px}}
 @media(prefers-reduced-motion:reduce){.bnav *{animation:none!important;transition-duration:.01s!important}}
 .pill{flex:none;font-size:11.5px;padding:4px 10px;border-radius:999px;background:var(--surface2);color:var(--muted);white-space:nowrap}
 .pill.wait{background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--accent)}
@@ -574,25 +578,42 @@ function logout(){
 }
 
 /* ============ الرسم ============ */
-const NAV=[['home','الرئيسية','home'],['list','المنشورات','list'],['up','رفع','add'],['cats','القوائم','menu'],['ln','رابط','link'],['setup','التحكم الشامل','gear']];
+const NAV=[['home','الرئيسية','home'],['list','المنشورات','list'],['up','رفع','add'],['cats','القوائم','menu'],['ln','رابط','link'],
+['s:stats','الإحصائيات','📊'],['s:app','التطبيق','📱'],['s:cover','الصورة','🖼️'],['s:title','العنوان','✨'],['s:marquee','حركة العناوين','↔️'],
+['s:theme','الألوان','🎨'],['s:features','الميزات','🧩'],['s:notify','الإشعارات','🔔'],['s:contact','التواصل','☎️'],['s:privacy','الخصوصية','🔒'],
+['s:maint','الصيانة','🛠️'],['s:ads','الإعلانات','📢'],['s:counter','الاستماع','🎧'],['s:security','الأمان','🔐'],['s:conn','الاتصال','🔗'],
+['s:content','المحتوى','🗂️'],['s:backup','النسخ','💾'],['s:guide','خطوات الإعداد','🧭'],['s:notes','ملاحظات','📝']];
+const isSetup=t=>typeof t==='string'&&t.startsWith('s:');
 const nico=n=>`<svg class="ni" aria-hidden="true"><use href="#n-${n}"></use></svg>`;
 function syncNav(){
   const n=$('#bnav');if(!n)return;n.classList.toggle('hide',!St.cfg);
   if(!St.cfg){n.innerHTML='';return}
-  if(!n.firstElementChild)n.innerHTML=NAV.map(([k,t,i])=>`<button data-tab="${k}"><span class="bi">${nico(i)}</span><span class="lb">${t}</span></button>`).join('');
+  if(n.children.length!==NAV.length)n.innerHTML=NAV.map(([k,t,i])=>`<button data-tab="${k}" aria-label="${t}"><span class="bi">${/^[a-z]+$/.test(i)?nico(i):i}</span><span class="lb">${t}</span></button>`).join('');
   n.querySelectorAll('button').forEach(b=>{
     const on=b.dataset.tab===St.tab,was=b.classList.contains('on');
     b.classList.toggle('on',on);
     if(on){b.setAttribute('aria-current','page');if(!was){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}}
     else{b.removeAttribute('aria-current');b.classList.remove('pop')}
+    if(on&&!was)try{b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}catch(e){}
   });
 }
 function animPane(){
   const p=$('#pane');if(!p||!p.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   p.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});
 }
+let setupSnap=null,setupDirty=false;
+function snapSetup(){const r=$('#setupRoot');if(!r||!setupDirty)return;setupSnap={};r.querySelectorAll('input,select,textarea').forEach(el=>{if(el.id)setupSnap[el.id]=el.type==='checkbox'?el.checked:el.value})}
+function restoreSetup(){const r=$('#setupRoot');if(!r||!setupSnap)return;Object.keys(setupSnap).forEach(id=>{const el=document.getElementById(id);if(!el)return;if(el.type==='checkbox')el.checked=!!setupSnap[id];else el.value=setupSnap[id]})}
+function showSetupSection(){
+  const key=isSetup(St.tab)?St.tab.slice(2):'stats';
+  document.querySelectorAll('#setupRoot [data-sec]').forEach(c=>c.classList.toggle('hide',c.dataset.sec!==key));
+  if(key==='marquee')setTimeout(updateMarqueePreview,60);
+  if(key==='title')setTimeout(updateTitlePreview,30);
+  if(key==='cover')setTimeout(updateCoverPreview,30);
+}
 function go(t,noPush){
   if(St.tab===t&&!noPush)return;
+  if(isSetup(St.tab)&&!isSetup(t))snapSetup();
   St.tab=t;if(!noPush){try{history.pushState({t},'')}catch(e){}}
   syncNav();drawPane();const sc=$('#scr');if(sc)sc.scrollTop=0;animPane();
 }
@@ -626,6 +647,7 @@ function drawPane(){
   else if(St.tab==='up')drawUp();
   else if(St.tab==='ln')drawLn();
   else if(St.tab==='cats')drawCategories();
+  else if($('#setupRoot')){showSetupSection()}
   else {drawSetup();loadAdsSettings()}
 }
 function visible(){
@@ -949,7 +971,7 @@ function applyTheme(){const t=TH();if(t==='auto')document.documentElement.remove
 async function loadAdsSettings(){
   try{
     const t=await gh(`${repoBase()}/contents/${P('settings.json')}?ref=${encodeURIComponent(St.cfg.branch)}`,{accept:'application/vnd.github.raw+json',text:true});
-    window._settingsCache=JSON.parse(t)||{};const a=window._settingsCache.ads||{};loadSharedPlays();if(St.tab==='setup'&&!window._setupLoaded){window._setupLoaded=1;drawSetup();loadAdsSettings();return}
+    window._settingsCache=JSON.parse(t)||{};const a=window._settingsCache.ads||{};loadSharedPlays();if(isSetup(St.tab)&&!window._setupLoaded){window._setupLoaded=1;drawSetup();loadAdsSettings();return}
     const set=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v};
     const chk=(id,v)=>{const el=document.getElementById(id);if(el)el.checked=v!==false};
     chk('adEnabled',a.enabled);chk('adBannerOn',a.bannerEnabled);chk('adInterOn',a.interstitialEnabled);
@@ -991,7 +1013,7 @@ async function saveCounterSettings(){
   }catch(e){msg.textContent='تعذر الحفظ: '+friendly(e)}
 }
 /* ===== التحكم الشامل: كل إعدادات التطبيق في data/settings.json ===== */
-const APP_DEF={app:{name:'الشيخ عزالدين كشة',description:'',version:'',iconUrl:'',coverUrl:'',splashUrl:'',splashText:'',splashSeconds:0},title:{text:'الشيخ عزالدين كشة',effect:'shine',colors:['#7c5cff','#22d3ee','#f5b301','#ff4d6d'],speed:5,intensity:60},playerCover:{shape:'rounded',effect:'none',spin:'none',size:100,borderWidth:0,borderColor:'#f5b301',shadow:50},marquee:{enabled:true,direction:'ltr',mode:'fade',speed:35,pauseStart:1.2,pauseEnd:1.2,apply:{list:true,player:true,mini:true},effect:'none',colors:['#7c5cff','#22d3ee']},playerCover:{shape:'rounded',effect:'none',spin:'none',size:100,borderWidth:0,borderColor:'#f5b301',shadow:50},title:{text:'الشيخ عزالدين كشة',effect:'shine',speed:5,intensity:70,colors:['#7c5cff','#22d3ee','#f5b301','#ff4d6d']},app:{name:'عزالدين كشة',description:'محاضرات وخطب ودروس الشيخ عزالدين كشة',artist:'الشيخ عزالدين كشة',version:'1.0.0',iconUrl:'',coverUrl:'',splashUrl:'',splashText:'',splashSeconds:2},
+const APP_DEF={marquee:{enabled:true,direction:'ltr',mode:'fade',speed:35,pauseStart:1.2,pauseEnd:1.2,apply:{list:true,player:true,mini:true},effect:'none',colors:['#7c5cff','#22d3ee']},playerCover:{shape:'rounded',effect:'none',spin:'none',size:100,borderWidth:0,borderColor:'#f5b301',shadow:50},title:{text:'الشيخ عزالدين كشة',effect:'shine',speed:5,intensity:70,colors:['#7c5cff','#22d3ee','#f5b301','#ff4d6d']},app:{name:'عزالدين كشة',description:'محاضرات وخطب ودروس الشيخ عزالدين كشة',artist:'الشيخ عزالدين كشة',version:'1.0.0',iconUrl:'',coverUrl:'',splashUrl:'',splashText:'',splashSeconds:2},
 theme:{mode:'auto',accent:'#7c5cff',accent2:'#22d3ee',bg:'',surface:'',text:''},
 features:{search:true,sort:true,favorites:true,playlists:true,saved:true,download:true,offline:true,featuredFirst:true,showPlays:true,showCategories:true},
 defaults:{sort:'added',category:'all',tab:'online',searchPlaceholder:'ابحث بعنوان المحاضرة أو القارئ'},
@@ -1009,14 +1031,14 @@ function comprehensiveHTML(s){
  const d=deepMerge(APP_DEF,s||{}),mq=d.marquee,pc=d.playerCover,ti=d.title,ap=d.app,th=d.theme,ft=d.features,df=d.defaults,nt=d.notifications,ct=d.contact,pv=d.privacy,mt=d.maintenance,up=d.update,an=d.announcement;
  const all=St.items,pub=all.filter(x=>x.published).length,feat=all.filter(x=>x.featured).length,sz=all.reduce((x,y)=>x+(y.size||0),0),plays=all.reduce((x,y)=>x+listenCount(y),0),dur=all.reduce((x,y)=>x+(y.duration||0),0);
  const byCat=CATS.map(([k,n])=>`${esc(n)}: ${all.filter(x=>x.category===k).length}`).join(' • ');
- return `<div class="card"><h3>🎛️ التحكم الشامل في التطبيق</h3><div class="note">كل ما هنا يُحفظ في <code>data/settings.json</code> ويقرؤه التطبيق تلقائيًا كل 20 ثانية دون تحديث من المتجر. الإعلانات والعدّاد أدناه، والتصنيفات وترتيبها في تبويب «القوائم»، والمحاضرات (تعديل/ترتيب/تمييز/حذف) في «المنشورات».</div>
- <div class="acts" style="justify-content:flex-start"><button class="btn sm" data-a="saveall">حفظ كل الإعدادات ونشرها</button></div><div class="note" id="allMsg"></div></div>
- <div class="card"><h3>📊 الإحصائيات الكاملة</h3><div class="note">المحاضرات: ${all.length} (منشورة ${pub} • مخفية ${all.length-pub} • مميزة ★ ${feat})<br>إجمالي الاستماع: 🎧 ${new Intl.NumberFormat('ar-EG').format(plays)}<br>إجمالي المدة: ${Math.floor(dur/3600)} ساعة و${Math.round(dur%3600/60)} دقيقة • الحجم: ${fmtSize(sz)}<br>حسب القائمة: ${byCat}<br>الأكثر استماعًا: ${all.slice().sort((x,y)=>listenCount(y)-listenCount(x)).slice(0,5).map(x=>esc(x.title)+' ('+listenCount(x)+')').join('، ')||'—'}</div></div>
- <div class="card"><h3>📱 اسم التطبيق ووصفه وصوره</h3>
+ return `<div class="card" data-sec="stats"><h3>🎛️ التحكم الشامل في التطبيق</h3><div class="note">كل ما هنا يُحفظ في <code>data/settings.json</code> ويقرؤه التطبيق تلقائيًا كل 20 ثانية دون تحديث من المتجر. كل قسم له زر في القائمة السفلية القابلة للتمرير، والتصنيفات وترتيبها في «القوائم»، والمحاضرات (تعديل/ترتيب/تمييز/حذف) في «المنشورات».</div>
+ <div class="acts" style="justify-content:flex-start"><button class="btn sm" data-a="saveall">حفظ كل الإعدادات ونشرها</button></div><div class="note"></div></div>
+ <div class="card" data-sec="stats"><h3>📊 الإحصائيات الكاملة</h3><div class="note">المحاضرات: ${all.length} (منشورة ${pub} • مخفية ${all.length-pub} • مميزة ★ ${feat})<br>إجمالي الاستماع: 🎧 ${new Intl.NumberFormat('ar-EG').format(plays)}<br>إجمالي المدة: ${Math.floor(dur/3600)} ساعة و${Math.round(dur%3600/60)} دقيقة • الحجم: ${fmtSize(sz)}<br>حسب القائمة: ${byCat}<br>الأكثر استماعًا: ${all.slice().sort((x,y)=>listenCount(y)-listenCount(x)).slice(0,5).map(x=>esc(x.title)+' ('+listenCount(x)+')').join('، ')||'—'}</div></div>
+ <div class="card" data-sec="app"><h3>📱 اسم التطبيق ووصفه وصوره</h3>
  ${F('appName','اسم التطبيق',ap.name)}${TA('appDesc','وصف التطبيق',ap.description)}${F('appArtist','اسم الشيخ / المحاضر',ap.artist)}${F('appVersion','رقم الإصدار المعروض',ap.version)}
  ${F('appIconUrl','رابط الأيقونة (https)',ap.iconUrl,'url')}${F('appCoverUrl','رابط الغلاف الافتراضي (https)',ap.coverUrl,'url')}
  ${F('appSplashUrl','رابط صورة شاشة البدء Splash (https)',ap.splashUrl,'url')}${F('appSplashText','نص شاشة البدء',ap.splashText)}${F('appSplashSec','مدة شاشة البدء (ثوانٍ)',ap.splashSeconds,'number')}</div>
- <div class="card"><h3>🖼️ صورة المشغل وشكلها وحركتها</h3>
+ <div class="card" data-sec="cover"><h3>🖼️ صورة المشغل وشكلها وحركتها</h3>
  <div class="note">تحكم في صورة المحاضرة داخل المشغل، وشاهد المعاينة مباشرة. يُحفظ مع «حفظ كل الإعدادات» ويطبّقه التطبيق تلقائيًا دون تحديث من المتجر. الحجم تصغير فقط حتى يبقى المشغل ثابتًا داخل الشاشة بلا تمرير.</div>
  <div class="pc-preview-wrap"><div id="pcPreview" class="pc-preview pc-${pc.shape}${pc.effect!=='none'?' pc-'+pc.effect:''}${pc.spin!=='none'?' pc-spin-'+pc.spin:''}" style="--pc-user:${Math.max(60,Math.min(100,+pc.size||100))/100};--pc-bw:${Math.max(0,Math.min(12,+pc.borderWidth||0))}px;--pc-bc:${pc.borderColor};--pc-sh:${Math.max(0,Math.min(100,pc.shadow==null?50:+pc.shadow))/100}">${okUrl(ap.coverUrl)?`<img src="${esc(ap.coverUrl)}" alt="">`:(all.find(x=>okUrl(x.coverUrl))?`<img src="${esc(all.find(x=>okUrl(x.coverUrl)).coverUrl)}" alt="">`:'<span class="pc-ph">🎧</span>')}</div></div>
  <label class="field"><span>شكل الصورة</span><select id="pcShape" onchange="updateCoverPreview()">${[['rounded','مستديرة الزوايا'],['square','مربعة'],['circle','دائرية'],['arch','قوس / محراب']].map(([k,n])=>`<option value="${k}"${pc.shape===k?' selected':''}>${n}</option>`).join('')}</select></label>
@@ -1026,7 +1048,7 @@ function comprehensiveHTML(s){
  <label class="field"><span>سماكة الإطار: <b id="pcBorderVal">${pc.borderWidth}</b>px</span><input id="pcBorder" type="range" min="0" max="12" step="1" value="${pc.borderWidth}" oninput="updateCoverPreview()"></label>
  <label class="field"><span>لون الإطار والتوهج</span><input id="pcBorderColor" type="color" value="${pc.borderColor}" oninput="updateCoverPreview()"></label>
  <label class="field"><span>قوة الظل: <b id="pcShadowVal">${pc.shadow}</b>%</span><input id="pcShadow" type="range" min="0" max="100" step="5" value="${pc.shadow}" oninput="updateCoverPreview()"></label></div>
- <div class="card"><h3>✨ عنوان أعلى الشاشة وحركته</h3>
+ <div class="card" data-sec="title"><h3>✨ عنوان أعلى الشاشة وحركته</h3>
  <div class="note">غيّر النص والحركة والألوان، وشاهد المعاينة مباشرة. يُحفظ مع «حفظ كل الإعدادات» ويطبّقه التطبيق تلقائيًا.</div>
  <div id="titlePreview" class="title-preview title-fx fx-${ti.effect}" style="--tfx-c1:${ti.colors[0]};--tfx-c2:${ti.colors[1]};--tfx-c3:${ti.colors[2]};--tfx-c4:${ti.colors[3]};--tfx-dur:${((11-Math.max(1,Math.min(10,+ti.speed||5)))*.7).toFixed(2)}s;--tfx-i:${Math.max(0,Math.min(100,+ti.intensity||0))/100}">${esc(ti.text)}</div>
  <label class="field"><span>نص العنوان أعلى الشاشة</span><input id="titleText" value="${esc(ti.text)}" oninput="updateTitlePreview()"></label>
@@ -1034,7 +1056,7 @@ function comprehensiveHTML(s){
  <label class="field"><span>السرعة: <b id="titleSpeedVal">${ti.speed}</b> / 10</span><input id="titleSpeed" type="range" min="1" max="10" step="1" value="${ti.speed}" oninput="updateTitlePreview()"></label>
  <label class="field"><span>قوة التأثير: <b id="titleIntensityVal">${ti.intensity}</b>%</span><input id="titleIntensity" type="range" min="0" max="100" step="5" value="${ti.intensity}" oninput="updateTitlePreview()"></label>
  <div class="field"><span>الألوان (4)</span><div class="title-colors">${ti.colors.map((c,i)=>`<label><span>لون ${i+1}</span><input id="titleC${i+1}" type="color" value="${c}" oninput="updateTitlePreview()"></label>`).join('')}</div></div></div>
- <div class="card"><h3>↔️ حركة العناوين الطويلة</h3>
+ <div class="card" data-sec="marquee"><h3>↔️ حركة العناوين الطويلة</h3>
  <div class="note">إذا كان جزء من عنوان المحاضرة مختفيًا يتحرك حتى يظهر كاملًا. تحكم في الاتجاه والسرعة والوقفات والأماكن والألوان، وشاهد المعاينة مباشرة. يُحفظ مع «حفظ كل الإعدادات» ويطبّقه التطبيق تلقائيًا كل 20 ثانية.</div>
  <div class="mq-preview" id="mqPreview"><span class="mq-in" id="mqPreviewIn">محاضرة بعنوان طويل جدًا للتجربة: كيف نصلح وضعنا المعيشي ونثبت على الحق</span></div>
  <label class="field"><span>نص المعاينة (للتجربة فقط)</span><input id="mqSample" value="محاضرة بعنوان طويل جدًا للتجربة: كيف نصلح وضعنا المعيشي ونثبت على الحق" oninput="updateMarqueePreview()"></label>
@@ -1047,24 +1069,24 @@ function comprehensiveHTML(s){
  ${SW('mqList','تطبيقها في قائمة المحاضرات',mq.apply.list)}${SW('mqPlayer','تطبيقها في المشغل',mq.apply.player)}${SW('mqMini','تطبيقها في الشريط المصغر',mq.apply.mini)}
  <label class="field"><span>لون / تأثير العنوان المتحرك</span><select id="mqEffect" onchange="updateMarqueePreview()">${[['none','بدون — لون التطبيق'],['color','لون ثابت'],['shine','✨ لمعان'],['gradient','🌈 عدة ألوان'],['glow','🔆 توهج'],['pulse','💓 نبض']].map(([k,n])=>`<option value="${k}"${mq.effect===k?' selected':''}>${n}</option>`).join('')}</select></label>
  <div class="field"><span>اللونان</span><div class="title-colors"><label><span>لون 1</span><input id="mqC1" type="color" value="${mq.colors[0]}" oninput="updateMarqueePreview()"></label><label><span>لون 2</span><input id="mqC2" type="color" value="${mq.colors[1]}" oninput="updateMarqueePreview()"></label></div></div></div>
- <div class="card"><h3>🎨 الألوان والمظهر</h3>
+ <div class="card" data-sec="theme"><h3>🎨 الألوان والمظهر</h3>
  <label class="field"><span>الوضع الافتراضي</span><select id="thMode"><option value="auto"${th.mode==='auto'?' selected':''}>حسب اختيار المستخدم</option><option value="dark"${th.mode==='dark'?' selected':''}>داكن دائمًا</option><option value="light"${th.mode==='light'?' selected':''}>فاتح دائمًا</option></select></label>
  ${F('thAccent','اللون الأساسي',th.accent,'color')}${F('thAccent2','اللون الثاني',th.accent2,'color')}
  ${F('thBg','لون الخلفية (فارغ = افتراضي)',th.bg,'text','#0e1014')}${F('thSurface','لون البطاقات (اختياري)',th.surface,'text','#171a21')}${F('thText','لون النص (اختياري)',th.text,'text','#eef0f4')}</div>
- <div class="card"><h3>🧩 الميزات والافتراضيات</h3>
+ <div class="card" data-sec="features"><h3>🧩 الميزات والافتراضيات</h3>
  ${SW('ftSearch','إظهار البحث',ft.search)}${SW('ftSort','إظهار الترتيب',ft.sort)}${SW('ftFav','المفضلة',ft.favorites)}${SW('ftPls','قوائم التشغيل',ft.playlists)}${SW('ftSaved','المحفوظة',ft.saved)}${SW('ftDownload','تنزيل الملف',ft.download)}${SW('ftOffline','الحفظ دون إنترنت',ft.offline)}${SW('ftFeatured','المميزة ★ أولًا',ft.featuredFirst)}${SW('ftPlays','إظهار عدد الاستماع',ft.showPlays)}${SW('ftCats','إظهار قوائم التصنيفات',ft.showCategories)}
  <label class="field"><span>الترتيب الافتراضي</span><select id="dfSort">${[['added','الأحدث'],['manual','ترتيب الإدارة'],['name','الاسم'],['duration','المدة'],['plays','الأكثر استماعًا']].map(([k,n])=>`<option value="${k}"${df.sort===k?' selected':''}>${n}</option>`).join('')}</select></label>
  <label class="field"><span>القائمة الافتراضية عند الفتح</span><select id="dfCat"><option value="all"${df.category==='all'?' selected':''}>الكل</option>${CATS.map(([k,n])=>`<option value="${k}"${df.category===k?' selected':''}>${esc(n)}</option>`).join('')}</select></label>
  <label class="field"><span>التبويب الافتراضي</span><select id="dfTab">${[['online','الصوتيات'],['saved','المحفوظة'],['fav','المفضلة'],['pls','القوائم']].map(([k,n])=>`<option value="${k}"${df.tab===k?' selected':''}>${n}</option>`).join('')}</select></label>
  ${F('dfSearchPh','نص خانة البحث',df.searchPlaceholder)}</div>
- <div class="card"><h3>🔔 نصوص الإشعارات والإعلان</h3>
+ <div class="card" data-sec="notify"><h3>🔔 نصوص الإشعارات والإعلان</h3>
  ${SW('ntEnabled','تفعيل إشعارات المحاضرات الجديدة',nt.enabled)}${F('ntTitle','عنوان الإشعار',nt.title)}${TA('ntBody','نص الإشعار',nt.body)}${F('ntNew','نص تنبيه المحاضرة الجديدة ({title} = العنوان)',nt.newLectureText)}
  ${SW('anEnabled','إظهار إعلان داخل التطبيق',an.enabled)}${F('anTitle','عنوان الإعلان',an.title)}${TA('anMsg','نص الإعلان',an.message)}${F('anUrl','رابط الإعلان (https)',an.url,'url')}${F('anBtn','نص زر الإعلان',an.button)}</div>
- <div class="card"><h3>☎️ التواصل والروابط الاجتماعية</h3>
+ <div class="card" data-sec="contact"><h3>☎️ التواصل والروابط الاجتماعية</h3>
  ${F('ctEmail','البريد',ct.email,'email')}${F('ctPhone','الهاتف',ct.phone)}${F('ctWhatsapp','واتساب (رابط أو رقم)',ct.whatsapp)}${F('ctWebsite','الموقع',ct.website,'url')}
  ${F('ctFacebook','فيسبوك',ct.facebook,'url')}${F('ctYoutube','يوتيوب',ct.youtube,'url')}${F('ctTiktok','تيك توك',ct.tiktok,'url')}${F('ctTelegram','تليجرام',ct.telegram,'url')}${F('contactX','X / تويتر',ct.x,'url')}</div>
- <div class="card"><h3>🔒 الخصوصية</h3>${F('pvUrl','رابط سياسة الخصوصية',pv.url,'url')}${TA('pvText','نص الخصوصية داخل التطبيق (اختياري)',pv.text)}</div>
- <div class="card"><h3>🛠️ الصيانة والتحديث</h3>
+ <div class="card" data-sec="privacy"><h3>🔒 الخصوصية</h3>${F('pvUrl','رابط سياسة الخصوصية',pv.url,'url')}${TA('pvText','نص الخصوصية داخل التطبيق (اختياري)',pv.text)}</div>
+ <div class="card" data-sec="maint"><h3>🛠️ الصيانة والتحديث</h3>
  ${SW('mtEnabled','تفعيل وضع الصيانة (يوقف التطبيق)',mt.enabled)}${F('mtTitle','عنوان الصيانة',mt.title)}${TA('mtMsg','رسالة الصيانة',mt.message)}
  ${SW('upEnabled','إظهار رسالة تحديث',up.enabled)}${F('upLatest','أحدث إصدار',up.latestVersion)}${F('upMin','أقل إصدار مسموح',up.minVersion)}${TA('upMsg','رسالة التحديث',up.message)}${F('upUrl','رابط التحديث (المتجر)',up.url,'url')}${SW('upForce','تحديث إجباري',up.force)}
  <div class="acts" style="justify-content:flex-start"><button class="btn sm" data-a="saveall">حفظ كل الإعدادات ونشرها</button></div><div class="note" id="allMsg2"></div></div>`;
@@ -1140,18 +1162,18 @@ async function saveAllSettings(){
   const body={message:'Update comprehensive app settings',branch:St.cfg.branch,content:btoa(unescape(encodeURIComponent(JSON.stringify(out,null,1))))};
   if(sha)body.sha=sha;
   await gh(`${repoBase()}/contents/${P('settings.json')}`,{method:'PUT',body});
-  window._settingsCache=out;try{ping()}catch(e){}msgs.forEach(m=>m.textContent='✓ حُفظ كل شيء. يصل التطبيق تلقائيًا بعد نشر Pages (دقيقة تقريبًا).');toast('تم حفظ التحكم الشامل');
+  window._settingsCache=out;setupSnap=null;setupDirty=false;try{ping()}catch(e){}msgs.forEach(m=>m.textContent='✓ حُفظ كل شيء. يصل التطبيق تلقائيًا بعد نشر Pages (دقيقة تقريبًا).');toast('تم حفظ التحكم الشامل');
  }catch(e){msgs.forEach(m=>m.textContent='تعذر الحفظ: '+friendly(e))}
 }
 
 function drawSetup(){
-  const c=St.cfg,url=catalogUrl();setTimeout(updateMarqueePreview,60);
-  $('#pane').innerHTML=comprehensiveHTML(window._settingsCache)+`<div class="card"><h3>الأمان والمظهر</h3>
+  const c=St.cfg,url=catalogUrl();
+  $('#pane').innerHTML=`<div class="savebar"><button class="btn sm" data-a="saveall">💾 حفظ كل الإعدادات ونشرها</button><div class="note" id="allMsg">اختر القسم من القائمة السفلية، وعدّل ثم احفظ.</div></div><div id="setupRoot">`+comprehensiveHTML(window._settingsCache)+`<div class="card" data-sec="security"><h3>🔐 الأمان والمظهر</h3>
   <label class="opt"><span>🔒 قفل الدخول</span><span class="sw"><input type="checkbox" id="lockSw" ${LOCK?'checked':''}><i></i></span></label>
   <div class="note"><b>مُعطَّل (الافتراضي):</b> يبقى التوكن محفوظًا على هذا الجهاز وتفتح اللوحة مباشرة.<br><b>مُفعَّل:</b> يُحفظ التوكن لهذه الجلسة فقط، ويُطلب لصقه من جديد كلما أغلقت الصفحة.</div>
   <label class="field"><span>مظهر اللوحة</span><select id="thSel"><option value="auto"${TH()==='auto'?' selected':''}>تلقائي (حسب الجهاز)</option><option value="dark"${TH()==='dark'?' selected':''}>داكن</option><option value="light"${TH()==='light'?' selected':''}>فاتح</option></select></label></div>
 
-  <div class="card"><h3>📢 إعلانات AdMob (تطبيق المتجر)</h3>
+  <div class="card" data-sec="ads"><h3>📢 إعلانات AdMob (تطبيق المتجر)</h3>
   <div class="note">التحكم في إعلانات تطبيق أندرويد من هنا دون تحديث التطبيق: تُحفظ في <code>data/settings.json</code> ويقرؤها التطبيق عند كل فتح. اترك الوحدات فارغة لاستخدام وحدات تجريبية حتى تنشئ وحدات «عزالدين كشة» في AdMob.</div>
   <label class="opt"><span>تفعيل الإعلانات عمومًا</span><span class="sw"><input type="checkbox" id="adEnabled" checked><i></i></span></label>
   <label class="opt"><span>البانر السفلي</span><span class="sw"><input type="checkbox" id="adBannerOn" checked><i></i></span></label>
@@ -1163,29 +1185,30 @@ function drawSetup(){
   <label class="field"><span>لا بيني قبل مرور (ثوانٍ من فتح التطبيق)</span><input id="adFirstDelay" type="number" min="0" max="600" value="60"></label>
   <div class="acts" style="justify-content:flex-start"><button class="btn sm" data-a="saveads">حفظ إعدادات الإعلانات ونشرها</button></div>
   <div class="note" id="adMsg"></div></div>
-  <div class="card"><h3>🎧 عدد الاستماع</h3>
+  <div class="card" data-sec="counter"><h3>🎧 عدد الاستماع</h3>
   <div class="note">يظهر عدد الاستماع بجانب كل محاضرة في التطبيق وهنا، ويزيد مرة واحدة بعد سماع 10 ثوانٍ من تشغيل حقيقي (لا عند الاستئناف أو الضغط على الجارية). بدون نقطة عدّاد يكون العدد محليًا على جهاز كل مستخدم. لعدد مشترك بين الجميع ضع رابط نقطة عدّاد عامة مجانية (مثل Cloudflare Worker): GET يعيد {counts:{id:n}} وPOST {id,eventId} يزيد ويعيد {id,count} مع تجاهل eventId المكرر. لا تضع أي توكن هنا.</div>
   <label class="field"><span>رابط نقطة العدّاد (اختياري)</span><input id="counterEndpoint" dir="ltr" placeholder="https://…workers.dev/plays"></label>
   <div class="acts" style="justify-content:flex-start"><button class="btn sm" data-a="savecounter">حفظ رابط العدّاد ونشره</button></div>
   <div class="note" id="counterMsg"></div></div>
-  <div class="card"><h3>الاتصال الحالي</h3>
+  <div class="card" data-sec="conn"><h3>🔗 الاتصال الحالي</h3>
   <div class="note">المستودع: <code>${esc(c.owner+'/'+c.repo)}</code><br>الفرع: <code>${esc(c.branch)}</code> • المجلد: <code>${esc(c.dir)}</code><br>رابط الموقع: <code>${esc(c.site)}</code><br>رابط الكتالوج (الذي يقرؤه التطبيق):</div>
   <pre>${esc(url)}</pre>
   <div class="acts"><button class="btn sm ghost" data-a="cpurl">نسخ رابط الكتالوج</button><button class="btn sm ghost" data-a="ping">إشعار التطبيق بالتحديث</button><button class="btn sm ghost" data-a="testconn">فحص الاتصال والصلاحيات</button><button class="btn sm danger" data-a="logout">تسجيل الخروج</button></div></div>
-  <div class="card"><h3>إدارة المحتوى والتشغيل</h3>
+  <div class="card" data-sec="content"><h3>🗂️ إدارة المحتوى والتشغيل</h3>
   <div class="note">يمكنك من تبويب «المنشورات» تعديل العنوان والقارئ والوصف والتصنيف، تغيير الغلاف، استبدال الملف الصوتي، إخفاء المحتوى أو نشره، وحذف ملف واحد أو عدة ملفات دفعة واحدة.</div>
   <div class="acts" style="justify-content:flex-start"><button class="btn sm ghost" data-a="reload">إعادة تحميل الكتالوج</button><button class="btn sm ghost" data-a="export">نسخة احتياطية الآن</button></div>
   <div class="note warn">تنبيه التخزين: المستودع الحالي هو GitHub. الملفات الكبيرة جدًا قد تفشل بسبب حدود GitHub وحجم طلبات API. للملفات الصوتية الكبيرة بصورة مستمرة، الأفضل نقل ملفات الصوت إلى تخزين مخصص مثل Firebase Storage أو خدمة تخزين تدعم الرفع المجزأ، مع إبقاء الكتالوج وروابط الصوت متوافقة مع التطبيق.</div></div>
-  <div class="card"><h3>نسخ احتياطي</h3><div class="note">احفظ نسخة من قائمة المحتوى (الكتالوج) أو استعدها. الاستعادة تدمج العناصر حسب المعرّف (id) ولا تحذف الموجود.</div>
+  <div class="card" data-sec="backup"><h3>💾 نسخ احتياطي</h3><div class="note">احفظ نسخة من قائمة المحتوى (الكتالوج) أو استعدها. الاستعادة تدمج العناصر حسب المعرّف (id) ولا تحذف الموجود.</div>
   <div class="acts" style="justify-content:flex-start"><button class="btn sm ghost" data-a="export">${ico('down')} تصدير الكتالوج</button><button class="btn sm ghost" data-a="import">${ico('upload')} استيراد / استعادة</button></div></div>
-  <details class="card"><summary>خطوات الإعداد (مرة واحدة)</summary>
+  <details class="card" data-sec="guide" open><summary>🧭 خطوات الإعداد (مرة واحدة)</summary>
   <ol class="steps">
    <li><b>إنشاء التوكن:</b> GitHub ← Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens ← Generate new token. اختر <b>Only select repositories</b> وحدّد مستودعك فقط، ثم Repository permissions ← <code>Contents</code> = <b>Read and write</b>. (يُفضَّل أيضًا <code>Pages</code> = Read لقراءة رابط الموقع تلقائيًا.) انسخ التوكن والصقه في شاشة الدخول.</li>
    <li><b>تفعيل Pages:</b> في المستودع: Settings ← Pages ← Build and deployment ← Source = <b>GitHub Actions</b>. ضع ملف <code>.github/workflows/static.yml</code> في المستودع، وسيعمل تلقائيًا مع كل commit.</li>
    <li><b>الاختبار:</b> ارفع ملفًا صغيرًا وراقب شارة «جارٍ النشر» أعلى الشاشة؛ تتحول إلى «منشور» عندما يظهر المحتوى في الكتالوج.</li>
    <li><b>ربط التطبيق:</b> يقرأ التطبيق الكتالوج من الرابط أعلاه ويحدّث نفسه كل 20 ثانية تقريبًا، وفورًا عند إشعاره.</li>
   </ol><pre id="snip">${esc(SNIP.replace('__URL__',url))}</pre><div class="acts"><button class="btn sm ghost" data-a="cpsnip">نسخ المثال</button></div></details>
-  <details class="card"><summary>ملاحظات مهمة</summary><div class="note">• كل تغيير (رفع/تعديل/حذف) يُنشأ كـ commit ويحتاج دقيقة تقريبًا حتى ينشره Pages، وبعدها يظهر في التطبيق تلقائيًا.<br>• إن كان المستودع <b>عامًّا</b> فكل الملفات وقائمة الكتالوج (حتى «المخفي») يمكن لأي شخص يعرف الرابط الوصول إليها. الإخفاء يخفيها عن التطبيق فقط وليس سريًّا.<br>• GitHub Pages لا يُناسب مكتبات صوتية ضخمة: الحد المقترح للموقع 1 GB وللنطاق 100 GB شهريًا. الملف حتى 25 MB يُحفظ مباشرة في المستودع، والأكبر يُرفع على أجزاء داخلية صغيرة ثم يُجمَّع تلقائيًا كاملًا على GitHub Releases حتى 2GB دون تقسيم المحاضرة إلى عناصر منفصلة.<br>• كلما كبر المستودع طال نشر Pages قليلًا بعد كل رفع.<br>• الحذف يزيل الملف من آخر نسخة، لكنه يبقى في سجل Git القديم.<br>• لا تشارك التوكن ولا تضعه في أي ملف. التوكن محفوظ على جهازك فقط، ويمكنك إلغاؤه من GitHub في أي وقت.</div></details>`;
+  <details class="card" data-sec="notes" open><summary>📝 ملاحظات مهمة</summary><div class="note">• كل تغيير (رفع/تعديل/حذف) يُنشأ كـ commit ويحتاج دقيقة تقريبًا حتى ينشره Pages، وبعدها يظهر في التطبيق تلقائيًا.<br>• إن كان المستودع <b>عامًّا</b> فكل الملفات وقائمة الكتالوج (حتى «المخفي») يمكن لأي شخص يعرف الرابط الوصول إليها. الإخفاء يخفيها عن التطبيق فقط وليس سريًّا.<br>• GitHub Pages لا يُناسب مكتبات صوتية ضخمة: الحد المقترح للموقع 1 GB وللنطاق 100 GB شهريًا. الملف حتى 25 MB يُحفظ مباشرة في المستودع، والأكبر يُرفع على أجزاء داخلية صغيرة ثم يُجمَّع تلقائيًا كاملًا على GitHub Releases حتى 2GB دون تقسيم المحاضرة إلى عناصر منفصلة.<br>• كلما كبر المستودع طال نشر Pages قليلًا بعد كل رفع.<br>• الحذف يزيل الملف من آخر نسخة، لكنه يبقى في سجل Git القديم.<br>• لا تشارك التوكن ولا تضعه في أي ملف. التوكن محفوظ على جهازك فقط، ويمكنك إلغاؤه من GitHub في أي وقت.</div></details></div>`;
+  restoreSetup();showSetupSection();
 }
 /* ---------- نوافذ ---------- */
 const ov=$('#ov');let ovH=false,skipPop=0;
@@ -1366,14 +1389,14 @@ root.addEventListener('click',async e=>{
   }
 });
 root.addEventListener('input',e=>{
-  const t=e.target;
+  const t=e.target;if(t.closest&&t.closest('#setupRoot'))setupDirty=true;
   if(t.id==='q'){St.q=t.value;drawList()}
   else if(t.dataset&&t.dataset.f){const i=+t.closest('.qi').dataset.i;St.up.queue[i][t.dataset.f]=t.value}
   else if(t.id==='ud')St.up.desc=t.value;
   else if(t.id==='lu'&&St.ln.force){St.ln.force=false;const b=$('#lgo');if(b)b.textContent='حفظ ونشر'}
 });
 root.addEventListener('change',e=>{
-  const t=e.target;
+  const t=e.target;if(t.closest&&t.closest('#setupRoot'))setupDirty=true;
   if(t.id==='fs'){St.sort=t.value;drawList()}
   else if(t.id==='uc')St.up.cat=t.value;else if(t.id==='up')St.up.pub=t.checked;
   else if(t.id==='thSel'){lsSet('sada_theme',t.value);applyTheme()}
