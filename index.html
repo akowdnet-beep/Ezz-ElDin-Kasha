@@ -71,17 +71,17 @@ select{background:var(--surface);border:1px solid var(--line);border-radius:14px
 .pbtn{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#5b8cff);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .pbtn:active{transform:scale(.93)}
 /* شاشة التشغيل: العناصر لا تنكمش، والشاشة تتمرر عند الحاجة بدل قص الشريط */
-#player{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:var(--bg);transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);visibility:hidden;overflow-y:auto;overflow-x:hidden;padding:max(10px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) calc(16px + var(--sb)) max(20px,env(safe-area-inset-left))}
+#player{position:fixed;inset:0;height:100dvh;z-index:20;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(2px,1.2dvh,14px);background:var(--bg);transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);visibility:hidden;overflow-y:auto;overflow-x:hidden;padding:max(10px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right),calc((100vw - 680px)/2)) calc(14px + var(--sb)) max(20px,env(safe-area-inset-left),calc((100vw - 680px)/2))}
 #player.open{transform:none;visibility:visible}
 #player::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--accent) 35%,transparent),transparent 60%);pointer-events:none}
 #player>*{position:relative;flex:none}
 .ptop{display:flex;align-items:center;justify-content:space-between}
 .ptop span{color:var(--muted);font-size:13px}
-.big{width:min(72vw,36vh,340px);aspect-ratio:1;margin:8px auto 10px;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);transition:transform .4s}
+.big{width:min(88vw,46dvh,520px);aspect-ratio:1;margin:0 auto;flex:none;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);transition:transform .4s}
 .big.paused{transform:scale(.9)}
 .big img{width:100%;height:100%;object-fit:cover}
 .big .ph .ic{width:30%;height:30%}
-#viz{width:100%;height:64px;display:block;cursor:pointer}
+#viz{width:100%;height:clamp(44px,9dvh,110px);display:block;cursor:pointer;flex:none}
 .ptitle{display:flex;align-items:center;gap:8px;margin-top:4px}
 .ptitle .meta .t{font-size:20px;font-weight:700}
 .ptitle .meta .s{font-size:14px}
@@ -110,14 +110,30 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
 .extra{display:flex;justify-content:space-around;margin-top:2px}
 .vol{display:flex;align-items:center;gap:6px;color:var(--muted);margin-top:4px}
 .vol .sl{flex:1}
+.dlrow{display:flex;gap:10px;margin-top:2px}
+.dlbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 8px;border-radius:14px;background:var(--surface2);font-weight:700;font-size:14px;min-height:48px}
+.dlbtn:active{transform:scale(.98)}
+.dlbtn.saved{background:color-mix(in srgb,#22c55e 22%,transparent);color:#22c55e}
+.dlbtn:disabled{opacity:.65}
+.dlprog{height:6px;border-radius:6px;background:var(--line);overflow:hidden;display:none}
+.dlprog i{display:block;height:100%;width:0;background:linear-gradient(270deg,var(--accent),var(--accent2));transition:width .2s}
+.dlprog.on{display:block}
+.savedb{font-size:10.5px;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,#22c55e 22%,transparent);color:#22c55e;margin-inline-start:6px;vertical-align:middle;font-weight:600}
+.row .ib.saved{color:#22c55e}
+@media (min-height:900px){.ptitle .meta .t{font-size:23px}.ctrls .ib{width:56px;height:56px}.pbtn.xl{width:80px;height:80px}.extra .ib{width:52px;height:52px}}
 /* شاشات قصيرة: نصغّر الغلاف والمرئيات حتى يبقى الشريط وأزرار التحكم ظاهرة دائمًا بلا تمرير */
-@media (max-height:720px){.big{width:min(60vw,26vh,300px);margin:4px auto 6px}#viz{height:32px}.ptitle .meta .t{font-size:18px}}
-@media (max-height:600px){#viz{display:none!important}.big{width:min(50vw,22vh,240px)}.pbtn.xl{width:60px;height:60px}.ctrls .ib{width:44px;height:44px}}
+@media (max-height:720px){.big{width:min(72vw,32dvh,340px)}#viz{height:36px}.ptitle .meta .t{font-size:18px}.dlbtn{padding:9px 6px;min-height:42px}}
+@media (max-height:600px){#viz{display:none!important}.big{width:min(56vw,26dvh,260px)}.pbtn.xl{width:60px;height:60px}.ctrls .ib{width:44px;height:44px}}
 @media (orientation:landscape) and (max-height:540px){
-  #player{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);column-gap:24px;align-content:start}
+  #player{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);column-gap:28px;align-content:space-between;padding-inline:max(24px,env(safe-area-inset-left)) max(24px,env(safe-area-inset-right))}
   #player>*{grid-column:2}
-  #player>.big{grid-column:1;grid-row:1/span 9;align-self:center;width:min(100%,56vh);margin:0 auto}
+  #player>.big{grid-column:1;grid-row:1/span 12;align-self:center;width:min(100%,78dvh);margin:0 auto}
   .ctrls{margin:0}.extra{margin-top:0}.sl{height:28px}.ptitle{margin-top:0}
+}
+@media (min-width:1024px) and (orientation:landscape) and (min-height:541px){
+  #player{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);column-gap:40px;align-content:space-between;padding-inline:max(40px,calc((100vw - 1240px)/2))}
+  #player>*{grid-column:2}
+  #player>.big{grid-column:1;grid-row:1/span 12;align-self:center;width:min(100%,72dvh);margin:0 auto}
 }
 /* الألواح والحوارات */
 .ov{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;opacity:0;visibility:hidden;transition:.25s}
@@ -231,6 +247,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
 <symbol id="i-lock" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"></path></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"></path></symbol>
 <symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"></path></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></symbol>
 <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2z"></path></symbol>
 </defs></svg>
 
@@ -292,6 +309,11 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
     <button class="ib" id="bQueue" aria-label="قائمة الانتظار"></button>
     <button class="ib" id="bFwd" aria-label="تقديم 10 ثوانٍ"></button>
   </div>
+  <div class="dlrow">
+    <button class="dlbtn" id="bSave" aria-label="حفظ للاستماع دون إنترنت"></button>
+    <button class="dlbtn" id="bDl" aria-label="تنزيل الملف"></button>
+  </div>
+  <div class="dlprog" id="dlProg"><i></i></div>
   <div class="vol"><span id="icVol"></span><div class="sl" id="vol" role="slider" tabindex="0" aria-label="مستوى الصوت" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i class="sl-fill"></i><b class="sl-thumb"></b></div></div>
 </section>
 
@@ -446,6 +468,131 @@ function setVol(v){const c=Math.max(0,Math.min(1,v));aRem.volume=c;
 const NC=new Set(lsGet('sada.nocors',[]));
 const hostOf=u=>{try{return new URL(u).host}catch(e){return ''}};
 
+
+/* ============ الحفظ للاستماع دون إنترنت + تنزيل الملف ============
+   المحاضرات على نفس النطاق (GitHub Pages) تُجلب وتُحفظ Blob في IndexedDB.
+   ملفات GitHub Releases لا ترسل ترويسات CORS فلا يمكن قراءتها بـ fetch؛
+   تُحفظ عبر Cache Storage (استجابة معتمة) ويقدّمها Service Worker عند التشغيل دون إنترنت.
+   تنزيل الملف يعمل دائمًا: من النسخة المحفوظة، أو جلب مباشر، أو رابط التنزيل نفسه. */
+const Off={map:new Map(),db:null,ready:null,objUrl:''};
+const OFF_CACHE='kasha-audio-v1';
+function offDB(){if(Off.db)return Promise.resolve(Off.db);if(!window.indexedDB)return Promise.reject(new Error('no-idb'));
+  return new Promise((res,rej)=>{const r=indexedDB.open('kasha-offline',1);
+    r.onupgradeneeded=()=>{r.result.createObjectStore('files',{keyPath:'id'})};
+    r.onsuccess=()=>{Off.db=r.result;res(Off.db)};r.onerror=()=>rej(r.error)});}
+function idbReq(mode,fn){return offDB().then(db=>new Promise((res,rej)=>{
+  const tx=db.transaction('files',mode),rq=fn(tx.objectStore('files'));
+  tx.oncomplete=()=>res(rq&&rq.result);tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error||new Error('abort'));}));}
+const offMeta=t=>({id:t.id,rid:t.rid,title:t.title,artist:t.artist,album:t.album,cat:t.cat,desc:t.desc,cover:t.cover,url:t.url,duration:t.duration,size:t.size,type:t.type,added:t.added,featured:!!t.featured});
+function offRefreshUI(){updateNow();if(S.tab==='saved'&&!S.detail)render();
+  document.querySelectorAll('.row').forEach(r=>{const b=r.querySelector('[data-act=save]');if(b)b.outerHTML=saveBtnHTML(r.dataset.id)});}
+function saveBtnHTML(id){const o=Off.map.get(id);
+  if(o&&o.state==='saving')return `<button class="ib" data-act="save" aria-label="جارٍ الحفظ">${o.pct!=null?Math.round(o.pct)+'%':ico('refresh')}</button>`;
+  if(o&&o.state==='saved')return `<button class="ib saved" data-act="save" aria-label="محفوظة، اضغط لحذف النسخة المحفوظة">${ico('check')}</button>`;
+  return `<button class="ib" data-act="save" aria-label="حفظ للاستماع دون إنترنت">${ico('download')}</button>`;}
+async function offInit(){
+  if('serviceWorker' in navigator){try{await navigator.serviceWorker.register('sw.js')}catch(e){}}
+  try{const rows=await idbReq('readonly',st=>st.getAll())||[];
+    rows.forEach(r=>{Off.map.set(r.id,{state:'saved',kind:r.kind,size:r.size||0,meta:r.meta});
+      if(r.meta&&!Remote.map.has(r.id))Remote.map.set(r.id,Object.assign({remote:true},r.meta));});
+  }catch(e){}
+  offRefreshUI();
+}
+async function fetchBlob(url,onPct){
+  const r=await fetch(url,{mode:'cors',credentials:'omit'});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const total=+r.headers.get('content-length')||0;
+  if(!r.body||!r.body.getReader)return await r.blob();
+  const rd=r.body.getReader(),chunks=[];let got=0;
+  for(;;){const{done,value}=await rd.read();if(done)break;chunks.push(value);got+=value.length;
+    if(onPct&&total)onPct(Math.min(100,got/total*100),got,total);}
+  return new Blob(chunks,{type:r.headers.get('content-type')||'audio/mpeg'});
+}
+async function quotaCheck(size){
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+    if(navigator.storage&&navigator.storage.estimate&&size){
+      const e=await navigator.storage.estimate(),free=(e.quota||0)-(e.usage||0);
+      if(free&&size>free)throw new Error('quota');}}catch(e){if(e.message==='quota')throw e}
+}
+const quotaMsg='مساحة التخزين في الجهاز لا تكفي لحفظ هذه المحاضرة. احذف بعض المحفوظات أو حرّر مساحة ثم حاول مجددًا.';
+async function saveOffline(id){
+  const t=getT(id);if(!t)return;const cur=Off.map.get(id);
+  if(cur&&cur.state==='saving'){toast('جارٍ حفظ هذه المحاضرة…');return}
+  if(cur&&cur.state==='saved'){
+    if(await askConfirm('حذف النسخة المحفوظة من «'+t.title+'»؟ لن تتمكن من سماعها دون إنترنت بعد الحذف.','حذف المحفوظة'))await deleteOffline(id);
+    return;}
+  if(!navigator.onLine){toast('لا يوجد اتصال بالإنترنت. اتصل أولًا ثم احفظ المحاضرة.');return}
+  Off.map.set(id,{state:'saving',pct:null});offRefreshUI();
+  const setPct=p=>{const o=Off.map.get(id);if(o&&o.state==='saving'){o.pct=p;offRefreshUI()}};
+  try{
+    await quotaCheck(t.size||0);
+    let kind='idb',blob=null;
+    try{blob=await fetchBlob(t.url,setPct);}
+    catch(e){
+      if(!navigator.onLine)throw new Error('offline');
+      /* مصدر بلا CORS (GitHub Releases): حفظ معتم في Cache Storage */
+      if(!window.caches)throw e;
+      setPct(null);
+      const cache=await caches.open(OFF_CACHE);
+      await cache.add(new Request(t.url,{mode:'no-cors',credentials:'omit'}));
+      if(!(await cache.match(t.url,{ignoreSearch:true})))throw new Error('cache-failed');
+      kind='cache';
+    }
+    const size=blob?blob.size:(t.size||0);
+    try{await idbReq('readwrite',st=>st.put({id,kind,blob:blob||undefined,meta:offMeta(t),size,savedAt:Date.now()}));}
+    catch(e){if(kind==='cache'&&window.caches){try{(await caches.open(OFF_CACHE)).delete(t.url)}catch(_){}}
+      if(e&&(e.name==='QuotaExceededError'||/quota/i.test(e.message||'')))throw new Error('quota');throw e;}
+    Off.map.set(id,{state:'saved',kind,size,meta:offMeta(t)});
+    toast('حُفظت «'+t.title+'» — يمكنك سماعها الآن دون إنترنت ✓');
+  }catch(e){
+    Off.map.delete(id);
+    toast(e.message==='quota'?quotaMsg:e.message==='offline'?'انقطع الاتصال أثناء الحفظ. أعد المحاولة عند عودة الإنترنت.':'تعذر حفظ المحاضرة ('+friendly(e)+'). جرّب «تنزيل الملف» بدلًا من ذلك.');
+  }
+  offRefreshUI();
+}
+async function deleteOffline(id){
+  const t=getT(id),o=Off.map.get(id);
+  try{await idbReq('readwrite',st=>st.delete(id))}catch(e){}
+  if(window.caches&&t){try{(await caches.open(OFF_CACHE)).delete(t.url)}catch(e){}}
+  Off.map.delete(id);toast('حُذفت النسخة المحفوظة'+(t?' من «'+t.title+'»':''));
+  offRefreshUI();
+}
+function fileName(t){const ext=(extOf(t.url.split('?')[0])||extOf(t.title)||'mp3');
+  return (t.title||'محاضرة').replace(/[\\/:*?"<>|]/g,' ').trim().slice(0,80)+'.'+ext;}
+function triggerDownload(href,name){const a=document.createElement('a');a.href=href;a.download=name;
+  document.body.appendChild(a);a.click();a.remove();}
+async function downloadFile(id){
+  const t=getT(id);if(!t)return;
+  const o=Off.map.get(id);
+  if(o&&o.state==='saved'&&o.kind==='idb'){
+    try{const rec=await idbReq('readonly',st=>st.get(id));
+      if(rec&&rec.blob){const u=URL.createObjectURL(rec.blob);triggerDownload(u,fileName(t));
+        setTimeout(()=>URL.revokeObjectURL(u),60000);toast('بدأ تنزيل «'+t.title+'»');return;}}catch(e){}
+  }
+  if(!navigator.onLine){toast('لا يوجد اتصال بالإنترنت لتنزيل الملف.');return}
+  toast('جارٍ تجهيز تنزيل «'+t.title+'»…');
+  try{const blob=await fetchBlob(t.url);
+    const u=URL.createObjectURL(blob);triggerDownload(u,fileName(t));
+    setTimeout(()=>URL.revokeObjectURL(u),60000);toast('بدأ تنزيل «'+t.title+'»');
+  }catch(e){
+    /* ملفات Releases تُنزَّل مباشرة من رابطها (ترويسة attachment) */
+    const a=document.createElement('a');a.href=t.url;a.download=fileName(t);a.target='_blank';a.rel='noopener';
+    document.body.appendChild(a);a.click();a.remove();
+    toast('بدأ تنزيل «'+t.title+'» من المصدر مباشرة');
+  }
+}
+async function offSrc(t){
+  const o=Off.map.get(t.id);
+  if(!o||o.state!=='saved')return null;
+  if(o.kind==='idb'){
+    try{const rec=await idbReq('readonly',st=>st.get(t.id));
+      if(rec&&rec.blob){if(Off.objUrl)URL.revokeObjectURL(Off.objUrl);
+        Off.objUrl=URL.createObjectURL(rec.blob);return{src:Off.objUrl,local:true};}}catch(e){}
+    return null;
+  }
+  return{src:t.url,local:false,cached:true}; /* يقدّمها Service Worker من الكاش */
+}
+
 /* ============ المشغل ============ */
 const P={cur:null,queue:[],base:[],qi:-1,playing:false,err:0,counted:false,intent:false,net:'ok',netMsg:''};
 let lastSave=0;
@@ -459,9 +606,10 @@ function buildQueue(startId){
 async function start(id,ids){P.base=ids.slice();buildQueue(id);P.err=0;await load(id,{autoplay:true})}
 async function load(id,o={}){
   const t=getT(id);if(!t)return false;
-  const src=t.url;
+  const off=o.online?null:await offSrc(t);
+  const src=off?off.src:t.url;
   const canFx=!!(window.AudioContext||window.webkitAudioContext);
-  const el=(o.plain||t.fxFailed||NC.has(hostOf(src))||!canFx)?aRem:aFx;
+  const el=off?(off.local?aLoc:aRem):(o.plain||t.fxFailed||NC.has(hostOf(src))||!canFx)?aRem:aFx; /* المحفوظة من الكاش بعنصر عادي: عنصر CORS يرفض الاستجابة المعتمة */
   if(el!==audio){try{audio.pause()}catch(e){}audio.removeAttribute('src');audio.load();audio=el}
   setVol(S.set.volume);el.preload='metadata';setNet('loading');
   audio.src=src;P.cur=id;P.counted=false;audio.load();
@@ -512,7 +660,8 @@ const next=()=>step(1,false),prev=()=>{if(audio.currentTime>3){audio.currentTime
 function onError(){
   const t=getT(P.cur);
   if(t&&t.remote&&audio===aFx&&!t.fxFailed){t.fxFailed=true;const pos=audio.currentTime||0;load(P.cur,{autoplay:P.intent,startAt:pos,plain:true});return}
-  if(t&&t.remote){setNet('error',navigator.onLine?'تعذر تشغيل المقطع عبر الإنترنت (تحقق من الاتصال أو من رابط الملف)':'انقطع الاتصال بالإنترنت');P.playing=false;updateNow();return}
+  if(t&&t.remote&&Off.map.has(t.id)&&!t._offTried&&navigator.onLine){t._offTried=true;load(P.cur,{autoplay:P.intent,online:true});return}
+  if(t&&t.remote){setNet('error',navigator.onLine?'تعذر تشغيل المقطع عبر الإنترنت (تحقق من الاتصال أو من رابط الملف)':(Off.map.has(t.id)?'تعذر تشغيل النسخة المحفوظة. أعد حفظ المحاضرة عند عودة الإنترنت':'انقطع الاتصال بالإنترنت — احفظ المحاضرة أولًا لسماعها دون إنترنت'));P.playing=false;updateNow();return}
   if(t){t.bad=true;toast('تعذر تشغيل: '+t.title)}
   P.err++;render();
   if(P.intent&&P.err<P.queue.length&&P.queue.length>1)step(1,false);else{P.playing=false;updateNow()}
@@ -770,7 +919,7 @@ function progLoop(){raf=0;if(!P.playing||document.hidden)return;tick();raf=reque
 function progStart(){if(!raf&&P.playing&&!document.hidden)raf=requestAnimationFrame(progLoop)}
 
 /* ============ عرض المكتبة ============ */
-const TABS=[['online','الصوتيات'],['fav','المفضلة'],['pls','القوائم']];
+const TABS=[['online','الصوتيات'],['saved','المحفوظة'],['fav','المفضلة'],['pls','القوائم']];
 let CATS=[['quran','القرآن الكريم'],['lectures','المحاضرات'],['anasheed','الأناشيد'],['lessons','الدروس'],['audiobooks','الكتب الصوتية'],['other','أخرى']];
 const cleanCats=a=>Array.isArray(a)&&a.length?a.filter(x=>x&&x.id&&x.name).map(x=>[String(x.id),String(x.name)]):CATS;
 const catLabel=k=>(CATS.find(c=>c[0]===k)||['',k||'أخرى'])[1];
@@ -786,6 +935,7 @@ function getView(){
     return {type:'tracks',title:p.name,items:p.ids.map(getT).filter(Boolean).filter(match),pl:p,back:true};
   }
   switch(S.tab){
+    case 'saved':return {type:'tracks',items:[...Off.map.entries()].filter(([,o])=>o.state==='saved').map(([id])=>getT(id)).filter(Boolean).filter(match).sort(sf)};
     case 'fav':return {type:'tracks',items:[...Lib.fav].map(getT).filter(Boolean).filter(match).sort(sf)};
     case 'pls':return {type:'pls',items:Lib.pls.filter(p=>!q||p.name.toLowerCase().includes(q))};
     default:return {type:'tracks',online:true,items:Remote.list.filter(t=>(Remote.cat==='all'||t.cat===Remote.cat)&&match(t)).sort((a,b)=>((b.featured?1:0)-(a.featured?1:0))||sf(a,b))};
@@ -793,12 +943,12 @@ function getView(){
 }
 function row(t){
   const fav=Lib.fav.has(t.id),on=P.cur===t.id;
-  return `<div class="row${on?' on':''}${t.bad?' bad':''}" data-id="${esc(t.id)}"><div class="cv">${coverHTML(t)}<i class="eqb"><b></b><b></b><b></b></i></div><div class="meta"><div class="t">${t.featured?'★ ':''}${esc(t.title)}${Remote.freshIds.has(t.id)?'<span class="newb">جديد</span>':''}</div><div class="s">${esc(t.artist||'فنان غير معروف')}${t.remote?' • '+esc(catLabel(t.cat)):''} • ${fmt(t.duration)}</div></div><button class="ib" data-act="fav" aria-label="مفضلة">${ico(fav?'heartf':'heart')}</button><button class="ib" data-act="menu" aria-label="خيارات">${ico('more')}</button></div>`;
+  return `<div class="row${on?' on':''}${t.bad?' bad':''}" data-id="${esc(t.id)}"><div class="cv">${coverHTML(t)}<i class="eqb"><b></b><b></b><b></b></i></div><div class="meta"><div class="t">${t.featured?'★ ':''}${esc(t.title)}${Remote.freshIds.has(t.id)?'<span class="newb">جديد</span>':''}${Off.map.has(t.id)&&Off.map.get(t.id).state==='saved'?'<span class="savedb">محفوظة ✓</span>':''}</div><div class="s">${esc(t.artist||'فنان غير معروف')}${t.remote?' • '+esc(catLabel(t.cat)):''} • ${fmt(t.duration)}</div></div>${saveBtnHTML(t.id)}<button class="ib" data-act="fav" aria-label="مفضلة">${ico(fav?'heartf':'heart')}</button><button class="ib" data-act="menu" aria-label="خيارات">${ico('more')}</button></div>`;
 }
 function emptyHTML(){
   if(S.q)return `<div class="empty">${ico('search')}<p>لا توجد نتائج مطابقة لبحثك.</p></div>`;
-  const m={fav:'لم تضف أي مقطع إلى المفضلة بعد.'};
-  return `<div class="empty">${ico('music')}<p>${m[S.tab]||'لا يوجد شيء هنا.'}</p></div>`;
+  const m={fav:'لم تضف أي مقطع إلى المفضلة بعد.',saved:'لا توجد محاضرات محفوظة بعد.\nاضغط زر الحفظ ⬇ بجانب أي محاضرة أو في شاشة التشغيل لسماعها دون إنترنت.'};
+  return `<div class="empty">${ico('music')}<p>${(m[S.tab]||'لا يوجد شيء هنا.').replace(/\n/g,'<br>')}</p></div>`;
 }
 function onlineHead(){
   let st='';
@@ -849,6 +999,11 @@ function updateNow(){
     $('#miniCv').innerHTML=coverHTML(t)+'<i class="eqb"><b></b><b></b><b></b></i>';$('#miniT').textContent=t.title;$('#miniS').textContent=t.artist||'فنان غير معروف';
     $('#pCover').innerHTML=coverHTML(t);$('#pT').textContent=t.title;$('#pS').textContent=(t.artist||'فنان غير معروف')+(t.album?' • '+t.album:'');
     $('#pFav').innerHTML=ico(Lib.fav.has(t.id)?'heartf':'heart');
+    const o=Off.map.get(t.id),bs=$('#bSave'),bd=$('#bDl'),dp=$('#dlProg');
+    if(bs){bs.className='dlbtn'+(o&&o.state==='saved'?' saved':'');bs.disabled=!!(o&&o.state==='saving');
+      bs.innerHTML=o&&o.state==='saved'?ico('check')+' محفوظة — تعمل دون إنترنت':o&&o.state==='saving'?ico('refresh')+' جارٍ الحفظ…'+(o.pct!=null?' '+Math.round(o.pct)+'%':''):ico('download')+' حفظ دون إنترنت'+(t.size?' ('+fmtSize(t.size)+')':'');}
+    if(bd)bd.innerHTML=ico('download')+' تنزيل الملف';
+    if(dp){dp.classList.toggle('on',!!(o&&o.state==='saving'));dp.firstElementChild.style.width=(o&&o.pct!=null?o.pct:15)+'%';}
   }
   const l=$('#list');if(l){l.classList.toggle('is-playing',P.playing);l.querySelectorAll('.row').forEach(r=>r.classList.toggle('on',r.dataset.id===P.cur))}
   updateMediaMeta();drawStat();tick();vizCheck();
@@ -876,6 +1031,8 @@ function openTrackMenu(id){
     <button data-m="fav">${ico(Lib.fav.has(id)?'heartf':'heart')} ${Lib.fav.has(id)?'إزالة من المفضلة':'إضافة إلى المفضلة'}</button>
     <button data-m="pl">${ico('queue')} إضافة إلى قائمة تشغيل</button>
     ${inPl?`<button data-m="rmpl">${ico('close')} إزالة من هذه القائمة</button>`:''}
+    <button data-m="save">${ico(Off.map.has(id)&&Off.map.get(id).state==='saved'?'check':'download')} ${Off.map.has(id)&&Off.map.get(id).state==='saved'?'محفوظة دون إنترنت — حذف النسخة المحفوظة':'حفظ للاستماع دون إنترنت'}${t.size?' ('+fmtSize(t.size)+')':''}</button>
+    <button data-m="dl">${ico('download')} تنزيل الملف على الجهاز</button>
     <button data-m="info">${ico('info')} معلومات الملف</button>
     </div>`,b=>{b.onclick=async e=>{
     const x=e.target.closest('[data-m]');if(!x)return;const m=x.dataset.m;
@@ -883,13 +1040,15 @@ function openTrackMenu(id){
     else if(m==='fav'){hideLayer(sheet);toggleFav(id)}
     else if(m==='pl'){hideLayer(sheet);openPlaylistPicker(id)}
     else if(m==='rmpl'){const p=Lib.pls.find(q=>q.id===S.detail.key);if(p){p.ids=p.ids.filter(i=>i!==id);savePls()}hideLayer(sheet);render()}
+    else if(m==='save'){hideLayer(sheet);saveOffline(id)}
+    else if(m==='dl'){hideLayer(sheet);downloadFile(id)}
     else if(m==='info'){hideLayer(sheet);openInfo(id)}
   }});
 }
 function openInfo(id){
   const t=getT(id);if(!t)return;
   const kv=(a,b)=>`<div class="kv"><span>${a}</span><span>${esc(b)}</span></div>`;
-  openSheet('معلومات المقطع',kv('العنوان',t.title)+kv('القارئ / المحاضر',t.artist||UNK)+kv('التصنيف',catLabel(t.cat))+(t.desc?kv('الوصف',t.desc):'')+kv('المدة',fmt(t.duration))+kv('الحجم',t.size?fmtSize(t.size):'—')+kv('المصدر','منشور عبر الإنترنت (بث مباشر)'));
+  openSheet('معلومات المقطع',kv('العنوان',t.title)+kv('القارئ / المحاضر',t.artist||UNK)+kv('التصنيف',catLabel(t.cat))+(t.desc?kv('الوصف',t.desc):'')+kv('المدة',fmt(t.duration))+kv('الحجم',t.size?fmtSize(t.size):'—')+kv('المصدر','منشور عبر الإنترنت (بث مباشر)')+kv('الحفظ دون إنترنت',Off.map.has(id)&&Off.map.get(id).state==='saved'?'محفوظة على الجهاز ✓':'غير محفوظة'));
 }
 
 /* ============ الشاشات المنبثقة: المعادل، النوم، الانتظار، الإضافة، الإعدادات ============ */
@@ -981,6 +1140,7 @@ function setCatalog(rows){
   Remote.map=new Map(Remote.list.map(t=>[t.id,t]));
   /* إن أُخفي المقطع الجاري تشغيله أثناء الاستماع يبقى شريط التشغيل سليمًا */
   const cur=P&&P.cur&&old.get(P.cur);if(cur&&!Remote.map.has(cur.id))Remote.map.set(cur.id,cur);
+  Off.map.forEach((o,id)=>{if(o.meta&&!Remote.map.has(id))Remote.map.set(id,Object.assign({remote:true},o.meta))});
 }
 async function loadRemote(manual){
   const auto=manual==='auto';
@@ -1041,7 +1201,8 @@ function bind(){
     const cat=e.target.closest('[data-cat]');if(cat){Remote.cat=cat.dataset.cat;S.limit=300;render();return}
     const a=e.target.closest('[data-act]'),r=e.target.closest('.row');
     if(a){const act=a.dataset.act,id=r&&r.dataset.id;
-      if(act==='fav')toggleFav(id);
+      if(act==='save')saveOffline(id);
+      else if(act==='fav')toggleFav(id);
       else if(act==='menu')openTrackMenu(id);
       else if(act==='back'){vdrop('det');S.detail=null;S.limit=300;renderTabs();render()}
       else if(act==='playall'){if(S.items.length)start(S.items[0].id,S.items.map(t=>t.id))}
@@ -1062,6 +1223,8 @@ function bind(){
   $('#bRew').onclick=()=>seekTo(audio.currentTime-10);$('#bFwd').onclick=()=>seekTo(audio.currentTime+10);
   $('#bEq').onclick=openEQ;$('#bSleep').onclick=openSleep;$('#bQueue').onclick=openQueue;
   $('#pFav').onclick=()=>P.cur&&toggleFav(P.cur);
+  $('#bSave').onclick=()=>P.cur&&saveOffline(P.cur);
+  $('#bDl').onclick=()=>P.cur&&downloadFile(P.cur);
   $('#pMenu').onclick=()=>P.cur&&openTrackMenu(P.cur);
   $('#pRetry').onclick=retryPlay;
   $('#bShuf').onclick=()=>{S.set.shuffle=!S.set.shuffle;saveSet();if(P.cur&&P.base.length)buildQueue(P.cur);updateNow();toast(S.set.shuffle?'التشغيل العشوائي: مفعّل':'التشغيل العشوائي: متوقف')};
@@ -1082,7 +1245,7 @@ function bind(){
 
 /* ============ الإقلاع ============ */
 async function init(){
-  applyTheme();bind();renderTabs();setupMediaSession();
+  applyTheme();bind();renderTabs();setupMediaSession();offInit();
   if(!S.set.volume&&S.set.volume!==0)S.set.volume=1;aLoc.volume=S.set.volume;aRem.volume=S.set.volume;
   aFx.volume=S.set.volume;
   Remote.state=remoteOK()?'idle':'nocfg';
