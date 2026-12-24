@@ -630,7 +630,7 @@ const hostOf=u=>{try{return new URL(u).host}catch(e){return ''}};
    تُحفظ عبر Cache Storage (استجابة معتمة) ويقدّمها Service Worker عند التشغيل دون إنترنت.
    تنزيل الملف يعمل دائمًا: من النسخة المحفوظة، أو جلب مباشر، أو رابط التنزيل نفسه. */
 const Off={map:new Map(),db:null,ready:null,objUrl:''};
-const OFF_CACHE='kasha-audio-v1';
+const OFF_CACHE='kasha-audio-v1';const NativeOff=window.AndroidOffline||null;const nativeSafe=id=>String(id).replace(/[^A-Za-z0-9._-]/g,'_');const nativePending=new Map();window.__kashaOffProgress=(sid,pct,state,err)=>{const id=nativePending.get(sid)||sid;const o=Off.map.get(id);if(!o)return;if(state==='downloading'){o.pct=pct;offRefreshUI();return}nativePending.delete(sid);if(state==='done'){const t=getT(id);const size=t?t.size||0:0;Off.map.set(id,{state:'saved',kind:'native',size,meta:t?offMeta(t):o.meta});idbReq('readwrite',st=>st.put({id,kind:'native',meta:t?offMeta(t):o.meta,size,savedAt:Date.now()})).catch(()=>{});toast('حُفظت دون إنترنت ✓ يمكنك سماعها الآن دون اتصال')}else{Off.map.delete(id);toast('تعذر الحفظ دون إنترنت'+(err?' ('+err+')':'')+'. تحقق من الاتصال والمساحة ثم أعد المحاولة.')}offRefreshUI()};
 function offDB(){if(Off.db)return Promise.resolve(Off.db);if(!window.indexedDB)return Promise.reject(new Error('no-idb'));
   return new Promise((res,rej)=>{const r=indexedDB.open('kasha-offline',1);
     r.onupgradeneeded=()=>{r.result.createObjectStore('files',{keyPath:'id'})};
@@ -645,10 +645,10 @@ function saveBtnHTML(id){const o=Off.map.get(id);
   if(o&&o.state==='saving')return `<button class="ib" data-act="save" aria-label="جارٍ الحفظ">${o.pct!=null?Math.round(o.pct)+'%':ico('refresh')}</button>`;
   if(o&&o.state==='saved')return `<button class="ib saved" data-act="save" aria-label="محفوظة، اضغط لحذف النسخة المحفوظة">${ico('check')}<span class="savedb">محفوظة</span></button>`;
   return `<button class="ib" data-act="save" aria-label="حفظ للاستماع دون إنترنت">${ico('download')}</button>`;}
-async function offInit(){
+async function offInit(){if(NativeOff){try{window.__kashaNativeIds=new Set(JSON.parse(NativeOff.list()||'[]').map(x=>x.id))}catch(e){window.__kashaNativeIds=new Set()}}
   if('serviceWorker' in navigator){try{(await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'})).update()}catch(e){}}
   try{const rows=await idbReq('readonly',st=>st.getAll())||[];
-    rows.forEach(r=>{Off.map.set(r.id,{state:'saved',kind:r.kind,size:r.size||0,meta:r.meta});
+    rows.forEach(r=>{if(r.kind==='native'&&NativeOff&&!(window.__kashaNativeIds||new Set()).has(nativeSafe(r.id)))return;Off.map.set(r.id,{state:'saved',kind:r.kind,size:r.size||0,meta:r.meta});
       if(r.meta&&!Remote.map.has(r.id))Remote.map.set(r.id,Object.assign({remote:true},r.meta));});
   }catch(e){}
   offRefreshUI();
@@ -677,7 +677,7 @@ async function saveOffline(id){
     if(await askConfirm('حذف النسخة المحفوظة من «'+t.title+'»؟ لن تتمكن من سماعها دون إنترنت بعد الحذف.','حذف المحفوظة'))await deleteOffline(id);
     return;}
   if(!navigator.onLine){toast('لا يوجد اتصال بالإنترنت. اتصل أولًا ثم احفظ المحاضرة.');return}
-  Off.map.set(id,{state:'saving',pct:null});offRefreshUI();
+  Off.map.set(id,{state:'saving',pct:NativeOff?0:null});offRefreshUI();if(NativeOff){nativePending.set(nativeSafe(id),id);try{NativeOff.download(nativeSafe(id),t.url,t.title||'')}catch(e){Off.map.delete(id);toast('تعذر بدء الحفظ دون إنترنت.');offRefreshUI()}return}
   const setPct=p=>{const o=Off.map.get(id);if(o&&o.state==='saving'){o.pct=p;offRefreshUI()}};
   try{
     await quotaCheck(t.size||0);
@@ -707,7 +707,7 @@ async function saveOffline(id){
 }
 async function deleteOffline(id){
   const t=getT(id),o=Off.map.get(id);
-  try{await idbReq('readwrite',st=>st.delete(id))}catch(e){}
+  if(NativeOff)try{NativeOff.remove(nativeSafe(id))}catch(e){}try{await idbReq('readwrite',st=>st.delete(id))}catch(e){}
   if(window.caches&&t){try{(await caches.open(OFF_CACHE)).delete(t.url)}catch(e){}}
   Off.map.delete(id);toast('حُذفت النسخة المحفوظة'+(t?' من «'+t.title+'»':''));
   offRefreshUI();
@@ -719,7 +719,7 @@ function triggerDownload(href,name){const a=document.createElement('a');a.href=h
 async function downloadFile(id){
   const t=getT(id);if(!t)return;
   const o=Off.map.get(id);
-  if(o&&o.state==='saved'&&o.kind==='idb'){
+  if(o&&o.state==='saved'&&o.kind==='native'&&navigator.onLine){const a=document.createElement('a');a.href=t.url;a.download=fileName(t);document.body.appendChild(a);a.click();a.remove();toast('بدأ تنزيل الملف');return}if(o&&o.state==='saved'&&o.kind==='idb'){
     try{const rec=await idbReq('readonly',st=>st.get(id));
       if(rec&&rec.blob){const u=URL.createObjectURL(rec.blob);triggerDownload(u,fileName(t));
         setTimeout(()=>URL.revokeObjectURL(u),60000);toast('بدأ تنزيل «'+t.title+'»');return;}}catch(e){}
@@ -745,7 +745,7 @@ async function offSrc(t){
         Off.objUrl=URL.createObjectURL(rec.blob);return{src:Off.objUrl,local:true};}}catch(e){}
     return null;
   }
-  return{src:t.url,local:false,cached:true}; /* يقدّمها Service Worker من الكاش */
+  if(o.kind==='native')return{src:'https://offline.kasha.local/'+encodeURIComponent(nativeSafe(t.id)),local:false,cached:true};return{src:t.url,local:false,cached:true}; /* يقدّمها Service Worker من الكاش */
 }
 
 /* ============ المشغل ============ */
