@@ -435,7 +435,7 @@ async function flushPlays(){if(!Plays.endpoint||!navigator.onLine)return;
   updateNow();if(S.tab==='online')render();}
 let _counterAt=0;
 /* ===== إعدادات الإدارة الشاملة: data/settings.json — تُقرأ كل دورة تحديث (20 ثانية) ===== */
-const AppCfg={marquee:{enabled:true,direction:'ltr',mode:'fade',speed:35,pauseStart:1.2,pauseEnd:1.2,apply:{list:true,player:true,mini:true},effect:'none',colors:['#7c5cff','#22d3ee']},playerCover:{shape:'rounded',effect:'none',spin:'none',size:100,borderWidth:0,borderColor:'#f5b301',shadow:50},title:{text:'الشيخ عزالدين كشة',effect:'shine',speed:5,intensity:70,colors:['#7c5cff','#22d3ee','#f5b301','#ff4d6d']},app:{name:'عزالدين كشة',description:'',artist:'الشيخ عزالدين كشة',version:'1.0.0',iconUrl:'',coverUrl:'',splashUrl:'',splashText:'',splashSeconds:2},
+const AppCfg={marquee:{enabled:true,direction:'ltr',mode:'continuous',speed:35,pauseStart:1.2,pauseEnd:1.2,apply:{list:true,player:true,mini:true},effect:'none',colors:['#7c5cff','#22d3ee']},playerCover:{shape:'rounded',effect:'none',spin:'none',size:100,borderWidth:0,borderColor:'#f5b301',shadow:50},title:{text:'الشيخ عزالدين كشة',effect:'shine',speed:5,intensity:70,colors:['#7c5cff','#22d3ee','#f5b301','#ff4d6d']},app:{name:'عزالدين كشة',description:'',artist:'الشيخ عزالدين كشة',version:'1.0.0',iconUrl:'',coverUrl:'',splashUrl:'',splashText:'',splashSeconds:2},
 theme:{mode:'auto',accent:'',accent2:'',bg:'',surface:'',text:''},
 features:{search:true,sort:true,favorites:true,playlists:true,saved:true,download:true,offline:true,featuredFirst:true,showPlays:true,showCategories:true},
 defaults:{sort:'added',category:'all',tab:'online',searchPlaceholder:''},
@@ -1164,7 +1164,7 @@ function mqCfg(){const m=(window.AppCfg&&AppCfg.marquee)||{};const ap=m.apply||{
  const cols=Array.isArray(m.colors)?m.colors:[];
  return {enabled:m.enabled!==false,
   direction:['ltr','rtl','bounce'].includes(m.direction)?m.direction:'ltr',
-  mode:['fade','loop','once'].includes(m.mode)?m.mode:'fade',
+  mode:['continuous','continuous-reverse','fade','loop','once'].includes(m.mode)?m.mode:'continuous',
   speed:Math.max(5,Math.min(120,+m.speed||35)),
   pauseStart:Math.max(0,Math.min(10,m.pauseStart==null?1.2:+m.pauseStart)),
   pauseEnd:Math.max(0,Math.min(10,m.pauseEnd==null?1.2:+m.pauseEnd)),
@@ -1183,7 +1183,7 @@ function setupMarquees(root){
       el.addEventListener('mouseenter',()=>{if(el._mqAnim)el._mqAnim.pause()});
       el.addEventListener('mouseleave',()=>{if(el._mqAnim)el._mqAnim.play()});}
     const over=Math.ceil(inner.scrollWidth-el.clientWidth);
-    const on=cfg.enabled&&cfg.apply[mqContext(el)]&&!mqReduced()&&over>4&&el.clientWidth>0&&inner.animate;
+    const on=cfg.enabled&&cfg.apply[mqContext(el)]&&!mqReduced()&&(over>4||cfg.mode.startsWith('continuous'))&&el.clientWidth>0&&inner.animate;
     if(!on){mqStop(el);inner.className='mq-in';return}
     const sig=[over,cfg.direction,cfg.mode,cfg.speed,cfg.pauseStart,cfg.pauseEnd,cfg.effect,cfg.colors.join(','),inner.textContent].join('|');
     if(el.dataset.mqSig===sig&&el._mqAnim)return;
@@ -1193,7 +1193,7 @@ function setupMarquees(root){
     const travel=over/cfg.speed*1000,ps=cfg.pauseStart*1000,pe=cfg.pauseEnd*1000;
     const X=v=>`translateX(${v}px)`;
     let frames,total,iterations=Infinity;
-    if(cfg.direction==='bounce'){
+    if(cfg.mode.startsWith('continuous')){inner.style.transform='';const bw=el.clientWidth,tw=inner.getBoundingClientRect().width,base=inner.getBoundingClientRect().left-el.getBoundingClientRect().left,rev=cfg.mode==='continuous-reverse';frames=[{transform:X(rev?bw-base:-tw-base)},{transform:X(rev?-tw-base:bw-base)}];total=(bw+tw)/cfg.speed*1000;iterations=Infinity;}else if(cfg.direction==='bounce'){
       total=ps+travel+pe+travel;
       frames=[{transform:X(0),offset:0},{transform:X(0),offset:ps/total},
         {transform:X(over),offset:(ps+travel)/total},{transform:X(over),offset:(ps+travel+pe)/total},
@@ -1210,7 +1210,7 @@ function setupMarquees(root){
       if(fade)frames.push({transform:X(to),opacity:0,offset:1});
       if(cfg.mode==='once')iterations=1;
     }
-    el._mqAnim=inner.animate(frames,{duration:Math.max(600,total),iterations,easing:'ease-in-out',fill:cfg.mode==='once'&&cfg.direction!=='bounce'?'forwards':'none'});
+    el._mqAnim=inner.animate(frames,{duration:Math.max(600,total),iterations,easing:cfg.mode.startsWith('continuous')?'linear':'ease-in-out',fill:cfg.mode==='once'&&cfg.direction!=='bounce'?'forwards':'none'});
   });
 }
 let mqResizeT;addEventListener('resize',()=>{clearTimeout(mqResizeT);mqResizeT=setTimeout(()=>setupMarquees(),180)});
