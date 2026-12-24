@@ -183,6 +183,17 @@ details.card[open] summary{margin-bottom:8px}
 .pc-preview.pc-spin-slow>img,.pc-preview.pc-spin-slow>.pc-ph{animation:pcSpin 24s linear infinite}.pc-preview.pc-spin-fast>img,.pc-preview.pc-spin-fast>.pc-ph{animation:pcSpin 6s linear infinite}
 @keyframes pcSpin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.pc-preview,.pc-preview>img,.pc-preview>.pc-ph{animation:none!important}}
+/* معاينة حركة العناوين الطويلة */
+.mq-preview{max-width:300px;margin:0 auto;padding:14px 12px;border:1px dashed var(--line);border-radius:14px;background:var(--bg);overflow:hidden;white-space:nowrap;font-weight:700;font-size:16px}
+.mq-preview .mq-in{display:inline-block;white-space:nowrap;will-change:transform}
+.mq-preview .mqfx-color{color:var(--mq-c1)}
+.mq-preview .mqfx-shine,.mq-preview .mqfx-gradient{background-image:linear-gradient(100deg,var(--mq-c1) 20%,#fff 50%,var(--mq-c2) 80%);background-size:230% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mqShine 3s ease-in-out infinite}
+.mq-preview .mqfx-gradient{background-image:linear-gradient(90deg,var(--mq-c1),var(--mq-c2),var(--mq-c1));background-size:200% 100%}
+.mq-preview .mqfx-glow{color:var(--mq-c1);text-shadow:0 0 8px var(--mq-c2),0 0 18px var(--mq-c1)}
+.mq-preview .mqfx-pulse{color:var(--mq-c1);animation:mqPulse 1.8s ease-in-out infinite}
+@keyframes mqShine{0%,100%{background-position:110% 50%}50%{background-position:-10% 50%}}
+@keyframes mqPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.6)}}
+@media (prefers-reduced-motion:reduce){.mq-preview .mq-in{animation:none!important}}
 
 </style>
 </head>
@@ -980,7 +991,7 @@ async function saveCounterSettings(){
   }catch(e){msg.textContent='تعذر الحفظ: '+friendly(e)}
 }
 /* ===== التحكم الشامل: كل إعدادات التطبيق في data/settings.json ===== */
-const APP_DEF={playerCover:{shape:'rounded',effect:'none',spin:'none',size:100,borderWidth:0,borderColor:'#f5b301',shadow:50},title:{text:'الشيخ عزالدين كشة',effect:'shine',speed:5,intensity:70,colors:['#7c5cff','#22d3ee','#f5b301','#ff4d6d']},app:{name:'عزالدين كشة',description:'محاضرات وخطب ودروس الشيخ عزالدين كشة',artist:'الشيخ عزالدين كشة',version:'1.0.0',iconUrl:'',coverUrl:'',splashUrl:'',splashText:'',splashSeconds:2},
+const APP_DEF={marquee:{enabled:true,direction:'ltr',mode:'fade',speed:35,pauseStart:1.2,pauseEnd:1.2,apply:{list:true,player:true,mini:true},effect:'none',colors:['#7c5cff','#22d3ee']},playerCover:{shape:'rounded',effect:'none',spin:'none',size:100,borderWidth:0,borderColor:'#f5b301',shadow:50},title:{text:'الشيخ عزالدين كشة',effect:'shine',speed:5,intensity:70,colors:['#7c5cff','#22d3ee','#f5b301','#ff4d6d']},app:{name:'عزالدين كشة',description:'محاضرات وخطب ودروس الشيخ عزالدين كشة',artist:'الشيخ عزالدين كشة',version:'1.0.0',iconUrl:'',coverUrl:'',splashUrl:'',splashText:'',splashSeconds:2},
 theme:{mode:'auto',accent:'#7c5cff',accent2:'#22d3ee',bg:'',surface:'',text:''},
 features:{search:true,sort:true,favorites:true,playlists:true,saved:true,download:true,offline:true,featuredFirst:true,showPlays:true,showCategories:true},
 defaults:{sort:'added',category:'all',tab:'online',searchPlaceholder:'ابحث بعنوان المحاضرة أو القارئ'},
@@ -995,7 +1006,7 @@ const F=(id,label,val,type,ph)=>`<label class="field"><span>${label}</span><inpu
 const TA=(id,label,val)=>`<label class="field"><span>${label}</span><textarea id="${id}">${esc(val||'')}</textarea></label>`;
 const SW=(id,label,val)=>`<label class="opt"><span>${label}</span><span class="sw"><input type="checkbox" id="${id}" ${val!==false?'checked':''}><i></i></span></label>`;
 function comprehensiveHTML(s){
- const d=deepMerge(APP_DEF,s||{}),pc=d.playerCover,ti=d.title,ap=d.app,th=d.theme,ft=d.features,df=d.defaults,nt=d.notifications,ct=d.contact,pv=d.privacy,mt=d.maintenance,up=d.update,an=d.announcement;
+ const d=deepMerge(APP_DEF,s||{}),mq=d.marquee,pc=d.playerCover,ti=d.title,ap=d.app,th=d.theme,ft=d.features,df=d.defaults,nt=d.notifications,ct=d.contact,pv=d.privacy,mt=d.maintenance,up=d.update,an=d.announcement;
  const all=St.items,pub=all.filter(x=>x.published).length,feat=all.filter(x=>x.featured).length,sz=all.reduce((x,y)=>x+(y.size||0),0),plays=all.reduce((x,y)=>x+listenCount(y),0),dur=all.reduce((x,y)=>x+(y.duration||0),0);
  const byCat=CATS.map(([k,n])=>`${esc(n)}: ${all.filter(x=>x.category===k).length}`).join(' • ');
  return `<div class="card"><h3>🎛️ التحكم الشامل في التطبيق</h3><div class="note">كل ما هنا يُحفظ في <code>data/settings.json</code> ويقرؤه التطبيق تلقائيًا كل 20 ثانية دون تحديث من المتجر. الإعلانات والعدّاد أدناه، والتصنيفات وترتيبها في تبويب «القوائم»، والمحاضرات (تعديل/ترتيب/تمييز/حذف) في «المنشورات».</div>
@@ -1023,6 +1034,19 @@ function comprehensiveHTML(s){
  <label class="field"><span>السرعة: <b id="titleSpeedVal">${ti.speed}</b> / 10</span><input id="titleSpeed" type="range" min="1" max="10" step="1" value="${ti.speed}" oninput="updateTitlePreview()"></label>
  <label class="field"><span>قوة التأثير: <b id="titleIntensityVal">${ti.intensity}</b>%</span><input id="titleIntensity" type="range" min="0" max="100" step="5" value="${ti.intensity}" oninput="updateTitlePreview()"></label>
  <div class="field"><span>الألوان (4)</span><div class="title-colors">${ti.colors.map((c,i)=>`<label><span>لون ${i+1}</span><input id="titleC${i+1}" type="color" value="${c}" oninput="updateTitlePreview()"></label>`).join('')}</div></div></div>
+ <div class="card"><h3>↔️ حركة العناوين الطويلة</h3>
+ <div class="note">إذا كان جزء من عنوان المحاضرة مختفيًا يتحرك حتى يظهر كاملًا. تحكم في الاتجاه والسرعة والوقفات والأماكن والألوان، وشاهد المعاينة مباشرة. يُحفظ مع «حفظ كل الإعدادات» ويطبّقه التطبيق تلقائيًا كل 20 ثانية.</div>
+ <div class="mq-preview" id="mqPreview"><span class="mq-in" id="mqPreviewIn">محاضرة بعنوان طويل جدًا للتجربة: كيف نصلح وضعنا المعيشي ونثبت على الحق</span></div>
+ <label class="field"><span>نص المعاينة (للتجربة فقط)</span><input id="mqSample" value="محاضرة بعنوان طويل جدًا للتجربة: كيف نصلح وضعنا المعيشي ونثبت على الحق" oninput="updateMarqueePreview()"></label>
+ ${SW('mqEnabled','تفعيل حركة العناوين الطويلة',mq.enabled)}
+ <label class="field"><span>الاتجاه</span><select id="mqDirection" onchange="updateMarqueePreview()">${[['ltr','من اليسار إلى اليمين'],['rtl','من اليمين إلى اليسار'],['bounce','ذهاب وعودة (ارتداد)']].map(([k,n])=>`<option value="${k}"${mq.direction===k?' selected':''}>${n}</option>`).join('')}</select></label>
+ <label class="field"><span>طريقة التكرار</span><select id="mqMode" onchange="updateMarqueePreview()">${[['fade','تلاشٍ ثم إعادة من البداية'],['loop','إعادة فورية (حلقة)'],['once','مرة واحدة ثم يقف عند النهاية']].map(([k,n])=>`<option value="${k}"${mq.mode===k?' selected':''}>${n}</option>`).join('')}</select></label>
+ <label class="field"><span>السرعة: <b id="mqSpeedVal">${mq.speed}</b> بكسل/ثانية</span><input id="mqSpeed" type="range" min="5" max="120" step="5" value="${mq.speed}" oninput="updateMarqueePreview()"></label>
+ <label class="field"><span>وقفة عند البداية: <b id="mqPauseStartVal">${mq.pauseStart}</b> ثانية</span><input id="mqPauseStart" type="range" min="0" max="5" step="0.5" value="${mq.pauseStart}" oninput="updateMarqueePreview()"></label>
+ <label class="field"><span>وقفة عند النهاية: <b id="mqPauseEndVal">${mq.pauseEnd}</b> ثانية</span><input id="mqPauseEnd" type="range" min="0" max="5" step="0.5" value="${mq.pauseEnd}" oninput="updateMarqueePreview()"></label>
+ ${SW('mqList','تطبيقها في قائمة المحاضرات',mq.apply.list)}${SW('mqPlayer','تطبيقها في المشغل',mq.apply.player)}${SW('mqMini','تطبيقها في الشريط المصغر',mq.apply.mini)}
+ <label class="field"><span>لون / تأثير العنوان المتحرك</span><select id="mqEffect" onchange="updateMarqueePreview()">${[['none','بدون — لون التطبيق'],['color','لون ثابت'],['shine','✨ لمعان'],['gradient','🌈 عدة ألوان'],['glow','🔆 توهج'],['pulse','💓 نبض']].map(([k,n])=>`<option value="${k}"${mq.effect===k?' selected':''}>${n}</option>`).join('')}</select></label>
+ <div class="field"><span>اللونان</span><div class="title-colors"><label><span>لون 1</span><input id="mqC1" type="color" value="${mq.colors[0]}" oninput="updateMarqueePreview()"></label><label><span>لون 2</span><input id="mqC2" type="color" value="${mq.colors[1]}" oninput="updateMarqueePreview()"></label></div></div></div>
  <div class="card"><h3>🎨 الألوان والمظهر</h3>
  <label class="field"><span>الوضع الافتراضي</span><select id="thMode"><option value="auto"${th.mode==='auto'?' selected':''}>حسب اختيار المستخدم</option><option value="dark"${th.mode==='dark'?' selected':''}>داكن دائمًا</option><option value="light"${th.mode==='light'?' selected':''}>فاتح دائمًا</option></select></label>
  ${F('thAccent','اللون الأساسي',th.accent,'color')}${F('thAccent2','اللون الثاني',th.accent2,'color')}
@@ -1045,6 +1069,32 @@ function comprehensiveHTML(s){
  ${SW('upEnabled','إظهار رسالة تحديث',up.enabled)}${F('upLatest','أحدث إصدار',up.latestVersion)}${F('upMin','أقل إصدار مسموح',up.minVersion)}${TA('upMsg','رسالة التحديث',up.message)}${F('upUrl','رابط التحديث (المتجر)',up.url,'url')}${SW('upForce','تحديث إجباري',up.force)}
  <div class="acts" style="justify-content:flex-start"><button class="btn sm" data-a="saveall">حفظ كل الإعدادات ونشرها</button></div><div class="note" id="allMsg2"></div></div>`;
 }
+function updateMarqueePreview(){
+ const g=id=>document.getElementById(id),box=g('mqPreview'),inner=g('mqPreviewIn');if(!box||!inner)return;
+ const speed=Math.max(5,Math.min(120,+g('mqSpeed').value||35));
+ const ps=Math.max(0,Math.min(10,+g('mqPauseStart').value||0)),pe=Math.max(0,Math.min(10,+g('mqPauseEnd').value||0));
+ g('mqSpeedVal').textContent=speed;g('mqPauseStartVal').textContent=ps;g('mqPauseEndVal').textContent=pe;
+ inner.textContent=g('mqSample').value||'عنوان طويل للتجربة';
+ box.style.setProperty('--mq-c1',g('mqC1').value);box.style.setProperty('--mq-c2',g('mqC2').value);
+ inner.className='mq-in'+(g('mqEffect').value!=='none'?' mqfx-'+g('mqEffect').value:'');
+ if(box._mqAnim){box._mqAnim.cancel();box._mqAnim=null}
+ const over=Math.ceil(inner.scrollWidth-box.clientWidth+24);
+ if(!g('mqEnabled').checked||over<=4||!inner.animate)return;
+ const travel=over/speed*1000,dir=g('mqDirection').value,mode=g('mqMode').value,X=v=>`translateX(${v}px)`;
+ let frames,total,iterations=Infinity;
+ if(dir==='bounce'){total=ps*1000+travel+pe*1000+travel;
+  frames=[{transform:X(0),offset:0},{transform:X(0),offset:ps*1000/total},{transform:X(over),offset:(ps*1000+travel)/total},{transform:X(over),offset:(ps*1000+travel+pe*1000)/total},{transform:X(0),offset:1}];
+ }else{const from=dir==='rtl'?over:0,to=dir==='rtl'?0:over,fade=mode==='fade'?Math.min(400,travel*.15+150):0;
+  total=fade+ps*1000+travel+pe*1000+fade;
+  frames=[{transform:X(from),opacity:fade?0:1,offset:0}];
+  if(fade)frames.push({transform:X(from),opacity:1,offset:fade/total});
+  frames.push({transform:X(from),opacity:1,offset:(fade+ps*1000)/total});
+  frames.push({transform:X(to),opacity:1,offset:(fade+ps*1000+travel)/total});
+  frames.push({transform:X(to),opacity:1,offset:(fade+ps*1000+travel+pe*1000)/total});
+  if(fade)frames.push({transform:X(to),opacity:0,offset:1});
+  if(mode==='once')iterations=1;}
+ box._mqAnim=inner.animate(frames,{duration:Math.max(600,total),iterations,easing:'ease-in-out',fill:mode==='once'&&dir!=='bounce'?'forwards':'none'});
+}
 function updateTitlePreview(){
  const g=id=>document.getElementById(id),p=g('titlePreview');if(!p)return;
  const spd=Math.max(1,Math.min(10,+g('titleSpeed').value||5)),inten=Math.max(0,Math.min(100,+g('titleIntensity').value||0));
@@ -1065,6 +1115,7 @@ function updateCoverPreview(){
 function collectAllSettings(cur){
  const v=id=>document.getElementById(id),t=id=>v(id)?v(id).value.trim():'',c=id=>!!(v(id)&&v(id).checked);
  const out=Object.assign({},cur||{});
+ out.marquee={enabled:c('mqEnabled'),direction:t('mqDirection')||'ltr',mode:t('mqMode')||'fade',speed:Math.max(5,Math.min(120,+t('mqSpeed')||35)),pauseStart:Math.max(0,Math.min(10,+t('mqPauseStart')||0)),pauseEnd:Math.max(0,Math.min(10,+t('mqPauseEnd')||0)),apply:{list:c('mqList'),player:c('mqPlayer'),mini:c('mqMini')},effect:t('mqEffect')||'none',colors:[v('mqC1').value,v('mqC2').value]};
  out.playerCover={shape:t('pcShape')||'rounded',effect:t('pcEffect')||'none',spin:t('pcSpin')||'none',size:Math.max(60,Math.min(100,+t('pcSize')||100)),borderWidth:Math.max(0,Math.min(12,+t('pcBorder')||0)),borderColor:v('pcBorderColor')?v('pcBorderColor').value:'#f5b301',shadow:Math.max(0,Math.min(100,+t('pcShadow')||0))};
  out.title={text:t('titleText')||APP_DEF.title.text,effect:t('titleEffect')||'shine',speed:Math.max(1,Math.min(10,+t('titleSpeed')||5)),intensity:Math.max(0,Math.min(100,+t('titleIntensity')||0)),colors:[v('titleC1').value,v('titleC2').value,v('titleC3').value,v('titleC4').value]};
  out.app={name:t('appName')||APP_DEF.app.name,description:t('appDesc'),artist:t('appArtist'),version:t('appVersion'),iconUrl:t('appIconUrl'),coverUrl:t('appCoverUrl'),splashUrl:t('appSplashUrl'),splashText:t('appSplashText'),splashSeconds:Math.max(0,Math.min(10,+t('appSplashSec')||0))};
@@ -1094,7 +1145,7 @@ async function saveAllSettings(){
 }
 
 function drawSetup(){
-  const c=St.cfg,url=catalogUrl();
+  const c=St.cfg,url=catalogUrl();setTimeout(updateMarqueePreview,60);
   $('#pane').innerHTML=comprehensiveHTML(window._settingsCache)+`<div class="card"><h3>الأمان والمظهر</h3>
   <label class="opt"><span>🔒 قفل الدخول</span><span class="sw"><input type="checkbox" id="lockSw" ${LOCK?'checked':''}><i></i></span></label>
   <div class="note"><b>مُعطَّل (الافتراضي):</b> يبقى التوكن محفوظًا على هذا الجهاز وتفتح اللوحة مباشرة.<br><b>مُفعَّل:</b> يُحفظ التوكن لهذه الجلسة فقط، ويُطلب لصقه من جديد كلما أغلقت الصفحة.</div>

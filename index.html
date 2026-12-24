@@ -47,13 +47,17 @@ select{background:var(--surface);border:1px solid var(--line);border-radius:14px
 .meta{flex:1;min-width:0}
 .meta .t{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .meta .s{color:var(--muted);font-size:12.5px;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* عنوان طويل: يتحرك من اليسار إلى اليمين فقط عند تجاوز العرض (العربي يبدأ من اليمين، فالحركة لليمين تُظهر آخره المخفي يسارًا) */
+/* عنوان طويل: حركته من الإدارة (settings.marquee) — فقط عند تجاوز العرض، عبر Web Animations */
 .meta .t .mq-in{display:inline-block;white-space:nowrap;will-change:transform}
 .meta .t.mq{text-overflow:clip}
-.meta .t.mq .mq-in{animation:kasha-mq var(--mq-dur,8s) ease-in-out infinite}
-.meta .t.mq:hover .mq-in{animation-play-state:paused}
-@keyframes kasha-mq{0%{transform:translateX(0);opacity:0}5%,22%{transform:translateX(0);opacity:1}78%,92%{transform:translateX(var(--mq-x,0px));opacity:1}97%,100%{transform:translateX(var(--mq-x,0px));opacity:0}}
-@media (prefers-reduced-motion:reduce){.meta .t.mq{text-overflow:ellipsis}.meta .t.mq .mq-in{animation:none}}
+.meta .t.mq .mq-in.mqfx-color{color:var(--mq-c1)}
+.meta .t.mq .mq-in.mqfx-shine,.meta .t.mq .mq-in.mqfx-gradient{background-image:linear-gradient(100deg,var(--mq-c1) 20%,#fff 50%,var(--mq-c2) 80%);background-size:230% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mqShine 3s ease-in-out infinite}
+.meta .t.mq .mq-in.mqfx-gradient{background-image:linear-gradient(90deg,var(--mq-c1),var(--mq-c2),var(--mq-c1));background-size:200% 100%;animation-duration:4s;animation-timing-function:linear}
+.meta .t.mq .mq-in.mqfx-glow{color:var(--mq-c1);text-shadow:0 0 8px var(--mq-c2),0 0 18px var(--mq-c1)}
+.meta .t.mq .mq-in.mqfx-pulse{color:var(--mq-c1);animation:mqPulse 1.8s ease-in-out infinite}
+@keyframes mqShine{0%,100%{background-position:110% 50%}50%{background-position:-10% 50%}}
+@keyframes mqPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.6)}}
+@media (prefers-reduced-motion:reduce){.meta .t.mq{text-overflow:ellipsis}.meta .t.mq .mq-in{animation:none!important}}
 .row.on .t{color:var(--accent)}
 .eqb{display:none;position:absolute;inset:0;background:rgba(0,0,0,.45);align-items:flex-end;justify-content:center;gap:3px;padding:12px}
 .list.is-playing .row.on .eqb{display:flex}
@@ -428,7 +432,7 @@ async function flushPlays(){if(!Plays.endpoint||!navigator.onLine)return;
   updateNow();if(S.tab==='online')render();}
 let _counterAt=0;
 /* ===== إعدادات الإدارة الشاملة: data/settings.json — تُقرأ كل دورة تحديث (20 ثانية) ===== */
-const AppCfg={playerCover:{shape:'rounded',effect:'none',spin:'none',size:100,borderWidth:0,borderColor:'#f5b301',shadow:50},title:{text:'الشيخ عزالدين كشة',effect:'shine',speed:5,intensity:70,colors:['#7c5cff','#22d3ee','#f5b301','#ff4d6d']},app:{name:'عزالدين كشة',description:'',artist:'الشيخ عزالدين كشة',version:'1.0.0',iconUrl:'',coverUrl:'',splashUrl:'',splashText:'',splashSeconds:2},
+const AppCfg={marquee:{enabled:true,direction:'ltr',mode:'fade',speed:35,pauseStart:1.2,pauseEnd:1.2,apply:{list:true,player:true,mini:true},effect:'none',colors:['#7c5cff','#22d3ee']},playerCover:{shape:'rounded',effect:'none',spin:'none',size:100,borderWidth:0,borderColor:'#f5b301',shadow:50},title:{text:'الشيخ عزالدين كشة',effect:'shine',speed:5,intensity:70,colors:['#7c5cff','#22d3ee','#f5b301','#ff4d6d']},app:{name:'عزالدين كشة',description:'',artist:'الشيخ عزالدين كشة',version:'1.0.0',iconUrl:'',coverUrl:'',splashUrl:'',splashText:'',splashSeconds:2},
 theme:{mode:'auto',accent:'',accent2:'',bg:'',surface:'',text:''},
 features:{search:true,sort:true,favorites:true,playlists:true,saved:true,download:true,offline:true,featuredFirst:true,showPlays:true,showCategories:true},
 defaults:{sort:'added',category:'all',tab:'online',searchPlaceholder:''},
@@ -494,6 +498,7 @@ function applyAppCfg(){
    setTimeout(()=>{if(!AppCfg.maintenance.enabled&&!(AppCfg.update.enabled&&AppCfg.update.force))ov.style.display='none'},Math.min(10,ap.splashSeconds)*1000);
  }else if(ov.style.display==='block'&&_splashShown&&!mt.enabled)ov.style.display='none';
  renderTabs();if(S.tab==='online'&&!S.detail)render();
+ try{setupMarquees()}catch(e){}
 }
 async function loadAppSettings(){
  try{
@@ -1148,20 +1153,61 @@ function onlineEmpty(){
   return `<div class="empty">${ico('cloud')}<p>لا يوجد محتوى منشور حاليًا.</p></div>`;
 }
 
-/* حركة العنوان الطويل: تُفعَّل فقط إذا تجاوز النص عرض الحاوية */
+/* حركة العنوان الطويل من الإدارة: تُفعَّل فقط إذا تجاوز النص عرض الحاوية */
 const mqSeen=new WeakSet();
 const mqIO=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setupMarquees(e.target.parentElement||document)}),{rootMargin:'80px'}):null;
+const mqReduced=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+function mqCfg(){const m=(window.AppCfg&&AppCfg.marquee)||{};const ap=m.apply||{};
+ const cols=Array.isArray(m.colors)?m.colors:[];
+ return {enabled:m.enabled!==false,
+  direction:['ltr','rtl','bounce'].includes(m.direction)?m.direction:'ltr',
+  mode:['fade','loop','once'].includes(m.mode)?m.mode:'fade',
+  speed:Math.max(5,Math.min(120,+m.speed||35)),
+  pauseStart:Math.max(0,Math.min(10,m.pauseStart==null?1.2:+m.pauseStart)),
+  pauseEnd:Math.max(0,Math.min(10,m.pauseEnd==null?1.2:+m.pauseEnd)),
+  apply:{list:ap.list!==false,player:ap.player!==false,mini:ap.mini!==false},
+  effect:['none','color','shine','gradient','glow','pulse'].includes(m.effect)?m.effect:'none',
+  colors:[0,1].map(i=>/^#[0-9a-f]{6}$/i.test(cols[i]||'')?cols[i]:['#7c5cff','#22d3ee'][i])};}
+function mqContext(el){if(el.closest('#player'))return 'player';if(el.closest('.mini'))return 'mini';return 'list'}
+function mqStop(el){if(el._mqAnim){try{el._mqAnim.cancel()}catch(e){}el._mqAnim=null}el.classList.remove('mq');delete el.dataset.mqSig}
 function setupMarquees(root){
+  const cfg=mqCfg();
   (root||document).querySelectorAll('.meta .t').forEach(el=>{
     if(mqIO&&!mqSeen.has(el)){mqSeen.add(el);mqIO.observe(el)}
     let inner=el.querySelector(':scope > .mq-in');
     if(!inner){inner=document.createElement('span');inner.className='mq-in';inner.textContent=el.textContent;el.textContent='';el.appendChild(inner)}
+    if(!el.dataset.mqHover){el.dataset.mqHover='1';
+      el.addEventListener('mouseenter',()=>{if(el._mqAnim)el._mqAnim.pause()});
+      el.addEventListener('mouseleave',()=>{if(el._mqAnim)el._mqAnim.play()});}
     const over=Math.ceil(inner.scrollWidth-el.clientWidth);
-    if(over>4&&el.clientWidth>0){
-      el.style.setProperty('--mq-x',over+'px');
-      el.style.setProperty('--mq-dur',(3.2+over/32).toFixed(2)+'s');
-      if(!el.classList.contains('mq'))el.classList.add('mq');
-    }else el.classList.remove('mq');
+    const on=cfg.enabled&&cfg.apply[mqContext(el)]&&!mqReduced()&&over>4&&el.clientWidth>0&&inner.animate;
+    if(!on){mqStop(el);inner.className='mq-in';return}
+    const sig=[over,cfg.direction,cfg.mode,cfg.speed,cfg.pauseStart,cfg.pauseEnd,cfg.effect,cfg.colors.join(','),inner.textContent].join('|');
+    if(el.dataset.mqSig===sig&&el._mqAnim)return;
+    mqStop(el);el.dataset.mqSig=sig;el.classList.add('mq');
+    el.style.setProperty('--mq-c1',cfg.colors[0]);el.style.setProperty('--mq-c2',cfg.colors[1]);
+    inner.className='mq-in'+(cfg.effect!=='none'?' mqfx-'+cfg.effect:'');
+    const travel=over/cfg.speed*1000,ps=cfg.pauseStart*1000,pe=cfg.pauseEnd*1000;
+    const X=v=>`translateX(${v}px)`;
+    let frames,total,iterations=Infinity;
+    if(cfg.direction==='bounce'){
+      total=ps+travel+pe+travel;
+      frames=[{transform:X(0),offset:0},{transform:X(0),offset:ps/total},
+        {transform:X(over),offset:(ps+travel)/total},{transform:X(over),offset:(ps+travel+pe)/total},
+        {transform:X(0),offset:1}];
+    }else{
+      const from=cfg.direction==='rtl'?over:0,to=cfg.direction==='rtl'?0:over;
+      const fade=cfg.mode==='fade'?Math.min(400,travel*.15+150):0;
+      total=fade+ps+travel+pe+fade;
+      frames=[{transform:X(from),opacity:fade?0:1,offset:0}];
+      if(fade)frames.push({transform:X(from),opacity:1,offset:fade/total});
+      frames.push({transform:X(from),opacity:1,offset:(fade+ps)/total});
+      frames.push({transform:X(to),opacity:1,offset:(fade+ps+travel)/total});
+      frames.push({transform:X(to),opacity:1,offset:(fade+ps+travel+pe)/total});
+      if(fade)frames.push({transform:X(to),opacity:0,offset:1});
+      if(cfg.mode==='once')iterations=1;
+    }
+    el._mqAnim=inner.animate(frames,{duration:Math.max(600,total),iterations,easing:'ease-in-out',fill:cfg.mode==='once'&&cfg.direction!=='bounce'?'forwards':'none'});
   });
 }
 let mqResizeT;addEventListener('resize',()=>{clearTimeout(mqResizeT);mqResizeT=setTimeout(()=>setupMarquees(),180)});
