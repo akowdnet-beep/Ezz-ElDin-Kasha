@@ -764,7 +764,31 @@ const imgType=u=>{
   const m=/^data:(image\/[a-z+.-]+)/i.exec(u||'');
   return m?m[1]:/\.png(\?|$)/i.test(u||'')?'image/png':/\.webp(\?|$)/i.test(u||'')?'image/webp':'image/jpeg';
 };
+let _nativeAt=0,_nativePlaying=null;
+function nativeMedia(t){
+  // إشعار أندرويد الأصلي (شريط الإشعارات/القفل/البلوتوث) عبر غلاف التطبيق
+  try{
+    if(!window.AndroidMedia)return;
+    if(!t){AndroidMedia.stop();return}
+    const now=Date.now();
+    if(now-_nativeAt<900&&P.playing&&_nativePlaying===P.playing)return; // تحديث الموضع كل ~ثانية أثناء التشغيل
+    _nativeAt=now;_nativePlaying=P.playing;
+    let cover=t.cover||'';
+    try{if(cover&&!cover.startsWith('data:'))cover=new URL(cover,location.href).href}catch(e){}
+    AndroidMedia.update(t.title||'محاضرة',t.artist||'الشيخ عزالدين كشة',!!P.playing,
+      Math.round((audio.currentTime||0)*1000),Math.round((isFinite(audio.duration)?audio.duration:0)*1000),cover);
+  }catch(e){}
+}
+window.addEventListener('kasha-media-command',e=>{
+  const d=(e&&e.detail)||{};
+  if(d.action==='play'){wakeFX();play()}
+  else if(d.action==='pause')pause();
+  else if(d.action==='next')next();
+  else if(d.action==='prev')prev();
+  else if(d.action==='seek'&&typeof d.seekMs==='number'&&d.seekMs>=0)seekTo(d.seekMs/1000);
+});
 function updateMediaMeta(){
+  nativeMedia(getT(P.cur));
   if(!('mediaSession' in navigator))return;
   const ms=navigator.mediaSession,t=getT(P.cur);
   try{
