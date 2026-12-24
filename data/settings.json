@@ -47,7 +47,7 @@
   "coverUrl": "",
   "splashUrl": "https://www.dropbox.com/scl/fi/e0nki1nb4ii7xax8hx54q/_.jpg?rlkey=fzsl6ibox1m1mjv82nsc2zynm&st=4lfdlb8c&dl=0",
   "splashText": "مؤسسة المثنى للإبداع الرقمي",
-  "splashTextColor": "#ffffff",
+  "splashBackgroundColor": "#000000", "splashTextColor": "#ffffff",
   "splashSeconds": 4
  },
  "theme": {
