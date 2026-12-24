@@ -1182,7 +1182,7 @@ function setupMarquees(root){
     if(!el.dataset.mqHover){el.dataset.mqHover='1';
       el.addEventListener('mouseenter',()=>{if(el._mqAnim)el._mqAnim.pause()});
       el.addEventListener('mouseleave',()=>{if(el._mqAnim)el._mqAnim.play()});}
-    const _cv=(window._mqCv||(window._mqCv=document.createElement('canvas').getContext('2d')));_cv.font=getComputedStyle(inner).font;const _ew=Math.max(el.getBoundingClientRect().width,el.parentElement?el.parentElement.clientWidth:0),over=Math.ceil(_cv.measureText(inner.textContent).width-_ew);if(_ew<120&&(+el.dataset.mqRetry||0)<9999){el.dataset.mqRetry=(+el.dataset.mqRetry||0)+1;el.dataset.mqSig='';setTimeout(()=>setupMarquees(),600);return}
+    const _cv=(window._mqCv||(window._mqCv=document.createElement('canvas').getContext('2d')));_cv.font=getComputedStyle(inner).font;const _ew=Math.max(el.getBoundingClientRect().width,el.parentElement?el.parentElement.clientWidth:0),over=Math.ceil(el.getBoundingClientRect().left-inner.getBoundingClientRect().left+((getComputedStyle(inner).transform&&getComputedStyle(inner).transform!=='none')?new DOMMatrixReadOnly(getComputedStyle(inner).transform).e:0));if(_ew<120&&(+el.dataset.mqRetry||0)<9999){el.dataset.mqRetry=(+el.dataset.mqRetry||0)+1;el.dataset.mqSig='';setTimeout(()=>setupMarquees(),600);return}
     const on=cfg.enabled&&cfg.apply[mqContext(el)]&&!mqReduced()&&over>4&&el.clientWidth>0&&inner.animate;
     if(!on){mqStop(el);inner.className='mq-in';return}
     const sig=[over,cfg.direction,cfg.mode,cfg.speed,cfg.pauseStart,cfg.pauseEnd,cfg.effect,cfg.colors.join(','),inner.textContent].join('|');
