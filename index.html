@@ -47,6 +47,13 @@ select{background:var(--surface);border:1px solid var(--line);border-radius:14px
 .meta{flex:1;min-width:0}
 .meta .t{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .meta .s{color:var(--muted);font-size:12.5px;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* عنوان طويل: يتحرك من اليسار إلى اليمين فقط عند تجاوز العرض (العربي يبدأ من اليمين، فالحركة لليمين تُظهر آخره المخفي يسارًا) */
+.meta .t .mq-in{display:inline-block;white-space:nowrap;will-change:transform}
+.meta .t.mq{text-overflow:clip}
+.meta .t.mq .mq-in{animation:kasha-mq var(--mq-dur,8s) ease-in-out infinite}
+.meta .t.mq:hover .mq-in{animation-play-state:paused}
+@keyframes kasha-mq{0%{transform:translateX(0);opacity:0}5%,22%{transform:translateX(0);opacity:1}78%,92%{transform:translateX(var(--mq-x,0px));opacity:1}97%,100%{transform:translateX(var(--mq-x,0px));opacity:0}}
+@media (prefers-reduced-motion:reduce){.meta .t.mq{text-overflow:ellipsis}.meta .t.mq .mq-in{animation:none}}
 .row.on .t{color:var(--accent)}
 .eqb{display:none;position:absolute;inset:0;background:rgba(0,0,0,.45);align-items:flex-end;justify-content:center;gap:3px;padding:12px}
 .list.is-playing .row.on .eqb{display:flex}
@@ -264,6 +271,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
       <option value="added">الأحدث</option>
       <option value="name">الاسم</option>
       <option value="duration">المدة</option>
+      <option value="plays">الأكثر استماعًا</option>
     </select>
   </div>
   <nav class="tabs" id="tabs"></nav>
@@ -370,6 +378,37 @@ const saveSet=()=>lsSet('sada.set',S.set);
 const Lib={fav:new Set(lsGet('sada.fav',[])),pls:lsGet('sada.pls',[])};
 const saveFav=()=>lsSet('sada.fav',[...Lib.fav]);
 const savePls=()=>lsSet('sada.pls',Lib.pls);
+/* عدد الاستماع: محلي محفوظ على الجهاز دائمًا، ومشترك اختياري عبر نقطة عدّاد عامة
+   يضبطها المشرف في data/settings.json ‏(counter.endpoint) — بلا أي توكن داخل التطبيق.
+   العقد: GET endpoint ← {counts:{<id>:n}} ، POST endpoint {id,eventId} ← {id,count}|{counts:{...}}
+   على الخادم تجاهل eventId المكرر حتى لا يتضاعف العد عند إعادة الإرسال. */
+const Plays={local:lsGet('sada.plays',{}),shared:{},endpoint:'',pending:lsGet('sada.playsPending',[])};
+const savePlays=()=>{lsSet('sada.plays',Plays.local);lsSet('sada.playsPending',Plays.pending)};
+const ridOf=t=>t.rid||String(t.id).replace(/^r:/,'');
+const playCount=t=>{const sh=Plays.shared[ridOf(t)];return sh!=null?Math.max(sh,(t.plays||0)):(t.plays||0)+(Plays.local[t.id]||0)};
+const fmtCount=n=>new Intl.NumberFormat('ar-EG').format(n||0);
+const listensLabel=t=>'🎧 '+fmtCount(playCount(t))+' استماع';
+function applyShared(j){const c=j&&(j.counts||j.items||j);if(c&&typeof c==='object')for(const k in c){const v=typeof c[k]==='number'?c[k]:(c[k]&&+c[k].count);if(isFinite(v))Plays.shared[k]=v}
+  if(j&&j.id!=null&&isFinite(+j.count))Plays.shared[j.id]=+j.count;}
+async function flushPlays(){if(!Plays.endpoint||!navigator.onLine)return;
+  while(Plays.pending.length){const ev=Plays.pending[0];
+    try{const r=await fetch(Plays.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(ev)});
+      if(!r.ok)break;applyShared(await r.json().catch(()=>null));Plays.pending.shift();savePlays();
+    }catch(e){break}}
+  updateNow();if(S.tab==='online')render();}
+let _counterAt=0;async function loadCounterSettings(){if(Date.now()-_counterAt<300000)return;_counterAt=Date.now();try{
+    const u=CATALOG_URL.replace(/catalog\.json$/,'settings.json');
+    const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+    const j=await r.json(),ep=(j.counter&&j.counter.endpoint)||j.playsEndpoint||'';
+    if(okUrl(ep)){Plays.endpoint=ep;
+      const g=await fetch(ep,{cache:'no-store'});if(g.ok)applyShared(await g.json().catch(()=>null));
+      flushPlays();render();updateNow();}
+  }catch(e){}}
+function recordPlay(t){Plays.local[t.id]=(Plays.local[t.id]||0)+1;
+  if(Plays.endpoint||true)Plays.pending.push({id:ridOf(t),eventId:uid()+uid()});
+  if(Plays.pending.length>200)Plays.pending=Plays.pending.slice(-200);
+  savePlays();flushPlays();updateNow();
+  const r=document.querySelector('.row[data-id="'+CSS.escape(t.id)+'"] .s');if(r)r.textContent=rowSub(t);}
 /* المحتوى المنشور عبر الإنترنت (منفصل عن المكتبة المحلية) */
 const Remote={map:new Map(),list:[],state:'idle',err:'',time:0,cat:(()=>{try{return localStorage.getItem('sada.cat')||'all'}catch(e){return 'all'}})(),busy:false,freshIds:new Set(),newN:0,sig:''};
 const getT=id=>Remote.map.get(id);
@@ -622,7 +661,7 @@ async function load(id,o={}){
   const el=off?(off.local?aLoc:aRem):(o.plain||t.fxFailed||NC.has(hostOf(src))||!canFx)?aRem:aFx; /* المحفوظة من الكاش بعنصر عادي: عنصر CORS يرفض الاستجابة المعتمة */
   if(el!==audio){try{audio.pause()}catch(e){}audio.removeAttribute('src');audio.load();audio=el}
   setVol(S.set.volume);el.preload='metadata';setNet('loading');
-  audio.src=src;P.cur=id;P.counted=false;audio.load();
+  audio.src=src;if(id!==P.cur)P.counted=false;/* إعادة تحميل نفس المحاضرة (خطأ/استئناف) لا تعيد العد */P.cur=id;audio.load();
   if(o.startAt>0)audio.addEventListener('loadedmetadata',()=>{try{audio.currentTime=Math.min(o.startAt,(audio.duration||o.startAt)-1)}catch(e){}},{once:true});
   updateNow();
   if(o.autoplay)await play();
@@ -658,7 +697,7 @@ function pause(){P.intent=false;audio.pause()}
 function toggle(){audio.paused?play():pause()}
 function step(dir,auto){
   const n=P.queue.length;if(!n)return;
-  if(auto&&S.set.repeat==='one'){audio.currentTime=0;play();return}
+  if(auto&&S.set.repeat==='one'){audio.currentTime=0;P.counted=false;play();return}
   let i=P.qi+dir;
   if(i>=n||i<0){
     if(auto&&dir>0&&S.set.repeat==='off'){audio.pause();audio.currentTime=0;P.intent=false;return}
@@ -713,13 +752,13 @@ on('timeupdate',()=>{
   tick();
   checkSleepDeadline();
   const t=getT(P.cur);
-  if(t&&!P.counted&&audio.currentTime>=Math.min(10,(dur()||20)/2)){P.counted=true;t.plays=(t.plays||0)+1}
+  if(t&&!P.counted&&audio.currentTime>=Math.min(10,(dur()||20)/2)){P.counted=true;recordPlay(t)}
   const now=Date.now();if(now-lastSave>5000){lastSave=now;saveLast()}
   msPos();
 });
 });
 window.addEventListener('offline',()=>toast('لا يوجد اتصال بالإنترنت'));
-window.addEventListener('online',()=>{
+window.addEventListener('online',()=>{flushPlays();
   if(remoteOK())loadRemote(false);
   const t=getT(P.cur);if(t&&t.remote&&P.net==='error'&&P.intent){toast('عاد الاتصال، جارٍ إعادة المحاولة');retryPlay()}
 });
@@ -957,7 +996,7 @@ const TABS=[['online','الصوتيات'],['saved','المحفوظة'],['fav','�
 let CATS=[['quran','القرآن الكريم'],['lectures','المحاضرات'],['anasheed','الأناشيد'],['lessons','الدروس'],['audiobooks','الكتب الصوتية'],['other','أخرى']];
 const cleanCats=a=>Array.isArray(a)&&a.length?a.filter(x=>x&&x.id&&x.name).map(x=>[String(x.id),String(x.name)]):CATS;
 const catLabel=k=>(CATS.find(c=>c[0]===k)||['',k||'أخرى'])[1];
-function sortFn(){const s=S.set.sort;return s==='name'?(a,b)=>a.title.localeCompare(b.title,'ar'):s==='duration'?(a,b)=>(b.duration||0)-(a.duration||0):(a,b)=>b.added-a.added}
+function sortFn(){const s=S.set.sort;return s==='name'?(a,b)=>a.title.localeCompare(b.title,'ar'):s==='duration'?(a,b)=>(b.duration||0)-(a.duration||0):s==='plays'?(a,b)=>playCount(b)-playCount(a):(a,b)=>b.added-a.added}
 const sortedAll=()=>[...Remote.list].sort(sortFn());
 function coverHTML(t){return t&&t.cover?`<img src="${esc(t.cover)}" alt="" loading="lazy">`:`<div class="ph" style="--h:${hue(t?t.id:'0')}">${ico('music')}</div>`}
 function getView(){
@@ -975,9 +1014,10 @@ function getView(){
     default:return {type:'tracks',online:true,items:Remote.list.filter(t=>(Remote.cat==='all'||t.cat===Remote.cat)&&match(t)).sort((a,b)=>((b.featured?1:0)-(a.featured?1:0))||sf(a,b))};
   }
 }
+const rowSub=t=>`${t.artist||'فنان غير معروف'}${t.remote?' • '+catLabel(t.cat):''} • ${fmt(t.duration)} • ${listensLabel(t)}`;
 function row(t){
   const fav=Lib.fav.has(t.id),on=P.cur===t.id;
-  return `<div class="row${on?' on':''}${t.bad?' bad':''}" data-id="${esc(t.id)}"><div class="cv">${coverHTML(t)}<i class="eqb"><b></b><b></b><b></b></i></div><div class="meta"><div class="t">${t.featured?'★ ':''}${esc(t.title)}${Remote.freshIds.has(t.id)?'<span class="newb">جديد</span>':''}${Off.map.has(t.id)&&Off.map.get(t.id).state==='saved'?'<span class="savedb">محفوظة ✓</span>':''}</div><div class="s">${esc(t.artist||'فنان غير معروف')}${t.remote?' • '+esc(catLabel(t.cat)):''} • ${fmt(t.duration)}</div></div>${saveBtnHTML(t.id)}<button class="ib" data-act="fav" aria-label="مفضلة">${ico(fav?'heartf':'heart')}</button><button class="ib" data-act="menu" aria-label="خيارات">${ico('more')}</button></div>`;
+  return `<div class="row${on?' on':''}${t.bad?' bad':''}" data-id="${esc(t.id)}"><div class="cv">${coverHTML(t)}<i class="eqb"><b></b><b></b><b></b></i></div><div class="meta"><div class="t" title="${esc(t.title)}"><span class="mq-in">${t.featured?'★ ':''}${esc(t.title)}${Remote.freshIds.has(t.id)?'<span class="newb">جديد</span>':''}${Off.map.has(t.id)&&Off.map.get(t.id).state==='saved'?'<span class="savedb">محفوظة ✓</span>':''}</span></div><div class="s">${esc(rowSub(t))}</div></div>${saveBtnHTML(t.id)}<button class="ib" data-act="fav" aria-label="مفضلة">${ico(fav?'heartf':'heart')}</button><button class="ib" data-act="menu" aria-label="خيارات">${ico('more')}</button></div>`;
 }
 function emptyHTML(){
   if(S.q)return `<div class="empty">${ico('search')}<p>لا توجد نتائج مطابقة لبحثك.</p></div>`;
@@ -1000,6 +1040,30 @@ function onlineEmpty(){
   if(S.q||Remote.cat!=='all')return `<div class="empty">${ico('search')}<p>لا توجد نتائج في هذا التصنيف أو لهذا البحث.</p></div>`;
   return `<div class="empty">${ico('cloud')}<p>لا يوجد محتوى منشور حاليًا.</p></div>`;
 }
+
+/* حركة العنوان الطويل: تُفعَّل فقط إذا تجاوز النص عرض الحاوية */
+const mqSeen=new WeakSet();
+const mqIO=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setupMarquees(e.target.parentElement||document)}),{rootMargin:'80px'}):null;
+function setupMarquees(root){
+  (root||document).querySelectorAll('.meta .t').forEach(el=>{
+    if(mqIO&&!mqSeen.has(el)){mqSeen.add(el);mqIO.observe(el)}
+    let inner=el.querySelector(':scope > .mq-in');
+    if(!inner){inner=document.createElement('span');inner.className='mq-in';inner.textContent=el.textContent;el.textContent='';el.appendChild(inner)}
+    const over=Math.ceil(inner.scrollWidth-el.clientWidth);
+    if(over>4&&el.clientWidth>0){
+      el.style.setProperty('--mq-x',over+'px');
+      el.style.setProperty('--mq-dur',(3.2+over/32).toFixed(2)+'s');
+      if(!el.classList.contains('mq'))el.classList.add('mq');
+    }else el.classList.remove('mq');
+  });
+}
+let mqResizeT;addEventListener('resize',()=>{clearTimeout(mqResizeT);mqResizeT=setTimeout(()=>setupMarquees(),180)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>setupMarquees());
+function setMarqueeTitle(el,title){
+  if(el.dataset.mqTitle===title)return;el.dataset.mqTitle=title;el.title=title;
+  el.innerHTML='<span class="mq-in"></span>';el.firstChild.textContent=title;
+  requestAnimationFrame(()=>setupMarquees(el.parentElement||document));
+}
 function render(){
   const v=getView(),c=$('#content'),keep=c.scrollTop,oldChips=c.querySelector('.chips.scroll'),keepChips=oldChips?oldChips.scrollLeft:null;let h='';S.items=v.items&&v.type==='tracks'?v.items:[];
   if(v.back)h+=`<div class="dhead"><button class="ib" data-act="back" aria-label="رجوع">${ico('back')}</button><h2>${esc(v.title)}</h2>${v.pl?`<button class="ib" data-act="plren" aria-label="إعادة تسمية">${ico('edit')}</button><button class="ib" data-act="pldel" aria-label="حذف القائمة">${ico('trash')}</button>`:''}</div>`;
@@ -1012,8 +1076,8 @@ function render(){
       if(v.items.length>S.limit)h+=`<button class="more" data-act="more">عرض المزيد (${v.items.length-S.limit})</button>`;
     }
   }else if(v.type==='pls'){
-    h+=`<div class="card" data-act="newpl"><div class="cv"><div class="ph" style="--h:260">${ico('plus')}</div></div><div class="meta"><div class="t">قائمة تشغيل جديدة</div></div></div>`;
-    h+=v.items.map(p=>`<div class="card" data-act="open" data-kind="pl" data-key="${esc(p.id)}"><div class="cv"><div class="ph" style="--h:${hue(p.id.slice(-4))}">${ico('queue')}</div></div><div class="meta"><div class="t">${esc(p.name)}</div><div class="s">${p.ids.filter(i=>getT(i)).length} مقطع</div></div></div>`).join('');
+    h+=`<div class="card" data-act="newpl"><div class="cv"><div class="ph" style="--h:260">${ico('plus')}</div></div><div class="meta"><div class="t"><span class="mq-in">قائمة تشغيل جديدة</span></div></div></div>`;
+    h+=v.items.map(p=>`<div class="card" data-act="open" data-kind="pl" data-key="${esc(p.id)}"><div class="cv"><div class="ph" style="--h:${hue(p.id.slice(-4))}">${ico('queue')}</div></div><div class="meta"><div class="t" title="${esc(p.name)}"><span class="mq-in">${esc(p.name)}</span></div><div class="s">${p.ids.filter(i=>getT(i)).length} مقطع</div></div></div>`).join('');
   }
   c.innerHTML=h;c.scrollTop=keep;
   const nc=c.querySelector('.chips.scroll');
@@ -1021,6 +1085,7 @@ function render(){
     const on=nc.querySelector('.chip.on');
     if(on){const r=on.getBoundingClientRect(),b=nc.getBoundingClientRect();
       if(r.left<b.left||r.right>b.right)on.scrollIntoView({inline:'center',block:'nearest'});}}
+  requestAnimationFrame(()=>setupMarquees(c));
 }
 function renderTabs(){$('#tabs').innerHTML=TABS.map(([k,n])=>`<button class="tab${S.tab===k&&!S.detail?' on':''}" data-tab="${k}">${n}${k==='online'&&Remote.newN>0&&S.tab!=='online'?`<span class="dot">${Remote.newN}</span>`:''}</button>`).join('')}
 
@@ -1035,8 +1100,8 @@ function updateNow(){
   $('#bShuf').classList.toggle('on',S.set.shuffle);
   $('#pCover').classList.toggle('paused',!P.playing);
   if(t){
-    $('#miniCv').innerHTML=coverHTML(t)+'<i class="eqb"><b></b><b></b><b></b></i>';$('#miniT').textContent=t.title;$('#miniS').textContent=t.artist||'فنان غير معروف';
-    $('#pCover').innerHTML=coverHTML(t);$('#pT').textContent=t.title;$('#pS').textContent=(t.artist||'فنان غير معروف')+(t.album?' • '+t.album:'');
+    $('#miniCv').innerHTML=coverHTML(t)+'<i class="eqb"><b></b><b></b><b></b></i>';setMarqueeTitle($('#miniT'),t.title);$('#miniS').textContent=(t.artist||'فنان غير معروف')+' • '+listensLabel(t);
+    $('#pCover').innerHTML=coverHTML(t);setMarqueeTitle($('#pT'),t.title);$('#pS').textContent=(t.artist||'فنان غير معروف')+(t.album?' • '+t.album:'')+' • '+listensLabel(t);
     $('#pFav').innerHTML=ico(Lib.fav.has(t.id)?'heartf':'heart');
     const o=Off.map.get(t.id),bs=$('#bSave'),bd=$('#bDl'),dp=$('#dlProg');
     if(bs){bs.className='dlbtn'+(o&&o.state==='saved'?' saved':'');bs.disabled=!!(o&&o.state==='saving');
@@ -1127,7 +1192,7 @@ function openSleep(){
 }
 function openQueue(){
   if(!P.queue.length){toast('قائمة الانتظار فارغة');return}
-  openSheet('قائمة الانتظار ('+P.queue.length+')',`<div class="list">${P.queue.map((id,i)=>{const t=getT(id);return t?`<div class="row${i===P.qi?' on':''}" data-i="${i}"><div class="cv">${coverHTML(t)}</div><div class="meta"><div class="t">${esc(t.title)}</div><div class="s">${esc(t.artist||'فنان غير معروف')} • ${fmt(t.duration)}</div></div></div>`:''}).join('')}</div>`,b=>{
+  openSheet('قائمة الانتظار ('+P.queue.length+')',`<div class="list">${P.queue.map((id,i)=>{const t=getT(id);return t?`<div class="row${i===P.qi?' on':''}" data-i="${i}"><div class="cv">${coverHTML(t)}</div><div class="meta"><div class="t" title="${esc(t.title)}"><span class="mq-in">${esc(t.title)}</span></div><div class="s">${esc(t.artist||'فنان غير معروف')} • ${fmt(t.duration)}</div></div></div>`:''}).join('')}</div>`,b=>{
     b.onclick=e=>{const r=e.target.closest('[data-i]');if(!r)return;P.qi=+r.dataset.i;hideLayer(sheet);load(P.queue[P.qi],{autoplay:true})};
     const on=b.querySelector('.row.on');on&&on.scrollIntoView({block:'center'});
   });
@@ -1170,7 +1235,7 @@ function friendly(e){
   return m;
 }
 const rtrack=r=>({id:'r:'+r.id,rid:r.id,remote:true,title:r.title||'بدون عنوان',artist:r.artist||'',album:catLabel(r.category),cat:r.category||'other',desc:r.description||'',
-  cover:okUrl(r.coverUrl)?r.coverUrl:null,url:r.audioUrl,duration:+r.duration||0,size:+r.size||0,type:r.mime||'',folder:'',added:+r.createdAt||Date.parse(r.createdAt)||0,plays:0,lastPlayed:0,upd:+r.updatedAt||0,featured:!!r.featured});
+  cover:okUrl(r.coverUrl)?r.coverUrl:null,url:r.audioUrl,duration:+r.duration||0,size:+r.size||0,type:r.mime||'',folder:'',added:+r.createdAt||Date.parse(r.createdAt)||0,plays:+r.plays||+r.listenCount||0,lastPlayed:0,upd:+r.updatedAt||0,featured:!!r.featured});
 const remoteSig=()=>Remote.list.map(t=>t.id+':'+t.upd+':'+(t.featured?1:0)).join('|');
 function setCatalog(rows){
   const old=Remote.map;
@@ -1204,7 +1269,7 @@ async function loadRemote(manual){
       fresh.forEach(t=>Remote.freshIds.add(t.id));if(S.tab!=='online')Remote.newN+=fresh.length;
       toast(fresh.length===1?'أُضيف الآن: '+fresh[0].title:'أُضيف الآن '+fresh.length+' مقاطع جديدة');renderTabs();
     }
-    Remote.time=Date.now();Remote.state='ok';Remote.err='';
+    Remote.time=Date.now();Remote.state='ok';Remote.err='';loadCounterSettings();
     try{const js=JSON.stringify({time:Remote.time,rows,categories:CATS.map(([id,name])=>({id,name}))});if(js.length<4000000)localStorage.setItem('sada.remote',js)}catch(e){}
     if(manual&&!auto)toast('تم تحديث المحتوى المنشور ('+Remote.list.length+')');
   }catch(e){
