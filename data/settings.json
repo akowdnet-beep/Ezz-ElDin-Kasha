@@ -45,8 +45,8 @@
   "version": "1.0.0",
   "iconUrl": "",
   "coverUrl": "",
-  "splashUrl": "https://raw.githubusercontent.com/akowdnet-beep/Ezz-ElDin-Kasha/main/kasha-splash-hq.jpg",
-  "splashText": "مؤسسة المثنى للإبداع الرقمي",
+  "splashUrl": "https://www.dropbox.com/scl/fi/e0nki1nb4ii7xax8hx54q/_.jpg?rlkey=fzsl6ibox1m1mjv82nsc2zynm&st=pqgbmlc4&dl=0",
+  "splashText": "مؤسسة المثنى للإبداع الرقمي ©",
   "splashTextColor": "#ff0000",
   "splashSeconds": 5
  },
@@ -127,7 +127,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798127089515,
+ "updatedAt": 1798127731650,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  },
