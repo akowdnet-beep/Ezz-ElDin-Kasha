@@ -468,7 +468,7 @@ function applyAppCfg(){
   pcovEl.style.setProperty('--pc-bw',Math.max(0,Math.min(12,+pc.borderWidth||0))+'px');
   pcovEl.style.setProperty('--pc-bc',/^#[0-9a-f]{6}$/i.test(pc.borderColor||'')?pc.borderColor:'#f5b301');
   pcovEl.style.setProperty('--pc-sh',String(Math.max(0,Math.min(100,pc.shadow==null?50:+pc.shadow))/100));}
- const ic=$('#appIcon');if(ic){if(okUrl(ap.iconUrl)){ic.src=ap.iconUrl;ic.style.display=''}else ic.style.display='none'}
+ const ic=$('#appIcon');if(ic){if(imgUrl(ap.iconUrl)){ic.src=ap.iconUrl;ic.style.display=''}else ic.style.display='none'}
  const root=document.documentElement;
  if(th.accent)root.style.setProperty('--accent',th.accent);
  if(th.accent2)root.style.setProperty('--accent2',th.accent2);
