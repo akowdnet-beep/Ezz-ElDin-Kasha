@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798118471014,
+ "updatedAt": 1798118675989,
  "categories": [
   {
    "id": "quran",
@@ -36,6 +36,24 @@
   }
  ],
  "items": [
+  {
+   "id": "1798118665645-fbtb58",
+   "title": "اذان اسعد",
+   "artist": "الشيخ اسعد السر رحمه الله",
+   "description": "مؤسسة المثنى للإبداع الرقمي",
+   "category": "cat-1798118468426",
+   "audioUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/audio/1798118665645-fbtb58.mp3",
+   "coverUrl": null,
+   "storagePath": "data/audio/1798118665645-fbtb58.mp3",
+   "coverPath": null,
+   "duration": 136.104,
+   "size": 3266496,
+   "mime": "audio/mpeg",
+   "published": true,
+   "source": "upload",
+   "createdAt": 1798118665645,
+   "updatedAt": 1798118665645
+  },
   {
    "id": "1798086595713-1c3bu5",
    "title": "محاضرة كيف نصلح وضعنا المعيشي",
