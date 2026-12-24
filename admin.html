@@ -1140,7 +1140,7 @@ async function saveAllSettings(){
   const body={message:'Update comprehensive app settings',branch:St.cfg.branch,content:btoa(unescape(encodeURIComponent(JSON.stringify(out,null,1))))};
   if(sha)body.sha=sha;
   await gh(`${repoBase()}/contents/${P('settings.json')}`,{method:'PUT',body});
-  window._settingsCache=out;msgs.forEach(m=>m.textContent='✓ حُفظ كل شيء. يصل التطبيق تلقائيًا بعد نشر Pages (دقيقة تقريبًا).');toast('تم حفظ التحكم الشامل');
+  window._settingsCache=out;try{ping()}catch(e){}msgs.forEach(m=>m.textContent='✓ حُفظ كل شيء. يصل التطبيق تلقائيًا بعد نشر Pages (دقيقة تقريبًا).');toast('تم حفظ التحكم الشامل');
  }catch(e){msgs.forEach(m=>m.textContent='تعذر الحفظ: '+friendly(e))}
 }
 
