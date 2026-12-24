@@ -432,7 +432,7 @@ async function flushPlays(){if(!Plays.endpoint||!navigator.onLine)return;
   updateNow();if(S.tab==='online')render();}
 let _counterAt=0;
 /* ===== إعدادات الإدارة الشاملة: data/settings.json — تُقرأ كل دورة تحديث (20 ثانية) ===== */
-const AppCfg={marquee:{enabled:true,direction:'ltr',mode:'fade',speed:35,pauseStart:1.2,pauseEnd:1.2,apply:{list:true,player:true,mini:true},effect:'none',colors:['#7c5cff','#22d3ee']},playerCover:{shape:'rounded',effect:'none',spin:'none',size:100,borderWidth:0,borderColor:'#f5b301',shadow:50},title:{text:'الشيخ عزالدين كشة',effect:'shine',speed:5,intensity:70,colors:['#7c5cff','#22d3ee','#f5b301','#ff4d6d']},app:{name:'عزالدين كشة',description:'',artist:'الشيخ عزالدين كشة',version:'1.0.0',iconUrl:'',coverUrl:'',splashUrl:'',splashText:'',splashSeconds:2},
+const AppCfg={app:{name:'الشيخ عزالدين كشة',description:'',version:'',iconUrl:'',coverUrl:'',splashUrl:'',splashText:'',splashSeconds:0},title:{text:'الشيخ عزالدين كشة',effect:'shine',colors:['#7c5cff','#22d3ee','#f5b301','#ff4d6d'],speed:5,intensity:60},playerCover:{shape:'rounded',effect:'none',spin:'none',size:100,borderWidth:0,borderColor:'#f5b301',shadow:50},marquee:{enabled:true,direction:'ltr',mode:'fade',speed:35,pauseStart:1.2,pauseEnd:1.2,apply:{list:true,player:true,mini:true},effect:'none',colors:['#7c5cff','#22d3ee']},playerCover:{shape:'rounded',effect:'none',spin:'none',size:100,borderWidth:0,borderColor:'#f5b301',shadow:50},title:{text:'الشيخ عزالدين كشة',effect:'shine',speed:5,intensity:70,colors:['#7c5cff','#22d3ee','#f5b301','#ff4d6d']},app:{name:'عزالدين كشة',description:'',artist:'الشيخ عزالدين كشة',version:'1.0.0',iconUrl:'',coverUrl:'',splashUrl:'',splashText:'',splashSeconds:2},
 theme:{mode:'auto',accent:'',accent2:'',bg:'',surface:'',text:''},
 features:{search:true,sort:true,favorites:true,playlists:true,saved:true,download:true,offline:true,featuredFirst:true,showPlays:true,showCategories:true},
 defaults:{sort:'added',category:'all',tab:'online',searchPlaceholder:''},
@@ -515,7 +515,7 @@ async function loadAppSettings(){
  }catch(e){}
 }
 
-async function loadCounterSettings(){return loadAppSettings()}
+async function loadCounterSettings(){return loadAppSettings()}setInterval(()=>{if(!document.hidden&&navigator.onLine)loadAppSettings()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadAppSettings()});
 function recordPlay(t){Plays.local[t.id]=(Plays.local[t.id]||0)+1;
   if(Plays.endpoint||true)Plays.pending.push({id:ridOf(t),eventId:uid()+uid()});
   if(Plays.pending.length>200)Plays.pending=Plays.pending.slice(-200);
