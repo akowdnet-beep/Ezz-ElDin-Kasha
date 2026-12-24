@@ -411,7 +411,7 @@ const aLoc=$('#audio'),aRem=$('#audioR'),aFx=$('#audioF');let audio=aLoc;
 
 const DEF={theme:'dark',viz:true,volume:1,repeat:'off',shuffle:false,sort:'added',eqOn:true,preset:'flat',gains:[0,0,0,0,0],bass:0,virt:0,vizStyle:'wave',live:true};
 const S={set:Object.assign({},DEF,lsGet('sada.set',{})),q:'',tab:'online',detail:null,limit:300,items:[]};
-const saveSet=()=>lsSet('sada.set',S.set);if(!S.set.vizWaveV2){S.set.vizStyle='wave';S.set.vizWaveV2=1;saveSet()}
+const saveSet=()=>lsSet('sada.set',S.set);if(!S.set.vizWaveV3){S.set.vizStyle='wave';S.set.vizWaveV3=1;saveSet()}
 const Lib={fav:new Set(lsGet('sada.fav',[])),pls:lsGet('sada.pls',[])};
 const saveFav=()=>lsSet('sada.fav',[...Lib.fav]);
 const savePls=()=>lsSet('sada.pls',Lib.pls);
