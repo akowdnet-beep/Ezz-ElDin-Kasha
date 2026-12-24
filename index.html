@@ -768,7 +768,7 @@ async function start(id,ids){
   }
   P.base=ids.slice();buildQueue(id);P.err=0;await load(id,{autoplay:true})
 }
-async function load(id,o={}){
+async function load(id,o={}){if(P.cur&&P.cur!==id)saveLast();if(o.startAt==null)o.startAt=savedPos(id);
   const t=getT(id);if(!t)return false;
   const off=o.online?null:await offSrc(t);
   const src=off?off.src:t.url;
@@ -839,7 +839,7 @@ function insertAfter(id,where){
   P.qi=P.queue.indexOf(P.cur);P.base=P.base.filter(x=>x!==id);P.base.push(id);
   toast(where==='next'?'سيُشغَّل بعد الحالي':'أُضيف إلى قائمة الانتظار');
 }
-function saveLast(){if(!P.cur)return;lsSet('sada.last',{id:P.cur,pos:audio.currentTime||0,base:P.base,queue:P.queue})}
+function posMap(){const m=lsGet('sada.pos',{});return m&&typeof m==='object'&&!Array.isArray(m)?m:{}}function savedPos(id){const v=posMap()[id];const p=typeof v==='number'?v:(v?+v.pos:0);return p>5?p:0}function clearPos(id){const m=posMap();if(id in m){delete m[id];lsSet('sada.pos',m)}}function saveLast(){if(!P.cur)return;const pos=audio.currentTime||0,dur=audio.duration||0;lsSet('sada.last',{id:P.cur,pos,base:P.base,queue:P.queue});const m=posMap();if(pos>5&&(!dur||pos<dur-10))m[P.cur]={pos:Math.floor(pos),dur:Math.floor(dur)||0,ts:Date.now()};else delete m[P.cur];const ks=Object.keys(m);if(ks.length>500){ks.sort((a,b)=>((m[a]&&m[a].ts)||0)-((m[b]&&m[b].ts)||0));ks.slice(0,ks.length-500).forEach(k=>delete m[k])}lsSet('sada.pos',m)}
 
 /* حالة الاتصال أثناء تشغيل الملفات المنشورة */
 function setNet(s,m){P.net=s;P.netMsg=m||'';drawStat()}
@@ -857,7 +857,7 @@ on('stalled',()=>{if(audio.readyState<3){P.buffering=true;updateNow()}const t=ge
 on('canplay',()=>{if(P.net!=='ok')setNet('ok');updateNow()});
 on('play',()=>{P.playing=true;P.buffering=audio.readyState<3;wakeFX();const t=getT(P.cur);if(t)t.lastPlayed=Date.now();updateNow();vizCheck();progStart()});
 on('pause',()=>{P.playing=false;P.buffering=false;updateNow();saveLast()});
-on('ended',()=>{P.buffering=false;if(sleep.eot){sleepClear();pause();return}step(1,true)});
+on('ended',()=>{P.buffering=false;clearPos(P.cur);if(sleep.eot){sleepClear();pause();return}step(1,true)});
 on('error',()=>{if(audio.getAttribute('src'))onError()});
 on('playing',()=>{P.buffering=false;P.err=0;updateNow();setNet('ok');const t=getT(P.cur);if(t&&t.bad){t.bad=false}
   if(t&&t.remote&&t.fxFailed&&audio===aRem){const h=hostOf(t.url);if(h&&!NC.has(h)){NC.add(h);lsSet('sada.nocors',[...NC])}}});
