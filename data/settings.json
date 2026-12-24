@@ -2,7 +2,7 @@
  "marquee": {
   "enabled": true,
   "direction": "ltr",
-  "mode": "loop",
+  "mode": "continuous",
   "speed": 35,
   "pauseStart": 1,
   "pauseEnd": 1,
