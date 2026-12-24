@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798118675989,
+ "updatedAt": 1798120683392,
  "categories": [
   {
    "id": "quran",
@@ -43,16 +43,19 @@
    "description": "مؤسسة المثنى للإبداع الرقمي",
    "category": "cat-1798118468426",
    "audioUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/audio/1798118665645-fbtb58.mp3",
-   "coverUrl": null,
+   "coverUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/covers/1798120675035-wxbcuo.jpg",
    "storagePath": "data/audio/1798118665645-fbtb58.mp3",
-   "coverPath": null,
+   "coverPath": "data/covers/1798120675035-wxbcuo.jpg",
    "duration": 136.104,
    "size": 3266496,
    "mime": "audio/mpeg",
    "published": true,
    "source": "upload",
    "createdAt": 1798118665645,
-   "updatedAt": 1798118665645
+   "updatedAt": 1798120675035,
+   "featured": false,
+   "order": 0,
+   "plays": 0
   },
   {
    "id": "1798086595713-1c3bu5",
