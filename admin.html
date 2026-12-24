@@ -971,7 +971,7 @@ function applyTheme(){const t=TH();if(t==='auto')document.documentElement.remove
 async function loadAdsSettings(){
   try{
     const t=await gh(`${repoBase()}/contents/${P('settings.json')}?ref=${encodeURIComponent(St.cfg.branch)}`,{accept:'application/vnd.github.raw+json',text:true});
-    window._settingsCache=JSON.parse(t)||{};const a=window._settingsCache.ads||{};loadSharedPlays();if(isSetup(St.tab)&&!window._setupLoaded){window._setupLoaded=1;drawSetup();loadAdsSettings();return}
+    window._settingsCache=JSON.parse(t)||{};const as=window._settingsCache.adminSettings||{};document.querySelectorAll('[data-settings-group]').forEach(el=>{const v=as[el.dataset.settingsGroup]&&as[el.dataset.settingsGroup][el.dataset.settingsKey];if(v!=null)el.value=v;});const a=window._settingsCache.ads||{};loadSharedPlays();if(isSetup(St.tab)&&!window._setupLoaded){window._setupLoaded=1;drawSetup();loadAdsSettings();return}
     const set=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v};
     const chk=(id,v)=>{const el=document.getElementById(id);if(el)el.checked=v!==false};
     chk('adEnabled',a.enabled);chk('adBannerOn',a.bannerEnabled);chk('adInterOn',a.interstitialEnabled);
