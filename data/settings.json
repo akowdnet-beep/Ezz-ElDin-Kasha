@@ -44,7 +44,7 @@
   "artist": "عزالدين كشة",
   "version": "3.1.1",
   "iconUrl": "",
-  "coverUrl": "",
+  "coverUrl": "https://dl.dropboxusercontent.com/scl/fi/s6zmdp9qxip88xmhenne2/_.png?rlkey=rx04306hqplk35kj4g7892aa3&st=mak8eane&raw=1",
   "splashUrl": "https://dl.dropboxusercontent.com/scl/fi/s6zmdp9qxip88xmhenne2/_.png?rlkey=rx04306hqplk35kj4g7892aa3&st=mak8eane&raw=1",
   "splashText": "3.1.1",
   "splashTextColor": "#ff0000",
@@ -127,7 +127,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798117173197,
+ "updatedAt": 1798117249629,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  },
