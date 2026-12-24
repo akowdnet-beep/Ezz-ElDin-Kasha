@@ -3,7 +3,7 @@
      بما فيها ملفات GitHub Releases المحفوظة كاستجابات معتمة (بلا CORS).
    - واجهة التطبيق والكتالوج: الشبكة أولًا، والكاش عند انقطاع الإنترنت. */
 const AUDIO_CACHE = 'kasha-audio-v1';
-const SHELL_CACHE = 'kasha-shell-v1';
+const SHELL_CACHE = 'kasha-shell-v2';
 
 self.addEventListener('install', e => {
   e.waitUntil(
