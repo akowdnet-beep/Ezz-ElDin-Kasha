@@ -26,7 +26,7 @@
   var style = document.createElement('style');
   style.textContent =
     '.kasha-bell{position:relative}' +
-    '.kasha-bell .k-badge{position:absolute;top:-4px;inset-inline-end:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:99px;background:#e03131;color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center;border:2px solid var(--bg,#fff)}' +
+    '.kasha-bell .k-badge{position:absolute;top:0;inset-inline-end:0;min-width:18px;height:18px;padding:0 4px;border-radius:99px;background:#e03131;color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center;border:2px solid var(--bg,#fff)}' +
     '.kasha-bell.ring{animation:kashaRing .6s ease}' +
     '@keyframes kashaRing{0%,100%{transform:rotate(0)}25%{transform:rotate(14deg)}50%{transform:rotate(-12deg)}75%{transform:rotate(8deg)}}' +
     '.k-noti-ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;display:flex;align-items:flex-end;justify-content:center}' +
