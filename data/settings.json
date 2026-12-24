@@ -45,7 +45,7 @@
   "version": "1.0.0",
   "iconUrl": "",
   "coverUrl": "",
-  "splashUrl": "https://www.dropbox.com/scl/fi/e0nki1nb4ii7xax8hx54q/_.jpg?rlkey=fzsl6ibox1m1mjv82nsc2zynm&st=pqgbmlc4&dl=0",
+  "splashUrl": "https://www.dropbox.com/scl/fi/e0nki1nb4ii7xax8hx54q/_.jpg?rlkey=fzsl6ibox1m1mjv82nsc2zynm&st=4lfdlb8c&dl=0",
   "splashText": "مؤسسة المثنى للإبداع الرقمي ©",
   "splashTextColor": "#ff0000",
   "splashSeconds": 5
@@ -127,7 +127,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798127890146,
+ "updatedAt": 1798129140554,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  },
