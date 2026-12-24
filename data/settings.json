@@ -45,9 +45,9 @@
   "version": "1.0.0",
   "iconUrl": "",
   "coverUrl": "",
-  "splashUrl": "",
-  "splashText": "",
-  "splashSeconds": 2
+  "splashUrl": "https://dl.dropboxusercontent.com/scl/fi/s6zmdp9qxip88xmhenne2/_.png?rlkey=rx04306hqplk35kj4g7892aa3&st=mak8eane&raw=1",
+  "splashText": "تطبيق الشيخ عزالدين كشة",
+  "splashSeconds": 3
  },
  "theme": {
   "mode": "auto",
@@ -73,7 +73,7 @@
   "sort": "added",
   "category": "all",
   "tab": "online",
-  "searchPlaceholder": "ابحث بعنوان المحاضرة أو الشيخ"
+  "searchPlaceholder": "ابحث بعنوان المحاضرة أو القارئ"
  },
  "notifications": {
   "enabled": true,
@@ -126,8 +126,36 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798105496770,
+ "updatedAt": 1798107815738,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
+ },
+ "adminSettings": {
+  "admin": {
+   "appName": "",
+   "adminUrl": "",
+   "supportEmail": ""
+  },
+  "github": {
+   "owner": "",
+   "repo": "",
+   "branch": ""
+  },
+  "firebase": {
+   "projectId": "",
+   "apiKey": "",
+   "authDomain": "",
+   "storageBucket": ""
+  },
+  "cloud": {
+   "provider": "",
+   "cloudName": "",
+   "apiUrl": ""
+  },
+  "upload": {
+   "uploadPreset": "",
+   "maxFileSizeMb": "",
+   "allowedTypes": ""
+  }
  }
 }
