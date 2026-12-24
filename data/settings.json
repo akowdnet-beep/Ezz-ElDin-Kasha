@@ -45,7 +45,7 @@
   "version": "1.0.0",
   "iconUrl": "https://www.dropbox.com/scl/fi/e0nki1nb4ii7xax8hx54q/_.jpg?rlkey=fzsl6ibox1m1mjv82nsc2zynm&st=6j72rymv&dl=0",
   "coverUrl": "",
-  "splashUrl": "",
+  "splashUrl": "https://www.dropbox.com/scl/fi/e0nki1nb4ii7xax8hx54q/_.jpg?rlkey=fzsl6ibox1m1mjv82nsc2zynm&st=6j72rymv&dl=0",
   "splashText": "",
   "splashBackgroundColor": "#000000",
   "splashTextColor": "#ffffff",
@@ -128,7 +128,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798150702908,
+ "updatedAt": 1798150725271,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  },
