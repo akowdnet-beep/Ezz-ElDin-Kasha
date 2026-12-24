@@ -1,1 +1,94 @@
-{"ads":{"enabled":true,"bannerEnabled":true,"bannerUnit":"ca-app-pub-9586398636464750/3370504295","interstitialEnabled":true,"interstitialUnit":"ca-app-pub-9586398636464750/9727019920","interstitialEveryLectures":3,"interstitialMinIntervalMinutes":5,"interstitialFirstDelaySeconds":60},"counter":{"endpoint":"https://kasha-counter.akowdnet.workers.dev"},"updatedAt":1798090140000}
+{
+ "app": {
+  "name": "عزالدين كشة",
+  "description": "محاضرات وخطب ودروس الشيخ عزالدين كشة صوتًا، مع حفظ للاستماع دون إنترنت",
+  "artist": "الشيخ عزالدين كشة",
+  "version": "1.0.0",
+  "iconUrl": "",
+  "coverUrl": "",
+  "splashUrl": "",
+  "splashText": "",
+  "splashSeconds": 2
+ },
+ "theme": {
+  "mode": "auto",
+  "accent": "#7c5cff",
+  "accent2": "#22d3ee",
+  "bg": "",
+  "surface": "",
+  "text": ""
+ },
+ "features": {
+  "search": true,
+  "sort": true,
+  "favorites": true,
+  "playlists": true,
+  "saved": true,
+  "download": true,
+  "offline": true,
+  "featuredFirst": true,
+  "showPlays": true,
+  "showCategories": true
+ },
+ "defaults": {
+  "sort": "added",
+  "category": "all",
+  "tab": "online",
+  "searchPlaceholder": "ابحث بعنوان المحاضرة أو القارئ"
+ },
+ "notifications": {
+  "enabled": true,
+  "title": "محاضرة جديدة",
+  "body": "أُضيفت محاضرة جديدة في تطبيق عزالدين كشة",
+  "newLectureText": "أُضيف الآن: {title}"
+ },
+ "contact": {
+  "email": "akowdnet@gmail.com",
+  "phone": "",
+  "whatsapp": "",
+  "website": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/",
+  "facebook": "",
+  "youtube": "",
+  "tiktok": "",
+  "telegram": "",
+  "x": ""
+ },
+ "privacy": {
+  "url": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/privacy.html",
+  "text": ""
+ },
+ "maintenance": {
+  "enabled": false,
+  "title": "صيانة مؤقتة",
+  "message": "التطبيق تحت الصيانة، عد قريبًا إن شاء الله"
+ },
+ "update": {
+  "enabled": false,
+  "latestVersion": "",
+  "minVersion": "",
+  "message": "يتوفر إصدار جديد من التطبيق",
+  "url": "",
+  "force": false
+ },
+ "announcement": {
+  "enabled": false,
+  "title": "",
+  "message": "",
+  "url": "",
+  "button": "فتح"
+ },
+ "ads": {
+  "enabled": true,
+  "bannerEnabled": true,
+  "bannerUnit": "ca-app-pub-9586398636464750/3370504295",
+  "interstitialEnabled": true,
+  "interstitialUnit": "ca-app-pub-9586398636464750/9727019928",
+  "interstitialEveryLectures": 3,
+  "interstitialMinIntervalMinutes": 5,
+  "interstitialFirstDelaySeconds": 60
+ },
+ "updatedAt": 0,
+ "counter": {
+  "endpoint": "https://kasha-counter.akowdnet.workers.dev"
+ }
+}
