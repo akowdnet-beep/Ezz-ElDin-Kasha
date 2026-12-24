@@ -151,6 +151,25 @@ details.card[open] summary{margin-bottom:8px}
 .menu button:active{background:var(--surface2)}
 .star{color:var(--muted)}.star.on{color:#f5b301}
 .ov textarea.big{width:100%;min-height:160px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);direction:ltr;font-size:12px}
+
+/* ===== حركات عنوان أعلى الشاشة (من الإدارة) ===== */
+.title-fx{--tfx-c1:#7c5cff;--tfx-c2:#22d3ee;--tfx-c3:#f5b301;--tfx-c4:#ff4d6d;--tfx-dur:4.2s;--tfx-i:.7;background-image:linear-gradient(90deg,var(--tfx-c1),var(--tfx-c2));background-size:100% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;transform-origin:right center}
+.title-fx.fx-none{animation:none}
+.title-fx.fx-shine{background-image:linear-gradient(100deg,var(--tfx-c1) 15%,#fff 38%,var(--tfx-c2) 58%,var(--tfx-c1) 82%);background-size:230% 100%;animation:tfxShine var(--tfx-dur) ease-in-out infinite}
+.title-fx.fx-gradient{background-image:linear-gradient(90deg,var(--tfx-c1),var(--tfx-c2),var(--tfx-c3),var(--tfx-c4),var(--tfx-c1));background-size:300% 100%;animation:tfxShine var(--tfx-dur) linear infinite}
+.title-fx.fx-pulse{animation:tfxPulse var(--tfx-dur) ease-in-out infinite}
+.title-fx.fx-glow{background-image:linear-gradient(90deg,var(--tfx-c1),var(--tfx-c2),var(--tfx-c3));animation:tfxGlow var(--tfx-dur) ease-in-out infinite}
+.title-fx.fx-wave{background-image:linear-gradient(90deg,var(--tfx-c1),var(--tfx-c2),var(--tfx-c3));background-size:200% 100%;animation:tfxWave var(--tfx-dur) ease-in-out infinite}
+@keyframes tfxShine{0%{background-position:110% 50%}50%{background-position:-10% 50%}100%{background-position:110% 50%}}
+@keyframes tfxPulse{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(calc(1 + .07*var(--tfx-i)));filter:brightness(calc(1 + .45*var(--tfx-i)))}}
+@keyframes tfxGlow{0%,100%{filter:drop-shadow(0 0 calc(1px + 4px*var(--tfx-i)) var(--tfx-c1))}50%{filter:drop-shadow(0 0 calc(4px + 16px*var(--tfx-i)) var(--tfx-c2)) brightness(calc(1 + .25*var(--tfx-i)))}}
+@keyframes tfxWave{0%,100%{transform:translateY(0) rotate(0);background-position:100% 50%}25%{transform:translateY(calc(-4px*var(--tfx-i))) rotate(calc(-.6deg*var(--tfx-i)))}50%{transform:translateY(0);background-position:0 50%}75%{transform:translateY(calc(3px*var(--tfx-i))) rotate(calc(.6deg*var(--tfx-i)))}}
+@media (prefers-reduced-motion:reduce){.title-fx{animation:none!important}}
+
+.title-preview{font-size:clamp(22px,7vw,34px);font-weight:800;line-height:1.7;text-align:center;padding:14px 8px;border:1px dashed var(--line);border-radius:14px;background:var(--bg);overflow:hidden;white-space:nowrap}
+.title-colors{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.title-colors input{height:48px;padding:4px!important}
+@media(max-width:520px){.title-colors{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -947,7 +966,7 @@ async function saveCounterSettings(){
   }catch(e){msg.textContent='تعذر الحفظ: '+friendly(e)}
 }
 /* ===== التحكم الشامل: كل إعدادات التطبيق في data/settings.json ===== */
-const APP_DEF={app:{name:'عزالدين كشة',description:'محاضرات وخطب ودروس الشيخ عزالدين كشة',artist:'الشيخ عزالدين كشة',version:'1.0.0',iconUrl:'',coverUrl:'',splashUrl:'',splashText:'',splashSeconds:2},
+const APP_DEF={title:{text:'الشيخ عزالدين كشة',effect:'shine',speed:5,intensity:70,colors:['#7c5cff','#22d3ee','#f5b301','#ff4d6d']},app:{name:'عزالدين كشة',description:'محاضرات وخطب ودروس الشيخ عزالدين كشة',artist:'الشيخ عزالدين كشة',version:'1.0.0',iconUrl:'',coverUrl:'',splashUrl:'',splashText:'',splashSeconds:2},
 theme:{mode:'auto',accent:'#7c5cff',accent2:'#22d3ee',bg:'',surface:'',text:''},
 features:{search:true,sort:true,favorites:true,playlists:true,saved:true,download:true,offline:true,featuredFirst:true,showPlays:true,showCategories:true},
 defaults:{sort:'added',category:'all',tab:'online',searchPlaceholder:'ابحث بعنوان المحاضرة أو القارئ'},
@@ -962,7 +981,7 @@ const F=(id,label,val,type,ph)=>`<label class="field"><span>${label}</span><inpu
 const TA=(id,label,val)=>`<label class="field"><span>${label}</span><textarea id="${id}">${esc(val||'')}</textarea></label>`;
 const SW=(id,label,val)=>`<label class="opt"><span>${label}</span><span class="sw"><input type="checkbox" id="${id}" ${val!==false?'checked':''}><i></i></span></label>`;
 function comprehensiveHTML(s){
- const d=deepMerge(APP_DEF,s||{}),ap=d.app,th=d.theme,ft=d.features,df=d.defaults,nt=d.notifications,ct=d.contact,pv=d.privacy,mt=d.maintenance,up=d.update,an=d.announcement;
+ const d=deepMerge(APP_DEF,s||{}),ti=d.title,ap=d.app,th=d.theme,ft=d.features,df=d.defaults,nt=d.notifications,ct=d.contact,pv=d.privacy,mt=d.maintenance,up=d.update,an=d.announcement;
  const all=St.items,pub=all.filter(x=>x.published).length,feat=all.filter(x=>x.featured).length,sz=all.reduce((x,y)=>x+(y.size||0),0),plays=all.reduce((x,y)=>x+listenCount(y),0),dur=all.reduce((x,y)=>x+(y.duration||0),0);
  const byCat=CATS.map(([k,n])=>`${esc(n)}: ${all.filter(x=>x.category===k).length}`).join(' • ');
  return `<div class="card"><h3>🎛️ التحكم الشامل في التطبيق</h3><div class="note">كل ما هنا يُحفظ في <code>data/settings.json</code> ويقرؤه التطبيق تلقائيًا كل 20 ثانية دون تحديث من المتجر. الإعلانات والعدّاد أدناه، والتصنيفات وترتيبها في تبويب «القوائم»، والمحاضرات (تعديل/ترتيب/تمييز/حذف) في «المنشورات».</div>
@@ -972,6 +991,14 @@ function comprehensiveHTML(s){
  ${F('appName','اسم التطبيق',ap.name)}${TA('appDesc','وصف التطبيق',ap.description)}${F('appArtist','اسم الشيخ / المحاضر',ap.artist)}${F('appVersion','رقم الإصدار المعروض',ap.version)}
  ${F('appIconUrl','رابط الأيقونة (https)',ap.iconUrl,'url')}${F('appCoverUrl','رابط الغلاف الافتراضي (https)',ap.coverUrl,'url')}
  ${F('appSplashUrl','رابط صورة شاشة البدء Splash (https)',ap.splashUrl,'url')}${F('appSplashText','نص شاشة البدء',ap.splashText)}${F('appSplashSec','مدة شاشة البدء (ثوانٍ)',ap.splashSeconds,'number')}</div>
+ <div class="card"><h3>✨ عنوان أعلى الشاشة وحركته</h3>
+ <div class="note">غيّر النص والحركة والألوان، وشاهد المعاينة مباشرة. يُحفظ مع «حفظ كل الإعدادات» ويطبّقه التطبيق تلقائيًا.</div>
+ <div id="titlePreview" class="title-preview title-fx fx-${ti.effect}" style="--tfx-c1:${ti.colors[0]};--tfx-c2:${ti.colors[1]};--tfx-c3:${ti.colors[2]};--tfx-c4:${ti.colors[3]};--tfx-dur:${((11-Math.max(1,Math.min(10,+ti.speed||5)))*.7).toFixed(2)}s;--tfx-i:${Math.max(0,Math.min(100,+ti.intensity||0))/100}">${esc(ti.text)}</div>
+ <label class="field"><span>نص العنوان أعلى الشاشة</span><input id="titleText" value="${esc(ti.text)}" oninput="updateTitlePreview()"></label>
+ <label class="field"><span>الحركة</span><select id="titleEffect" onchange="updateTitlePreview()">${[['shine','✨ لمعان'],['gradient','🌈 عدة ألوان متحركة'],['pulse','💓 نبض'],['glow','🔆 توهج'],['wave','🌊 موجة'],['none','بدون حركة']].map(([k,n])=>`<option value="${k}"${ti.effect===k?' selected':''}>${n}</option>`).join('')}</select></label>
+ <label class="field"><span>السرعة: <b id="titleSpeedVal">${ti.speed}</b> / 10</span><input id="titleSpeed" type="range" min="1" max="10" step="1" value="${ti.speed}" oninput="updateTitlePreview()"></label>
+ <label class="field"><span>قوة التأثير: <b id="titleIntensityVal">${ti.intensity}</b>%</span><input id="titleIntensity" type="range" min="0" max="100" step="5" value="${ti.intensity}" oninput="updateTitlePreview()"></label>
+ <div class="field"><span>الألوان (4)</span><div class="title-colors">${ti.colors.map((c,i)=>`<label><span>لون ${i+1}</span><input id="titleC${i+1}" type="color" value="${c}" oninput="updateTitlePreview()"></label>`).join('')}</div></div></div>
  <div class="card"><h3>🎨 الألوان والمظهر</h3>
  <label class="field"><span>الوضع الافتراضي</span><select id="thMode"><option value="auto"${th.mode==='auto'?' selected':''}>حسب اختيار المستخدم</option><option value="dark"${th.mode==='dark'?' selected':''}>داكن دائمًا</option><option value="light"${th.mode==='light'?' selected':''}>فاتح دائمًا</option></select></label>
  ${F('thAccent','اللون الأساسي',th.accent,'color')}${F('thAccent2','اللون الثاني',th.accent2,'color')}
@@ -994,9 +1021,20 @@ function comprehensiveHTML(s){
  ${SW('upEnabled','إظهار رسالة تحديث',up.enabled)}${F('upLatest','أحدث إصدار',up.latestVersion)}${F('upMin','أقل إصدار مسموح',up.minVersion)}${TA('upMsg','رسالة التحديث',up.message)}${F('upUrl','رابط التحديث (المتجر)',up.url,'url')}${SW('upForce','تحديث إجباري',up.force)}
  <div class="acts" style="justify-content:flex-start"><button class="btn sm" data-a="saveall">حفظ كل الإعدادات ونشرها</button></div><div class="note" id="allMsg2"></div></div>`;
 }
+function updateTitlePreview(){
+ const g=id=>document.getElementById(id),p=g('titlePreview');if(!p)return;
+ const spd=Math.max(1,Math.min(10,+g('titleSpeed').value||5)),inten=Math.max(0,Math.min(100,+g('titleIntensity').value||0));
+ p.textContent=g('titleText').value||'الشيخ عزالدين كشة';
+ p.className='title-preview title-fx fx-'+g('titleEffect').value;
+ [1,2,3,4].forEach(i=>p.style.setProperty('--tfx-c'+i,g('titleC'+i).value));
+ p.style.setProperty('--tfx-dur',((11-spd)*.7).toFixed(2)+'s');
+ p.style.setProperty('--tfx-i',String(inten/100));
+ g('titleSpeedVal').textContent=spd;g('titleIntensityVal').textContent=inten;
+}
 function collectAllSettings(cur){
  const v=id=>document.getElementById(id),t=id=>v(id)?v(id).value.trim():'',c=id=>!!(v(id)&&v(id).checked);
  const out=Object.assign({},cur||{});
+ out.title={text:t('titleText')||APP_DEF.title.text,effect:t('titleEffect')||'shine',speed:Math.max(1,Math.min(10,+t('titleSpeed')||5)),intensity:Math.max(0,Math.min(100,+t('titleIntensity')||0)),colors:[v('titleC1').value,v('titleC2').value,v('titleC3').value,v('titleC4').value]};
  out.app={name:t('appName')||APP_DEF.app.name,description:t('appDesc'),artist:t('appArtist'),version:t('appVersion'),iconUrl:t('appIconUrl'),coverUrl:t('appCoverUrl'),splashUrl:t('appSplashUrl'),splashText:t('appSplashText'),splashSeconds:Math.max(0,Math.min(10,+t('appSplashSec')||0))};
  out.theme={mode:t('thMode')||'auto',accent:v('thAccent').value,accent2:v('thAccent2').value,bg:t('thBg'),surface:t('thSurface'),text:t('thText')};
  out.features={search:c('ftSearch'),sort:c('ftSort'),favorites:c('ftFav'),playlists:c('ftPls'),saved:c('ftSaved'),download:c('ftDownload'),offline:c('ftOffline'),featuredFirst:c('ftFeatured'),showPlays:c('ftPlays'),showCategories:c('ftCats')};
