@@ -46,7 +46,7 @@
   "iconUrl": "",
   "coverUrl": "",
   "splashUrl": "https://www.dropbox.com/scl/fi/e0nki1nb4ii7xax8hx54q/_.jpg?rlkey=fzsl6ibox1m1mjv82nsc2zynm&st=8n9mtw4f&dl=0",
-  "splashText": "مؤسسة المثنى للإبداع الرقمي",
+  "splashText": "",
   "splashBackgroundColor": "#000000",
   "splashTextColor": "#ffffff",
   "splashSeconds": 5
@@ -128,7 +128,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798142522805,
+ "updatedAt": 1798143513950,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  },
