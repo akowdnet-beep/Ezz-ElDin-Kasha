@@ -1107,7 +1107,7 @@ function progStart(){if(!raf&&P.playing&&!document.hidden)raf=requestAnimationFr
 /* ============ عرض المكتبة ============ */
 const TABS=[['online','الصوتيات'],['saved','المحفوظة'],['fav','المفضلة'],['pls','القوائم']];
 let CATS=[['quran','القرآن الكريم'],['lectures','المحاضرات'],['anasheed','الأناشيد'],['lessons','الدروس'],['audiobooks','الكتب الصوتية'],['other','أخرى']];
-const cleanCats=a=>Array.isArray(a)&&a.length?a.filter(x=>x&&x.id&&x.name).map(x=>[String(x.id),String(x.name)]):CATS;
+const cleanCats=a=>Array.isArray(a)&&a.length?a.filter(x=>x&&x.id&&x.name).map(x=>[String(x.id),String(x.name),okUrl(x.coverUrl)?x.coverUrl:'',x.coverMode==='all'?'all':'missing']):CATS;
 const catLabel=k=>(CATS.find(c=>c[0]===k)||['',k||'أخرى'])[1];
 function sortFn(){const s=S.set.sort;return s==='manual'?(a,b)=>((a.order||1e9)-(b.order||1e9))||(b.added-a.added):s==='name'?(a,b)=>a.title.localeCompare(b.title,'ar'):s==='duration'?(a,b)=>(b.duration||0)-(a.duration||0):s==='plays'?(a,b)=>playCount(b)-playCount(a):(a,b)=>b.added-a.added}
 const sortedAll=()=>[...Remote.list].sort(sortFn());
@@ -1397,7 +1397,7 @@ function friendly(e){
   return m;
 }
 const rtrack=r=>({id:'r:'+r.id,rid:r.id,remote:true,title:r.title||'بدون عنوان',artist:r.artist||'',album:catLabel(r.category),cat:r.category||'other',desc:r.description||'',
-  cover:okUrl(r.coverUrl)?r.coverUrl:null,url:r.audioUrl,duration:+r.duration||0,size:+r.size||0,type:r.mime||'',folder:'',added:+r.createdAt||Date.parse(r.createdAt)||0,plays:+r.plays||+r.listenCount||0,lastPlayed:0,upd:+r.updatedAt||0,featured:!!r.featured,order:+r.order||0});
+  cover:(()=>{const c=CATS.find(x=>x[0]===r.category);if(c&&okUrl(c[2])&&c[3]==='all')return c[2];if(okUrl(r.coverUrl))return r.coverUrl;return c&&okUrl(c[2])?c[2]:null;})(),url:r.audioUrl,duration:+r.duration||0,size:+r.size||0,type:r.mime||'',folder:'',added:+r.createdAt||Date.parse(r.createdAt)||0,plays:+r.plays||+r.listenCount||0,lastPlayed:0,upd:+r.updatedAt||0,featured:!!r.featured,order:+r.order||0});
 const remoteSig=()=>Remote.list.map(t=>t.id+':'+t.upd+':'+(t.featured?1:0)).join('|');
 function setCatalog(rows){
   const old=Remote.map;
