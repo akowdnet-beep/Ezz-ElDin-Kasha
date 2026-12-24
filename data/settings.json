@@ -28,9 +28,9 @@
  },
  "title": {
   "text": "الشيخ عزالدين كشة",
-  "effect": "pulse",
-  "speed": 3,
-  "intensity": 45,
+  "effect": "shine",
+  "speed": 2,
+  "intensity": 25,
   "colors": [
    "#7c5cff",
    "#22d3ee",
@@ -126,7 +126,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798098766640,
+ "updatedAt": 1798099298583,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  }
