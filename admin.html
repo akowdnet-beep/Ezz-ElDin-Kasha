@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0e1014">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>إدارة تطبيق الشيخ عزالدين كشة</title>
+<title>إدارة تطبيق عزالدين كشة</title>
 <style>
 :root{--bg:#0e1014;--surface:#171a21;--surface2:#1f232c;--text:#eef0f4;--muted:#8d95a6;--accent:#7c5cff;--accent2:#22d3ee;--danger:#ff5b6e;--ok:#22c55e;--line:#272c38;--shadow:0 10px 30px rgba(0,0,0,.45);--sb:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#f5f6fa;--surface:#fff;--surface2:#eceef5;--text:#14161c;--muted:#6a7285;--line:#e2e5ee;--shadow:0 10px 30px rgba(20,22,40,.15)}}
@@ -195,7 +195,7 @@ details.card[open] summary{margin-bottom:8px}
 <script>
 (()=>{'use strict';
 /* ==========================================================================
-   لوحة إدارة «تطبيق الشيخ عزالدين كشة» — نسخة GitHub (بدون Firebase)
+   لوحة إدارة «تطبيق عزالدين كشة» — نسخة GitHub (بدون Firebase)
    - الملفات الصوتية والأغلفة تُحفظ داخل مستودع GitHub ويستضيفها GitHub Pages.
    - قائمة المحتوى في ملف catalog.json داخل المستودع، ويقرؤه التطبيق من رابط Pages.
    - الصلاحية: توكن GitHub (Fine-grained) بصلاحية Contents: Read and write.
@@ -556,7 +556,7 @@ function draw(){
   if(!St.cfg){
     syncNav();
     let last={};try{last=JSON.parse(lsGet(LK)||'{}')}catch(e){}
-    root.innerHTML=`<div class="center"><h1 style="text-align:center;margin:0 0 4px;font-size:clamp(20px,6vw,26px);line-height:1.6">إدارة تطبيق الشيخ عزالدين كشة</h1><div class="empty" style="padding:8px 16px 16px">هذه اللوحة للمسؤول فقط<br><small>تعمل عبر مستودع GitHub وGitHub Pages</small></div>
+    root.innerHTML=`<div class="center"><h1 style="text-align:center;margin:0 0 4px;font-size:clamp(20px,6vw,26px);line-height:1.6">إدارة تطبيق عزالدين كشة</h1><div class="empty" style="padding:8px 16px 16px">هذه اللوحة للمسؤول فقط<br><small>تعمل عبر مستودع GitHub وGitHub Pages</small></div>
     <div class="card">
     <label class="field"><span>توكن GitHub (Fine-grained، صلاحية Contents: Read and write)</span><input id="tk" type="password" dir="ltr" autocomplete="current-password" placeholder="github_pat_…"></label>
     <label class="field"><span>المستودع (owner/repo)</span><input id="rp" dir="ltr" value="${esc(last.repo||CONFIG.repo)}" placeholder="اسم-الحساب/اسم-المستودع"></label>
@@ -567,7 +567,7 @@ function draw(){
     <div class="note">طريقة إنشاء التوكن في تبويب «الإعداد» بعد الدخول، أو: GitHub ← Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens.</div></div></div>`;
     return;
   }
-  root.innerHTML=`<div class="hdr"><h1>إدارة تطبيق الشيخ عزالدين كشة</h1><span class="pill hide" id="pubpill"></span><button class="ib" data-a="reload" aria-label="تحديث">${ico('refresh')}</button><button class="ib" id="out" aria-label="تسجيل الخروج">${ico('out')}</button></div><div id="pane"></div>`;
+  root.innerHTML=`<div class="hdr"><h1>إدارة تطبيق عزالدين كشة</h1><span class="pill hide" id="pubpill"></span><button class="ib" data-a="reload" aria-label="تحديث">${ico('refresh')}</button><button class="ib" id="out" aria-label="تسجيل الخروج">${ico('out')}</button></div><div id="pane"></div>`;
   syncNav();drawPane();updPub();
 }
 function drawPane(){
@@ -582,7 +582,7 @@ function drawPane(){
   else if(St.tab==='up')drawUp();
   else if(St.tab==='ln')drawLn();
   else if(St.tab==='cats')drawCategories();
-  else drawSetup();
+  else {drawSetup();loadAdsSettings()}
 }
 function visible(){
   const q=St.q.trim().toLowerCase();
@@ -879,12 +879,57 @@ const list = data.items.filter(i => i.published); // المنشور فقط
 // audioUrl, coverUrl, duration, size, createdAt`;
 const TH=()=>lsGet('sada_theme')||'auto';
 function applyTheme(){const t=TH();if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t)}
+
+/* ===== إعلانات AdMob: قراءة/حفظ data/settings.json ===== */
+async function loadAdsSettings(){
+  try{
+    const t=await gh(`${repoBase()}/contents/${P('settings.json')}?ref=${encodeURIComponent(St.cfg.branch)}`,{accept:'application/vnd.github.raw+json',text:true});
+    const a=(JSON.parse(t)||{}).ads||{};
+    const set=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v};
+    const chk=(id,v)=>{const el=document.getElementById(id);if(el)el.checked=v!==false};
+    chk('adEnabled',a.enabled);chk('adBannerOn',a.bannerEnabled);chk('adInterOn',a.interstitialEnabled);
+    set('adBannerUnit',a.bannerUnit||'');set('adInterUnit',a.interstitialUnit||'');
+    set('adEvery',a.interstitialEveryLectures??3);set('adMinInt',a.interstitialMinIntervalMinutes??5);set('adFirstDelay',a.interstitialFirstDelaySeconds??60);
+  }catch(e){/* لا ملف بعد: تبقى الافتراضيات */}
+}
+async function saveAdsSettings(){
+  const v=id=>document.getElementById(id);
+  const ads={enabled:v('adEnabled').checked,bannerEnabled:v('adBannerOn').checked,bannerUnit:v('adBannerUnit').value.trim(),
+    interstitialEnabled:v('adInterOn').checked,interstitialUnit:v('adInterUnit').value.trim(),
+    interstitialEveryLectures:Math.max(1,+v('adEvery').value||3),
+    interstitialMinIntervalMinutes:Math.max(0,+v('adMinInt').value||0),
+    interstitialFirstDelaySeconds:Math.max(0,+v('adFirstDelay').value||0)};
+  for(const u of [ads.bannerUnit,ads.interstitialUnit]) if(u&&!/^ca-app-pub-\d+\/\d+$/.test(u)){toast('صيغة وحدة إعلان غير صحيحة');return}
+  const msg=v('adMsg');msg.textContent='جارٍ الحفظ والنشر…';
+  try{
+    let sha;try{sha=(await gh(`${repoBase()}/contents/${P('settings.json')}?ref=${encodeURIComponent(St.cfg.branch)}`)).sha}catch(e){if(e.status!==404)throw e}
+    const body={message:'Update AdMob ads settings',branch:St.cfg.branch,
+      content:btoa(unescape(encodeURIComponent(JSON.stringify({ads,updatedAt:Date.now()},null,1))))};
+    if(sha)body.sha=sha;
+    await gh(`${repoBase()}/contents/${P('settings.json')}`,{method:'PUT',body});
+    msg.textContent='✓ حُفظت الإعدادات. تظهر في التطبيق بعد نشر Pages (دقيقة تقريبًا) وعند إعادة فتحه.';
+    toast('تم حفظ إعدادات الإعلانات');
+  }catch(e){msg.textContent='تعذر الحفظ: '+friendly(e)}
+}
 function drawSetup(){
   const c=St.cfg,url=catalogUrl();
   $('#pane').innerHTML=`<div class="card"><h3>الأمان والمظهر</h3>
   <label class="opt"><span>🔒 قفل الدخول</span><span class="sw"><input type="checkbox" id="lockSw" ${LOCK?'checked':''}><i></i></span></label>
   <div class="note"><b>مُعطَّل (الافتراضي):</b> يبقى التوكن محفوظًا على هذا الجهاز وتفتح اللوحة مباشرة.<br><b>مُفعَّل:</b> يُحفظ التوكن لهذه الجلسة فقط، ويُطلب لصقه من جديد كلما أغلقت الصفحة.</div>
   <label class="field"><span>مظهر اللوحة</span><select id="thSel"><option value="auto"${TH()==='auto'?' selected':''}>تلقائي (حسب الجهاز)</option><option value="dark"${TH()==='dark'?' selected':''}>داكن</option><option value="light"${TH()==='light'?' selected':''}>فاتح</option></select></label></div>
+
+  <div class="card"><h3>📢 إعلانات AdMob (تطبيق المتجر)</h3>
+  <div class="note">التحكم في إعلانات تطبيق أندرويد من هنا دون تحديث التطبيق: تُحفظ في <code>data/settings.json</code> ويقرؤها التطبيق عند كل فتح. اترك الوحدات فارغة لاستخدام وحدات تجريبية حتى تنشئ وحدات «عزالدين كشة» في AdMob.</div>
+  <label class="opt"><span>تفعيل الإعلانات عمومًا</span><span class="sw"><input type="checkbox" id="adEnabled" checked><i></i></span></label>
+  <label class="opt"><span>البانر السفلي</span><span class="sw"><input type="checkbox" id="adBannerOn" checked><i></i></span></label>
+  <label class="field"><span>وحدة البانر (ca-app-pub-…/…)</span><input id="adBannerUnit" dir="ltr" placeholder="ca-app-pub-0000000000000000/0000000000"></label>
+  <label class="opt"><span>الإعلان البيني (بين المحاضرات)</span><span class="sw"><input type="checkbox" id="adInterOn" checked><i></i></span></label>
+  <label class="field"><span>وحدة البيني (ca-app-pub-…/…)</span><input id="adInterUnit" dir="ltr" placeholder="ca-app-pub-0000000000000000/0000000000"></label>
+  <label class="field"><span>بيني بعد كل كم تشغيل محاضرة؟</span><input id="adEvery" type="number" min="1" max="50" value="3"></label>
+  <label class="field"><span>أقل مدة بين بينيين (دقائق)</span><input id="adMinInt" type="number" min="0" max="120" value="5"></label>
+  <label class="field"><span>لا بيني قبل مرور (ثوانٍ من فتح التطبيق)</span><input id="adFirstDelay" type="number" min="0" max="600" value="60"></label>
+  <div class="acts" style="justify-content:flex-start"><button class="btn sm" data-a="saveads">حفظ إعدادات الإعلانات ونشرها</button></div>
+  <div class="note" id="adMsg"></div></div>
   <div class="card"><h3>الاتصال الحالي</h3>
   <div class="note">المستودع: <code>${esc(c.owner+'/'+c.repo)}</code><br>الفرع: <code>${esc(c.branch)}</code> • المجلد: <code>${esc(c.dir)}</code><br>رابط الموقع: <code>${esc(c.site)}</code><br>رابط الكتالوج (الذي يقرؤه التطبيق):</div>
   <pre>${esc(url)}</pre>
@@ -1065,6 +1110,7 @@ root.addEventListener('click',async e=>{
   else if(act==='ucancel'){St.up.cancel=true;St.up.ctls.forEach(c=>c.abort())}
   else if(act==='upload')uploadAll();
   else if(act==='lnsave')saveLink();
+  else if(act==='saveads')saveAdsSettings();
   else if(act==='cpurl')copy(catalogUrl());
   else if(act==='cpsnip')copy(SNIP.replace('__URL__',catalogUrl()));
   else if(act==='ping'){ping();toast('أُرسل إشعار للتطبيق ليحدّث نفسه')}
