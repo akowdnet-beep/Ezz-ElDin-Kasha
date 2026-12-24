@@ -2,7 +2,7 @@
  "marquee": {
   "enabled": true,
   "direction": "ltr",
-  "mode": "once",
+  "mode": "fade",
   "speed": 35,
   "pauseStart": 1,
   "pauseEnd": 1,
@@ -126,7 +126,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798107872668,
+ "updatedAt": 1798107888232,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  },
