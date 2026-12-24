@@ -43,7 +43,7 @@
   "description": "محاضرات وخطب ودروس الشيخ عزالدين كشة",
   "artist": "عزالدين كشة",
   "version": "3.1.1",
-  "iconUrl": "",
+  "iconUrl": "https://www.dropbox.com/scl/fi/b1otdbcq9tzyr29tcqih7/IMG_20261214_015614_770.jpg?rlkey=igswk1ig3psmqyhnoc9nfg400&st=6rzpga51&dl=0",
   "coverUrl": "",
   "splashUrl": "",
   "splashText": "3.1.1",
@@ -127,7 +127,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798116442972,
+ "updatedAt": 1798117089926,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  },
