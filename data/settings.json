@@ -120,13 +120,13 @@
   "enabled": false,
   "bannerEnabled": false,
   "bannerUnit": "",
-  "interstitialEnabled": true,
+  "interstitialEnabled": false,
   "interstitialUnit": "",
   "interstitialEveryLectures": 3,
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798099987026,
+ "updatedAt": 1798100027335,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  }
