@@ -18,13 +18,13 @@
   ]
  },
  "playerCover": {
-  "shape": "circle",
+  "shape": "rounded",
   "effect": "none",
-  "spin": "slow",
+  "spin": "none",
   "size": 100,
   "borderWidth": 0,
-  "borderColor": "#0000ff",
-  "shadow": 25
+  "borderColor": "#f5b301",
+  "shadow": 50
  },
  "title": {
   "text": "الشيخ عزالدين كشة",
@@ -47,7 +47,8 @@
   "coverUrl": "",
   "splashUrl": "https://www.dropbox.com/scl/fi/e0nki1nb4ii7xax8hx54q/_.jpg?rlkey=fzsl6ibox1m1mjv82nsc2zynm&st=4lfdlb8c&dl=0",
   "splashText": "مؤسسة المثنى للإبداع الرقمي",
-  "splashBackgroundColor": "#000000", "splashTextColor": "#ffffff",
+  "splashBackgroundColor": "#000000",
+  "splashTextColor": "#ffffff",
   "splashSeconds": 4
  },
  "theme": {
@@ -127,7 +128,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798138357949,
+ "updatedAt": 1798139192962,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  },
