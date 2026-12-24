@@ -1037,7 +1037,7 @@ function comprehensiveHTML(s){
  <div class="card" data-sec="app"><h3>📱 اسم التطبيق ووصفه وصوره</h3>
  ${F('appName','اسم التطبيق',ap.name)}${TA('appDesc','وصف التطبيق',ap.description)}${F('appArtist','اسم الشيخ / المحاضر',ap.artist)}${F('appVersion','رقم الإصدار المعروض',ap.version)}
  ${F('appIconUrl','رابط الأيقونة (https)',ap.iconUrl,'url')}${F('appCoverUrl','رابط الغلاف الافتراضي (https)',ap.coverUrl,'url')}
- ${F('appSplashUrl','رابط صورة شاشة البدء Splash (https)',ap.splashUrl,'url')}${F('appSplashText','نص شاشة البدء (أسفل الشاشة)',ap.splashText)}${F('appSplashBackgroundColor','لون خلفية شاشة البدء Splash',ap.splashBackgroundColor||'#000000','color')}${F('appSplashTextColor','لون نص شاشة البدء',ap.splashTextColor||'#ffffff','color')}${F('appSplashSec','مدة شاشة البدء (ثوانٍ)',ap.splashSeconds,'number')}</div>
+ ${F('appSplashUrl','رابط صورة شاشة البدء Splash (https)',ap.splashUrl,'url')}<label class="field"><span>أو ارفع صورة شاشة البدء من جهازك</span><input id="appSplashFile" type="file" accept="image/*"></label><div class="note" id="appSplashUpMsg">تُرفع الصورة إلى المستودع ويُملأ الرابط تلقائيًا ثم تُحفظ الإعدادات.</div><img id="appSplashPreview" alt="" onerror="this.style.display='none'" style="max-width:180px;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;display:${ap.splashUrl?'block':'none'};margin:8px auto" src="${esc(ap.splashUrl||'')}">${F('appSplashText','نص شاشة البدء (أسفل الشاشة)',ap.splashText)}${F('appSplashBackgroundColor','لون خلفية شاشة البدء Splash',ap.splashBackgroundColor||'#000000','color')}${F('appSplashTextColor','لون نص شاشة البدء',ap.splashTextColor||'#ffffff','color')}${F('appSplashSec','مدة شاشة البدء (ثوانٍ)',ap.splashSeconds,'number')}</div>
  <div class="card" data-sec="cover"><h3>🖼️ صورة المشغل وشكلها وحركتها</h3>
  <div class="note">تحكم في صورة المحاضرة داخل المشغل، وشاهد المعاينة مباشرة. يُحفظ مع «حفظ كل الإعدادات» ويطبّقه التطبيق تلقائيًا دون تحديث من المتجر. الحجم تصغير فقط حتى يبقى المشغل ثابتًا داخل الشاشة بلا تمرير.</div>
  <div class="pc-preview-wrap"><div id="pcPreview" class="pc-preview pc-${pc.shape}${pc.effect!=='none'?' pc-'+pc.effect:''}${pc.spin!=='none'?' pc-spin-'+pc.spin:''}" style="--pc-user:${Math.max(60,Math.min(100,+pc.size||100))/100};--pc-bw:${Math.max(0,Math.min(12,+pc.borderWidth||0))}px;--pc-bc:${pc.borderColor};--pc-sh:${Math.max(0,Math.min(100,pc.shadow==null?50:+pc.shadow))/100}">${okUrl(ap.coverUrl)?`<img src="${esc(ap.coverUrl)}" alt="">`:(all.find(x=>okUrl(x.coverUrl))?`<img src="${esc(all.find(x=>okUrl(x.coverUrl)).coverUrl)}" alt="">`:'<span class="pc-ph">🎧</span>')}</div></div>
@@ -1152,7 +1152,7 @@ function collectAllSettings(cur){
  out.update={enabled:c('upEnabled'),latestVersion:t('upLatest'),minVersion:t('upMin'),message:t('upMsg'),url:t('upUrl'),force:c('upForce')};
  out.updatedAt=Date.now();return out;
 }
-async function saveAllSettings(){
+async function uploadSplashImage(input){const f=input.files&&input.files[0];input.value='';if(!f)return;const msg=document.getElementById('appSplashUpMsg'),prev=document.getElementById('appSplashPreview'),urlEl=document.getElementById('appSplashUrl');const say=t=>{if(msg)msg.textContent=t};if(!St.cfg){say('سجّل الدخول أولًا');return}try{say('جارٍ تجهيز الصورة…');const blob=await shrinkImage(f,1600);if(!blob)throw new Error('تعذر قراءة الصورة');const path=P('splash',Date.now()+'-'+rnd()+'.jpg');say('جارٍ رفع الصورة إلى المستودع…');await gh(repoBase()+'/contents/'+path.split('/').map(encodeURIComponent).join('/'),{method:'PUT',body:{message:'Upload splash image',branch:St.cfg.branch,content:await toB64(blob)}});const url=U(path);if(urlEl)urlEl.value=url;setupDirty=true;if(prev){prev.src=URL.createObjectURL(blob);prev.style.display='block'}say('تم رفع الصورة، جارٍ حفظ الإعدادات…');await saveAllSettings();say('✓ تم رفع صورة شاشة البدء وحفظها. تظهر في التطبيق بعد نشر Pages.');}catch(e){say('تعذر رفع الصورة: '+friendly(e))}} async function saveAllSettings(){ async function saveAllSettings(){
  const msgs=['allMsg','allMsg2'].map(id=>document.getElementById(id)).filter(Boolean);msgs.forEach(m=>m.textContent='جارٍ الحفظ والنشر…');
  try{
   let cur={};try{cur=JSON.parse(await gh(`${repoBase()}/contents/${P('settings.json')}?ref=${encodeURIComponent(St.cfg.branch)}`,{accept:'application/vnd.github.raw+json',text:true}))||{}}catch(e){if(e.status!==404)throw e}
@@ -1397,7 +1397,7 @@ root.addEventListener('input',e=>{
 });
 root.addEventListener('change',e=>{
   const t=e.target;if(t.closest&&t.closest('#setupRoot'))setupDirty=true;
-  if(t.id==='fs'){St.sort=t.value;drawList()}
+  if(t.id==='appSplashFile'){uploadSplashImage(t)}else if(t.id==='fs'){St.sort=t.value;drawList()}
   else if(t.id==='uc')St.up.cat=t.value;else if(t.id==='up')St.up.pub=t.checked;
   else if(t.id==='thSel'){lsSet('sada_theme',t.value);applyTheme()}
   else if(t.id==='lockSw'){
