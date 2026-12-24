@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798086878850,
+ "updatedAt": 1798091990080,
  "categories": [
   {
    "id": "quran",
@@ -23,12 +23,12 @@
    "name": "منوع"
   },
   {
-   "id": "other",
-   "name": "مرئي"
-  },
-  {
    "id": "cat-1797228008456",
    "name": "سلسلة المشكاة"
+  },
+  {
+   "id": "other",
+   "name": "مرئي"
   }
  ],
  "items": [
