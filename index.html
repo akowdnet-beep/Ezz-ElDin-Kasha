@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e1014" id="themeColor">
 <title>تطبيق الشيخ عزالدين كشة</title>
-<script>if(window.AndroidAds||window.AndroidMedia)document.documentElement.classList.add("native-wrap")</script>
+<script>(function(){var d=function(){if(window.AndroidAds||window.AndroidMedia||/; wv\)/.test(navigator.userAgent)||(/Android/.test(navigator.userAgent)&&window.matchMedia&&matchMedia('(display-mode: standalone)').matches))document.documentElement.classList.add('native-wrap')};d();addEventListener('DOMContentLoaded',d);addEventListener('load',d)})();</script>
 <style>
 :root{--bg:#0e1014;--surface:#171a21;--surface2:#1f232c;--text:#eef0f4;--muted:#8d95a6;--accent:#7c5cff;--accent2:#22d3ee;--danger:#ff5b6e;--line:#272c38;--shadow:0 10px 30px rgba(0,0,0,.45);--mini:70px;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);--sb:var(--sab)}
 /* الغلاف الأصلي يضيف WindowInsets على الجذر، فلا نكرر safe-area داخل WebView */
-html.native-wrap{--sat:0px;--sab:0px;--sal:0px;--sar:0px}
+html.native-wrap{--sat:0px!important;--sab:0px!important;--sal:0px!important;--sar:0px!important}html.native-wrap .hdr{padding-top:6px!important}
 [data-theme=light]{--bg:#f5f6fa;--surface:#fff;--surface2:#eceef5;--text:#14161c;--muted:#6a7285;--line:#e2e5ee;--shadow:0 10px 30px rgba(20,22,40,.15)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:system-ui,"Noto Sans Arabic","Noto Naskh Arabic",Tahoma,sans-serif;overflow:hidden}
@@ -646,7 +646,7 @@ function saveBtnHTML(id){const o=Off.map.get(id);
   if(o&&o.state==='saved')return `<button class="ib saved" data-act="save" aria-label="محفوظة، اضغط لحذف النسخة المحفوظة">${ico('check')}</button>`;
   return `<button class="ib" data-act="save" aria-label="حفظ للاستماع دون إنترنت">${ico('download')}</button>`;}
 async function offInit(){
-  if('serviceWorker' in navigator){try{await navigator.serviceWorker.register('sw.js')}catch(e){}}
+  if('serviceWorker' in navigator){try{(await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'})).update()}catch(e){}}
   try{const rows=await idbReq('readonly',st=>st.getAll())||[];
     rows.forEach(r=>{Off.map.set(r.id,{state:'saved',kind:r.kind,size:r.size||0,meta:r.meta});
       if(r.meta&&!Remote.map.has(r.id))Remote.map.set(r.id,Object.assign({remote:true},r.meta));});
