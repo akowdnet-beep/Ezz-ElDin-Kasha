@@ -41,12 +41,13 @@
  "app": {
   "name": "عزالدين كشة",
   "description": "محاضرات وخطب ودروس الشيخ عزالدين كشة",
-  "artist": "الشيخ عزالدين كشة",
-  "version": "1.0.0",
+  "artist": "عزالدين كشة",
+  "version": "3.1.1",
   "iconUrl": "",
   "coverUrl": "",
-  "splashUrl": "https://dl.dropboxusercontent.com/scl/fi/s6zmdp9qxip88xmhenne2/_.png?rlkey=rx04306hqplk35kj4g7892aa3&st=mak8eane&raw=1",
-  "splashText": "تطبيق الشيخ عزالدين كشة",
+  "splashUrl": "",
+  "splashText": "3.1.1",
+  "splashTextColor": "#ff0000",
   "splashSeconds": 3
  },
  "theme": {
@@ -126,7 +127,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798107929805,
+ "updatedAt": 1798116442972,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  },
