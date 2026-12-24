@@ -147,8 +147,8 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
 .dlprog{height:6px;border-radius:6px;background:var(--line);overflow:hidden;display:none}
 .dlprog i{display:block;height:100%;width:0;background:linear-gradient(270deg,var(--accent),var(--accent2));transition:width .2s}
 .dlprog.on{display:block}
-.savedb{font-size:10.5px;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,#22c55e 22%,transparent);color:#22c55e;margin-inline-start:6px;vertical-align:middle;font-weight:600}
-.row .ib.saved{color:#22c55e}
+.savedb{font-size:8.5px;padding:0 5px;line-height:1.6;white-space:nowrap;border-radius:999px;background:color-mix(in srgb,#22c55e 22%,transparent);color:#22c55e;font-weight:600}
+.row .ib.saved{color:#22c55e;flex-direction:column;gap:2px;width:auto;min-width:42px;height:auto;min-height:42px;padding:3px 2px;border-radius:14px}.row .ib.saved .ic{width:20px;height:20px}
 @media (min-height:900px){.big{width:min(88vw,calc(100dvh - 520px - var(--sat) - var(--sab)),520px)}.ptitle .meta .t{font-size:23px}.ctrls .ib{width:56px;height:56px}.pbtn.xl{width:80px;height:80px}.extra .ib{width:52px;height:52px}}
 /* شاشات قصيرة: نصغّر الغلاف والمرئيات حتى يبقى الشريط وأزرار التحكم ظاهرة دائمًا بلا تمرير */
 @media (max-height:760px){.big{width:min(80vw,calc(100dvh - 452px - var(--sat) - var(--sab)),340px)}#viz{height:30px}.ptitle .meta .t{font-size:18px}.ptitle .meta .s{font-size:13px}.dlbtn{padding:7px 6px;min-height:40px}.pbtn.xl{width:60px;height:60px}.ctrls .ib{width:44px;height:44px}.extra .ib{width:38px;height:38px}.sl{height:26px}}
@@ -643,7 +643,7 @@ function offRefreshUI(){updateNow();if(S.tab==='saved'&&!S.detail)render();
   document.querySelectorAll('.row').forEach(r=>{const b=r.querySelector('[data-act=save]');if(b)b.outerHTML=saveBtnHTML(r.dataset.id)});}
 function saveBtnHTML(id){const o=Off.map.get(id);
   if(o&&o.state==='saving')return `<button class="ib" data-act="save" aria-label="جارٍ الحفظ">${o.pct!=null?Math.round(o.pct)+'%':ico('refresh')}</button>`;
-  if(o&&o.state==='saved')return `<button class="ib saved" data-act="save" aria-label="محفوظة، اضغط لحذف النسخة المحفوظة">${ico('check')}</button>`;
+  if(o&&o.state==='saved')return `<button class="ib saved" data-act="save" aria-label="محفوظة، اضغط لحذف النسخة المحفوظة">${ico('check')}<span class="savedb">محفوظة</span></button>`;
   return `<button class="ib" data-act="save" aria-label="حفظ للاستماع دون إنترنت">${ico('download')}</button>`;}
 async function offInit(){
   if('serviceWorker' in navigator){try{(await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'})).update()}catch(e){}}
@@ -1132,7 +1132,7 @@ function getView(){
 const rowSub=t=>`${t.artist||'فنان غير معروف'}${t.remote?' • '+catLabel(t.cat):''} • ${fmt(t.duration)} • ${listensLabel(t)}`;
 function row(t){
   const fav=Lib.fav.has(t.id),on=P.cur===t.id;
-  return `<div class="row${on?' on':''}${t.bad?' bad':''}" data-id="${esc(t.id)}"><div class="cv">${coverHTML(t)}<i class="eqb"><b></b><b></b><b></b></i></div><div class="meta"><div class="t" title="${esc(t.title)}"><span class="mq-in">${t.featured?'★ ':''}${esc(t.title)}${Remote.freshIds.has(t.id)?'<span class="newb">جديد</span>':''}${Off.map.has(t.id)&&Off.map.get(t.id).state==='saved'?'<span class="savedb">محفوظة ✓</span>':''}</span></div><div class="s">${esc(rowSub(t))}</div></div>${saveBtnHTML(t.id)}<button class="ib" data-act="fav" aria-label="مفضلة">${ico(fav?'heartf':'heart')}</button><button class="ib" data-act="menu" aria-label="خيارات">${ico('more')}</button></div>`;
+  return `<div class="row${on?' on':''}${t.bad?' bad':''}" data-id="${esc(t.id)}"><div class="cv">${coverHTML(t)}<i class="eqb"><b></b><b></b><b></b></i></div><div class="meta"><div class="t" title="${esc(t.title)}"><span class="mq-in">${t.featured?'★ ':''}${esc(t.title)}${Remote.freshIds.has(t.id)?'<span class="newb">جديد</span>':''}</span></div><div class="s">${esc(rowSub(t))}</div></div>${saveBtnHTML(t.id)}<button class="ib" data-act="fav" aria-label="مفضلة">${ico(fav?'heartf':'heart')}</button><button class="ib" data-act="menu" aria-label="خيارات">${ico('more')}</button></div>`;
 }
 function emptyHTML(){
   if(S.q)return `<div class="empty">${ico('search')}<p>لا توجد نتائج مطابقة لبحثك.</p></div>`;
