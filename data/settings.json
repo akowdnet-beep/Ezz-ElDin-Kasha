@@ -1,4 +1,22 @@
 {
+ "marquee": {
+  "enabled": true,
+  "direction": "ltr",
+  "mode": "fade",
+  "speed": 35,
+  "pauseStart": 1.2,
+  "pauseEnd": 1.2,
+  "apply": {
+   "list": true,
+   "player": true,
+   "mini": true
+  },
+  "effect": "none",
+  "colors": [
+   "#7c5cff",
+   "#22d3ee"
+  ]
+ },
  "playerCover": {
   "shape": "rounded",
   "effect": "none",
