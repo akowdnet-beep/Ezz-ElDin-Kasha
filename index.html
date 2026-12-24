@@ -1010,14 +1010,14 @@ function fadeOut(){
 
 /* ============ المرئيات ============ */
 const cv=$('#viz'),cx=cv.getContext('2d'),pcov=$('#pCover');
-let vizRun=false,vizStatic=false,vizId=0,vizData=null,vizPu=0,vizCol={a:'#7c5cff',b:'#22d3ee'};
+let vizRun=false,vizStatic=false,vizId=0,vizData=null,vizPu=0,vizZero=0,vizProbe=0,vizKey='',vizCol={a:'#7c5cff',b:'#22d3ee'};
 const SPEC=new Float32Array(64);
 const VSTY=[['bars','أعمدة'],['wave','موجة'],['mirror','متناظر'],['dots','نقاط']];
 /* طيف حقيقي عند إمكان تمرير الصوت في المحلل (ملفات الجهاز أو مصادر تسمح بـ CORS)، وإلا طيف تقديري متحرك حتى يظهر التأثير لكل صوت */
 const realOK=()=>!!(FX.ok&&(audio===aLoc||(audio===aFx&&aFx._src)));
 function vizColors(){const cs=getComputedStyle(document.documentElement);vizCol.a=cs.getPropertyValue('--accent').trim()||'#7c5cff';vizCol.b=cs.getPropertyValue('--accent2').trim()||'#22d3ee'}
 function vizCheck(){
-  const want=S.set.viz&&P.playing&&!P.buffering&&!audio.paused&&!document.hidden&&$('#player').classList.contains('open');
+  const want=S.set.viz&&(P.playing||P.buffering)&&!audio.paused&&!document.hidden&&$('#player').classList.contains('open');
   cv.style.display=S.set.viz?'block':'none';
   if(want&&!vizRun){vizRun=true;sizeViz();const id=++vizId;requestAnimationFrame(()=>vizLoop(id))}
   if(!want){vizRun=false;vizPu=0;pcov.style.setProperty('--pu','0');if(S.set.viz&&$('#player').classList.contains('open')){sizeViz();vizLoop(0,true)}}
@@ -1025,13 +1025,11 @@ function vizCheck(){
 function sizeViz(){const r=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==w*r||cv.height!==h*r){cv.width=w*r;cv.height=h*r}vizColors()}
 function spectrum(n){
   const out=SPEC;
-  if(realOK()&&!vizStatic){
+  const vk=(P.id||'')+'|'+(audio===aFx?'fx':audio===aRem?'rem':'loc');if(vk!==vizKey){vizKey=vk;vizZero=0;vizProbe=0} if(realOK()&&!vizStatic){
     const an=FX.n.an;if(!vizData||vizData.length!==an.frequencyBinCount)vizData=new Uint8Array(an.frequencyBinCount);
-    an.getByteFrequencyData(vizData);const L=vizData.length*.7;
+    if(FX.ctx&&FX.ctx.state==='suspended')FX.ctx.resume().catch(()=>{});an.getByteFrequencyData(vizData);let pk=0;for(let i=0;i<vizData.length;i++)if(vizData[i]>pk)pk=vizData[i];if(pk>2){vizZero=0;vizProbe=0}const silent=pk<=2&&!audio.paused&&++vizZero>=30&&++vizProbe%60!==0;if(!silent){const L=vizData.length*.7;
     for(let i=0;i<n;i++){const lo=Math.floor(Math.pow(i/n,1.5)*L),hi=Math.max(lo+1,Math.floor(Math.pow((i+1)/n,1.5)*L));let m=0;for(let j=lo;j<hi;j++)if(vizData[j]>m)m=vizData[j];out[i]=Math.min(1,m/255*1.12)}
-    return true;
-  }
-  const t=performance.now()/1000,k=audio.readyState<3?.25:1;
+    return true;}} const t=performance.now()/1000,k=audio.readyState<3?.25:1;
   for(let i=0;i<n;i++){
     const base=.5+.5*Math.sin(t*(2.1+i*.37)+i*1.7),w=.5+.5*Math.sin(t*1.3+i*.21),beat=Math.pow(.5+.5*Math.sin(t*6.2),3),f=1-i/n;
     const tg=((.12+.5*base*w)*(1-i/n*.5)+beat*.28*f)*k;
