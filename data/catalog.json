@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798084361221,
+ "updatedAt": 1798084476587,
  "categories": [
   {
    "id": "quran",
@@ -38,28 +38,18 @@
    "artist": "الشيخ عزالدين كشة",
    "description": "مؤسسة المثنى للإبداع الرقمي",
    "category": "lessons",
-   "audioUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/pending/1798084216696-szedbd/part-000",
+   "audioUrl": "https://github.com/akowdnet-beep/Ezz-ElDin-Kasha/releases/download/audio-files/1798084216696-szedbd.mp3",
    "coverUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/covers/1798084216696-szedbd.jpg",
    "storagePath": null,
    "coverPath": "data/covers/1798084216696-szedbd.jpg",
    "duration": 3987.216,
    "size": 79785474,
    "mime": "audio/mpeg",
-   "published": false,
+   "published": true,
    "source": "upload",
    "createdAt": 1798084216697,
    "updatedAt": 1798084216697,
-   "processing": true,
-   "pendingPublish": true,
-   "chunkPaths": [
-    "data/pending/1798084216696-szedbd/part-000",
-    "data/pending/1798084216696-szedbd/part-001",
-    "data/pending/1798084216696-szedbd/part-002",
-    "data/pending/1798084216696-szedbd/part-003",
-    "data/pending/1798084216696-szedbd/part-004",
-    "data/pending/1798084216696-szedbd/part-005"
-   ],
-   "manifestPath": "data/pending/1798084216696-szedbd.json"
+   "releaseAssetId": 932188456
   },
   {
    "id": "1798084215801-ooj47m",
@@ -67,28 +57,18 @@
    "artist": "الشيخ عزالدين كشة",
    "description": "مؤسسة المثنى للإبداع الرقمي",
    "category": "lessons",
-   "audioUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/pending/1798084215801-ooj47m/part-000",
+   "audioUrl": "https://github.com/akowdnet-beep/Ezz-ElDin-Kasha/releases/download/audio-files/1798084215801-ooj47m.mp3",
    "coverUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/covers/1798084215801-ooj47m.jpg",
    "storagePath": null,
    "coverPath": "data/covers/1798084215801-ooj47m.jpg",
    "duration": 3987.216,
    "size": 79785474,
    "mime": "audio/mpeg",
-   "published": false,
+   "published": true,
    "source": "upload",
    "createdAt": 1798084215801,
    "updatedAt": 1798084215801,
-   "processing": true,
-   "pendingPublish": true,
-   "chunkPaths": [
-    "data/pending/1798084215801-ooj47m/part-000",
-    "data/pending/1798084215801-ooj47m/part-001",
-    "data/pending/1798084215801-ooj47m/part-002",
-    "data/pending/1798084215801-ooj47m/part-003",
-    "data/pending/1798084215801-ooj47m/part-004",
-    "data/pending/1798084215801-ooj47m/part-005"
-   ],
-   "manifestPath": "data/pending/1798084215801-ooj47m.json"
+   "releaseAssetId": 932188010
   },
   {
    "id": "1797633533602-i43w8l",
