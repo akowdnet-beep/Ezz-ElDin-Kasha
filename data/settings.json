@@ -43,7 +43,7 @@
   "description": "تطبيق الشيخ عزالدين كشة يجمع محاضراته الصوتية في مكان واحد للاستماع",
   "artist": "الشيخ عزالدين كشة",
   "version": "1.0.0",
-  "iconUrl": "https://www.dropbox.com/scl/fi/qrrjsqb7wpax7sbv97z7k/IMG_20261214_015614_770.jpg?rlkey=26zkrmic49rqcg5tujhmtpmqd&st=qdq68vel&dl=0",
+  "iconUrl": "https://ibb.co/67VkNX9r",
   "coverUrl": "",
   "splashUrl": "https://ibb.co/b5c42wCf",
   "splashText": "",
@@ -128,7 +128,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798146438547,
+ "updatedAt": 1798146593864,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  },
