@@ -1182,15 +1182,15 @@ function setupMarquees(root){
     if(!el.dataset.mqHover){el.dataset.mqHover='1';
       el.addEventListener('mouseenter',()=>{if(el._mqAnim)el._mqAnim.pause()});
       el.addEventListener('mouseleave',()=>{if(el._mqAnim)el._mqAnim.play()});}
-    const over=Math.ceil(inner.scrollWidth-el.clientWidth);
-    const on=cfg.enabled&&cfg.apply[mqContext(el)]&&!mqReduced()&&(over>4||cfg.mode.startsWith('continuous'))&&el.clientWidth>0&&inner.animate;
+    const over=Math.ceil(inner.getBoundingClientRect().width-el.clientWidth);
+    const on=cfg.enabled&&cfg.apply[mqContext(el)]&&!mqReduced()&&over>4&&el.clientWidth>0&&inner.animate;
     if(!on){mqStop(el);inner.className='mq-in';return}
     const sig=[over,cfg.direction,cfg.mode,cfg.speed,cfg.pauseStart,cfg.pauseEnd,cfg.effect,cfg.colors.join(','),inner.textContent].join('|');
     if(el.dataset.mqSig===sig&&el._mqAnim)return;
     mqStop(el);el.dataset.mqSig=sig;el.classList.add('mq');
     el.style.setProperty('--mq-c1',cfg.colors[0]);el.style.setProperty('--mq-c2',cfg.colors[1]);
     inner.className='mq-in'+(cfg.effect!=='none'?' mqfx-'+cfg.effect:'');
-    const travel=over/cfg.speed*1000,ps=cfg.pauseStart*1000,pe=cfg.pauseEnd*1000;
+    const travel=Math.max(1200,over/Math.min(cfg.speed,28)*1000),ps=Math.max(1200,cfg.pauseStart*1000),pe=Math.max(1000,cfg.pauseEnd*1000);
     const X=v=>`translateX(${v}px)`;
     let frames,total,iterations=Infinity;
     if(cfg.mode.startsWith('continuous')){inner.style.transform='';const bw=el.clientWidth,tw=inner.getBoundingClientRect().width,base=inner.getBoundingClientRect().left-el.getBoundingClientRect().left,rev=cfg.mode==='continuous-reverse';frames=[{transform:X(rev?bw-base:-tw-base)},{transform:X(rev?-tw-base:bw-base)}];total=(bw+tw)/cfg.speed*1000;iterations=Infinity;}else if(cfg.direction==='bounce'){
