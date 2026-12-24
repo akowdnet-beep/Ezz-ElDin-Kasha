@@ -1,4 +1,13 @@
 {
+ "playerCover": {
+  "shape": "rounded",
+  "effect": "none",
+  "spin": "none",
+  "size": 100,
+  "borderWidth": 0,
+  "borderColor": "#f5b301",
+  "shadow": 50
+ },
  "title": {
   "text": "الشيخ عزالدين كشة",
   "effect": "shine",
