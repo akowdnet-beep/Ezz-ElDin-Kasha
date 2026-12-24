@@ -101,7 +101,7 @@ select{background:var(--surface);border:1px solid var(--line);border-radius:14px
 @keyframes pcFloat{0%,100%{transform:translateY(0) scale(calc(var(--pc-user)*var(--pc-state)))}50%{transform:translateY(-8px) scale(calc(var(--pc-user)*var(--pc-state)))}}
 @keyframes pcGlow{0%,100%{box-shadow:0 10px 28px rgba(0,0,0,.35),0 0 6px var(--pc-bc)}50%{box-shadow:0 14px 38px rgba(0,0,0,.4),0 0 34px var(--pc-bc)}}
 .big.pc-spin-slow>img,.big.pc-spin-slow>.ph{animation:pcSpin 24s linear infinite}.big.pc-spin-fast>img,.big.pc-spin-fast>.ph{animation:pcSpin 6s linear infinite}
-.big.paused>img,.big.paused>.ph{animation-play-state:paused}
+.big.paused,.big.paused>img,.big.paused>.ph{animation-play-state:paused}
 @keyframes pcSpin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.big{animation:none!important}.big>img,.big>.ph{animation:none!important}}
 
@@ -432,7 +432,7 @@ async function flushPlays(){if(!Plays.endpoint||!navigator.onLine)return;
   updateNow();if(S.tab==='online')render();}
 let _counterAt=0;
 /* ===== إعدادات الإدارة الشاملة: data/settings.json — تُقرأ كل دورة تحديث (20 ثانية) ===== */
-const AppCfg={app:{name:'الشيخ عزالدين كشة',description:'',version:'',iconUrl:'',coverUrl:'',splashUrl:'',splashText:'',splashSeconds:0},title:{text:'الشيخ عزالدين كشة',effect:'shine',colors:['#7c5cff','#22d3ee','#f5b301','#ff4d6d'],speed:5,intensity:60},playerCover:{shape:'rounded',effect:'none',spin:'none',size:100,borderWidth:0,borderColor:'#f5b301',shadow:50},marquee:{enabled:true,direction:'ltr',mode:'fade',speed:35,pauseStart:1.2,pauseEnd:1.2,apply:{list:true,player:true,mini:true},effect:'none',colors:['#7c5cff','#22d3ee']},playerCover:{shape:'rounded',effect:'none',spin:'none',size:100,borderWidth:0,borderColor:'#f5b301',shadow:50},title:{text:'الشيخ عزالدين كشة',effect:'shine',speed:5,intensity:70,colors:['#7c5cff','#22d3ee','#f5b301','#ff4d6d']},app:{name:'عزالدين كشة',description:'',artist:'الشيخ عزالدين كشة',version:'1.0.0',iconUrl:'',coverUrl:'',splashUrl:'',splashText:'',splashSeconds:2},
+const AppCfg={marquee:{enabled:true,direction:'ltr',mode:'fade',speed:35,pauseStart:1.2,pauseEnd:1.2,apply:{list:true,player:true,mini:true},effect:'none',colors:['#7c5cff','#22d3ee']},playerCover:{shape:'rounded',effect:'none',spin:'none',size:100,borderWidth:0,borderColor:'#f5b301',shadow:50},title:{text:'الشيخ عزالدين كشة',effect:'shine',speed:5,intensity:70,colors:['#7c5cff','#22d3ee','#f5b301','#ff4d6d']},app:{name:'عزالدين كشة',description:'',artist:'الشيخ عزالدين كشة',version:'1.0.0',iconUrl:'',coverUrl:'',splashUrl:'',splashText:'',splashSeconds:2},
 theme:{mode:'auto',accent:'',accent2:'',bg:'',surface:'',text:''},
 features:{search:true,sort:true,favorites:true,playlists:true,saved:true,download:true,offline:true,featuredFirst:true,showPlays:true,showCategories:true},
 defaults:{sort:'added',category:'all',tab:'online',searchPlaceholder:''},
@@ -515,7 +515,7 @@ async function loadAppSettings(){
  }catch(e){}
 }
 
-async function loadCounterSettings(){return loadAppSettings()}setInterval(()=>{if(!document.hidden&&navigator.onLine)loadAppSettings()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadAppSettings()});
+async function loadCounterSettings(){return loadAppSettings()}
 function recordPlay(t){Plays.local[t.id]=(Plays.local[t.id]||0)+1;
   if(Plays.endpoint||true)Plays.pending.push({id:ridOf(t),eventId:uid()+uid()});
   if(Plays.pending.length>200)Plays.pending=Plays.pending.slice(-200);
@@ -746,7 +746,7 @@ async function offSrc(t){
 }
 
 /* ============ المشغل ============ */
-const P={cur:null,queue:[],base:[],qi:-1,playing:false,err:0,counted:false,intent:false,net:'ok',netMsg:''};
+const P={cur:null,queue:[],base:[],qi:-1,playing:false,buffering:false,err:0,counted:false,intent:false,net:'ok',netMsg:''};
 let lastSave=0;
 const shuffleArr=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const dur=()=>{const d=audio.duration;if(isFinite(d)&&d>0)return d;const t=getT(P.cur);return t&&t.duration||0};
@@ -849,14 +849,14 @@ function drawStat(){
 }
 [aLoc,aRem,aFx].forEach(el=>{const on=(ev,fn)=>el.addEventListener(ev,e=>{if(el===audio)fn(e)});
 on('loadstart',()=>{const t=getT(P.cur);if(t&&t.remote)setNet('loading')});
-on('waiting',()=>{const t=getT(P.cur);if(t&&t.remote)setNet(navigator.onLine?'loading':'error',navigator.onLine?'':'انقطع الاتصال بالإنترنت')});
-on('stalled',()=>{const t=getT(P.cur);if(t&&t.remote&&!navigator.onLine)setNet('error','انقطع الاتصال بالإنترنت')});
+on('waiting',()=>{P.buffering=true;updateNow();const t=getT(P.cur);if(t&&t.remote)setNet(navigator.onLine?'loading':'error',navigator.onLine?'':'انقطع الاتصال بالإنترنت')});
+on('stalled',()=>{if(audio.readyState<3){P.buffering=true;updateNow()}const t=getT(P.cur);if(t&&t.remote&&!navigator.onLine)setNet('error','انقطع الاتصال بالإنترنت')});
 on('canplay',()=>{if(P.net!=='ok')setNet('ok');updateNow()});
-on('play',()=>{P.playing=true;wakeFX();const t=getT(P.cur);if(t)t.lastPlayed=Date.now();updateNow();vizCheck();progStart()});
-on('pause',()=>{P.playing=false;updateNow();saveLast()});
-on('ended',()=>{if(sleep.eot){sleepClear();pause();return}step(1,true)});
+on('play',()=>{P.playing=true;P.buffering=audio.readyState<3;wakeFX();const t=getT(P.cur);if(t)t.lastPlayed=Date.now();updateNow();vizCheck();progStart()});
+on('pause',()=>{P.playing=false;P.buffering=false;updateNow();saveLast()});
+on('ended',()=>{P.buffering=false;if(sleep.eot){sleepClear();pause();return}step(1,true)});
 on('error',()=>{if(audio.getAttribute('src'))onError()});
-on('playing',()=>{P.err=0;setNet('ok');const t=getT(P.cur);if(t&&t.bad){t.bad=false}
+on('playing',()=>{P.buffering=false;P.err=0;updateNow();setNet('ok');const t=getT(P.cur);if(t&&t.bad){t.bad=false}
   if(t&&t.remote&&t.fxFailed&&audio===aRem){const h=hostOf(t.url);if(h&&!NC.has(h)){NC.add(h);lsSet('sada.nocors',[...NC])}}});
 on('loadedmetadata',()=>{const t=getT(P.cur);if(t&&isFinite(audio.duration)&&audio.duration>0)t.duration=audio.duration;tick()});
 on('seeked',()=>msPos());
@@ -1251,10 +1251,11 @@ function updateNow(){
   $('#miniPlay').innerHTML=pi;$('#bPlay').innerHTML=pi;
   $('#bRep').innerHTML=ico(S.set.repeat==='one'?'repeat1':'repeat');$('#bRep').classList.toggle('on',S.set.repeat!=='off');
   $('#bShuf').classList.toggle('on',S.set.shuffle);
-  $('#pCover').classList.toggle('paused',!P.playing);
+  $('#pCover').classList.toggle('paused',!P.playing||P.buffering||audio.ended);
   if(t){
-    $('#miniCv').innerHTML=coverHTML(t)+'<i class="eqb"><b></b><b></b><b></b></i>';setMarqueeTitle($('#miniT'),t.title);$('#miniS').textContent=(t.artist||'فنان غير معروف')+' • '+listensLabel(t);
-    $('#pCover').innerHTML=coverHTML(t);setMarqueeTitle($('#pT'),t.title);$('#pS').textContent=(t.artist||'فنان غير معروف')+(t.album?' • '+t.album:'')+' • '+listensLabel(t);
+    const _ck=t.id+'|'+(t.cover||'')+'|'+((window.AppCfg&&AppCfg.app.coverUrl)||'');
+    if(updateNow._ck!==_ck){updateNow._ck=_ck;$('#miniCv').innerHTML=coverHTML(t)+'<i class="eqb"><b></b><b></b><b></b></i>';$('#pCover').innerHTML=coverHTML(t)}
+    setMarqueeTitle($('#miniT'),t.title);$('#miniS').textContent=(t.artist||'فنان غير معروف')+' • '+listensLabel(t);setMarqueeTitle($('#pT'),t.title);$('#pS').textContent=(t.artist||'فنان غير معروف')+(t.album?' • '+t.album:'')+' • '+listensLabel(t);
     $('#pFav').innerHTML=ico(Lib.fav.has(t.id)?'heartf':'heart');
     const o=Off.map.get(t.id),bs=$('#bSave'),bd=$('#bDl'),dp=$('#dlProg');
     if(bs){bs.className='dlbtn'+(o&&o.state==='saved'?' saved':'');bs.disabled=!!(o&&o.state==='saving');
