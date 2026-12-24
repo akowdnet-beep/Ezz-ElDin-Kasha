@@ -110,7 +110,7 @@ select{background:var(--surface);border:1px solid var(--line);border-radius:14px
 
 .big img{width:100%;height:100%;object-fit:cover}
 .big .ph .ic{width:30%;height:30%}
-#viz{width:100%;height:clamp(26px,5.5dvh,56px);display:block;cursor:pointer;flex:none}
+#viz{width:100%;height:64px;min-height:64px;display:block;cursor:pointer;flex:none}
 .ptitle{display:flex;align-items:center;gap:8px}
 .ptitle .meta .t{font-size:20px;font-weight:700}
 .ptitle .meta .s{font-size:14px}
@@ -409,9 +409,9 @@ const aLoc=$('#audio'),aRem=$('#audioR'),aFx=$('#audioF');let audio=aLoc;
   el.autoplay=false;
 });
 
-const DEF={theme:'dark',viz:true,volume:1,repeat:'off',shuffle:false,sort:'added',eqOn:true,preset:'flat',gains:[0,0,0,0,0],bass:0,virt:0,vizStyle:'bars',live:true};
+const DEF={theme:'dark',viz:true,volume:1,repeat:'off',shuffle:false,sort:'added',eqOn:true,preset:'flat',gains:[0,0,0,0,0],bass:0,virt:0,vizStyle:'wave',live:true};
 const S={set:Object.assign({},DEF,lsGet('sada.set',{})),q:'',tab:'online',detail:null,limit:300,items:[]};
-const saveSet=()=>lsSet('sada.set',S.set);
+const saveSet=()=>lsSet('sada.set',S.set);if(!S.set.vizWaveV2){S.set.vizStyle='wave';S.set.vizWaveV2=1;saveSet()}
 const Lib={fav:new Set(lsGet('sada.fav',[])),pls:lsGet('sada.pls',[])};
 const saveFav=()=>lsSet('sada.fav',[...Lib.fav]);
 const savePls=()=>lsSet('sada.pls',Lib.pls);
@@ -1010,22 +1010,22 @@ function fadeOut(){
 
 /* ============ المرئيات ============ */
 const cv=$('#viz'),cx=cv.getContext('2d'),pcov=$('#pCover');
-let vizRun=false,vizId=0,vizData=null,vizPu=0,vizCol={a:'#7c5cff',b:'#22d3ee'};
+let vizRun=false,vizStatic=false,vizId=0,vizData=null,vizPu=0,vizCol={a:'#7c5cff',b:'#22d3ee'};
 const SPEC=new Float32Array(64);
 const VSTY=[['bars','أعمدة'],['wave','موجة'],['mirror','متناظر'],['dots','نقاط']];
 /* طيف حقيقي عند إمكان تمرير الصوت في المحلل (ملفات الجهاز أو مصادر تسمح بـ CORS)، وإلا طيف تقديري متحرك حتى يظهر التأثير لكل صوت */
 const realOK=()=>!!(FX.ok&&(audio===aLoc||(audio===aFx&&aFx._src)));
 function vizColors(){const cs=getComputedStyle(document.documentElement);vizCol.a=cs.getPropertyValue('--accent').trim()||'#7c5cff';vizCol.b=cs.getPropertyValue('--accent2').trim()||'#22d3ee'}
 function vizCheck(){
-  const want=S.set.viz&&P.playing&&!document.hidden&&$('#player').classList.contains('open');
+  const want=S.set.viz&&P.playing&&!P.buffering&&!audio.paused&&!document.hidden&&$('#player').classList.contains('open');
   cv.style.display=S.set.viz?'block':'none';
   if(want&&!vizRun){vizRun=true;sizeViz();const id=++vizId;requestAnimationFrame(()=>vizLoop(id))}
-  if(!want){vizRun=false;vizPu=0;pcov.style.setProperty('--pu','0')}
+  if(!want){vizRun=false;vizPu=0;pcov.style.setProperty('--pu','0');if(S.set.viz&&$('#player').classList.contains('open')){sizeViz();vizLoop(0,true)}}
 }
 function sizeViz(){const r=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==w*r||cv.height!==h*r){cv.width=w*r;cv.height=h*r}vizColors()}
 function spectrum(n){
   const out=SPEC;
-  if(realOK()){
+  if(realOK()&&!vizStatic){
     const an=FX.n.an;if(!vizData||vizData.length!==an.frequencyBinCount)vizData=new Uint8Array(an.frequencyBinCount);
     an.getByteFrequencyData(vizData);const L=vizData.length*.7;
     for(let i=0;i<n;i++){const lo=Math.floor(Math.pow(i/n,1.5)*L),hi=Math.max(lo+1,Math.floor(Math.pow((i+1)/n,1.5)*L));let m=0;for(let j=lo;j<hi;j++)if(vizData[j]>m)m=vizData[j];out[i]=Math.min(1,m/255*1.12)}
@@ -1039,10 +1039,10 @@ function spectrum(n){
   }
   return false;
 }
-function vizLoop(id){
-  if(!vizRun||id!==vizId)return;
-  const st=S.set.vizStyle||'bars',N=st==='wave'?48:32,W=cv.width,H=cv.height,r=window.devicePixelRatio||1;
-  spectrum(N);cx.clearRect(0,0,W,H);
+function vizLoop(id,once){
+  vizStatic=!!once;if(!once&&(!vizRun||id!==vizId))return;
+  const st=S.set.vizStyle||'wave',N=st==='wave'?48:32,W=cv.width,H=cv.height,r=window.devicePixelRatio||1;
+  if(once){for(let k=0;k<14;k++)spectrum(N)}else spectrum(N);cx.clearRect(0,0,W,H);
   const g=cx.createLinearGradient(0,0,W,0);g.addColorStop(0,vizCol.b);g.addColorStop(1,vizCol.a);cx.fillStyle=g;cx.strokeStyle=g;
   const px=i=>W-(i+.5)*W/N,bw=W/N;
   if(st==='wave'){
@@ -1059,9 +1059,9 @@ function vizLoop(id){
   }
   const bass=(SPEC[0]+SPEC[1]+SPEC[2])/3;vizPu+=(bass-vizPu)*.3;
   pcov.style.setProperty('--pu',(vizPu*vizPu*1.2).toFixed(3));
-  requestAnimationFrame(()=>vizLoop(id));
+  if(!once)requestAnimationFrame(()=>vizLoop(id));
 }
-cv.addEventListener('click',()=>{const i=VSTY.findIndex(x=>x[0]===(S.set.vizStyle||'bars'));const n=VSTY[(i+1)%VSTY.length];S.set.vizStyle=n[0];saveSet();toast('شكل المرئيات: '+n[1])});
+cv.addEventListener('click',()=>{const i=VSTY.findIndex(x=>x[0]===(S.set.vizStyle||'wave'));const n=VSTY[(i+1)%VSTY.length];S.set.vizStyle=n[0];saveSet();vizCheck();toast('شكل المرئيات: '+n[1])});
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden)saveLast();
   else{
@@ -1360,7 +1360,7 @@ function openSettings(){
     <label class="opt"><span>الوضع الليلي</span><span class="sw"><input type="checkbox" data-k="theme" ${s.theme==='dark'?'checked':''}><i></i></span></label>
     <label class="opt"><span>المرئيات المتحركة أثناء التشغيل</span><span class="sw"><input type="checkbox" data-k="viz" ${s.viz?'checked':''}><i></i></span></label>
     <div class="vhint">شكل المرئيات (ويمكنك لمس الرسم في شاشة التشغيل لتبديله)</div>
-    <div class="chips">${VSTY.map(([k,n])=>`<button class="chip${(s.vizStyle||'bars')===k?' on':''}" data-vs="${k}">${n}</button>`).join('')}</div>
+    <div class="chips">${VSTY.map(([k,n])=>`<button class="chip${(s.vizStyle||'wave')===k?' on':''}" data-vs="${k}">${n}</button>`).join('')}</div>
     <label class="opt"><span>التحديث التلقائي للمحتوى المنشور<br><small style="color:var(--muted)">يظهر ما يُنشر من الإدارة فورًا دون الخروج من التطبيق</small></span><span class="sw"><input type="checkbox" data-k="live" ${s.live!==false?'checked':''}><i></i></span></label>
     <div class="note"><b>${esc(AppCfg.app.name||'')}</b>${AppCfg.app.version?' • إصدار '+esc(AppCfg.app.version):''}<br>${esc(AppCfg.app.description||'')}</div>
     <div class="menu">
@@ -1373,7 +1373,7 @@ function openSettings(){
     b.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;
       if(k==='theme'){s.theme=e.target.checked?'dark':'light';applyTheme()}else{s[k]=e.target.checked;if(k==='viz')vizCheck()}
       saveSet()});
-    b.addEventListener('click',e=>{const vs=e.target.closest('[data-vs]');if(vs){s.vizStyle=vs.dataset.vs;saveSet();b.querySelectorAll('[data-vs]').forEach(c=>c.classList.toggle('on',c===vs));return}
+    b.addEventListener('click',e=>{const vs=e.target.closest('[data-vs]');if(vs){s.vizStyle=vs.dataset.vs;saveSet();vizCheck();b.querySelectorAll('[data-vs]').forEach(c=>c.classList.toggle('on',c===vs));return}
       const x=e.target.closest('[data-x]');if(!x)return;hideLayer(sheet);
       if(x.dataset.x==='remote'){NC.clear();lsSet('sada.nocors',[]);remoteOK()?loadRemote(true):toast('رابط الكتالوج غير مضبوط')}
       else if(x.dataset.x==='notif'){if('Notification'in window)Notification.requestPermission().then(p=>toast(p==='granted'?'تم تفعيل الإشعارات':'لم تُفعَّل الإشعارات'));else toast('الإشعارات غير مدعومة هنا')}
