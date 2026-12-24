@@ -19,7 +19,7 @@
  },
  "playerCover": {
   "shape": "rounded",
-  "effect": "pulse",
+  "effect": "none",
   "spin": "none",
   "size": 100,
   "borderWidth": 0,
@@ -29,8 +29,8 @@
  "title": {
   "text": "الشيخ عزالدين كشة",
   "effect": "shine",
-  "speed": 2,
-  "intensity": 25,
+  "speed": 5,
+  "intensity": 70,
   "colors": [
    "#7c5cff",
    "#22d3ee",
@@ -73,7 +73,7 @@
   "sort": "added",
   "category": "all",
   "tab": "online",
-  "searchPlaceholder": "ابحث بعنوان المحاضرة أو القارئ"
+  "searchPlaceholder": "ابحث بعنوان المحاضرة أو الشيخ"
  },
  "notifications": {
   "enabled": true,
@@ -126,7 +126,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798100027335,
+ "updatedAt": 1798105278165,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  }
