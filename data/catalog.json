@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798091996026,
+ "updatedAt": 1798092008195,
  "categories": [
   {
    "id": "quran",
@@ -15,12 +15,12 @@
    "name": "نصائح الفجر"
   },
   {
-   "id": "lessons",
-   "name": "الدروس"
-  },
-  {
    "id": "cat-1797228008456",
    "name": "سلسلة المشكاة"
+  },
+  {
+   "id": "lessons",
+   "name": "الدروس"
   },
   {
    "id": "audiobooks",
