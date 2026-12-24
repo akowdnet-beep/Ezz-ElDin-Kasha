@@ -1433,7 +1433,7 @@ async function loadRemote(manual){
       if(_nt.enabled!==false&&'Notification'in window&&Notification.permission==='granted'){try{new Notification(_nt.title||'محاضرة جديدة',{body:fresh.length===1?fresh[0].title:(_nt.body||_msg),icon:okUrl(AppCfg.app.iconUrl)?AppCfg.app.iconUrl:undefined})}catch(e){}}
     }
     Remote.time=Date.now();Remote.state='ok';Remote.err='';loadCounterSettings();
-    try{const js=JSON.stringify({time:Remote.time,rows,categories:CATS.map(([id,name])=>({id,name}))});if(js.length<4000000)localStorage.setItem('sada.remote',js)}catch(e){}
+    try{const js=JSON.stringify({time:Remote.time,rows,categories:CATS.map(([id,name,coverUrl,coverMode])=>({id,name,...(coverUrl?{coverUrl,coverMode:coverMode==='all'?'all':'missing'}:{})}))});if(js.length<4000000)localStorage.setItem('sada.remote',js)}catch(e){}
     if(manual&&!auto)toast('تم تحديث المحتوى المنشور ('+Remote.list.length+')');
   }catch(e){
     if(!auto){Remote.err=friendly(e);Remote.state=Remote.list.length?'stale':'error';if(manual)toast(Remote.err)}
