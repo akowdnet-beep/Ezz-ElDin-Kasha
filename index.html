@@ -111,7 +111,7 @@ select{background:var(--surface);border:1px solid var(--line);border-radius:14px
 .big img{width:100%;height:100%;object-fit:cover}
 .big .ph .ic{width:30%;height:30%}
 #viz{width:100%;height:64px;min-height:64px;display:block;cursor:pointer;flex:none}
-.ptitle{display:flex;align-items:center;gap:8px}
+.ptitle{position:relative;display:flex;align-items:center;gap:8px}#pFav{transform:translateY(-8px)}#pFav:active{transform:translateY(-8px) scale(.92)}#pCount{position:absolute;left:0;bottom:-3px;font-size:13px;color:var(--muted);white-space:nowrap}
 .ptitle .meta .t{font-size:20px;font-weight:700}
 .ptitle .meta .s{font-size:14px}
 .pstat{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 12px;border-radius:12px;background:var(--surface2);font-size:13px}
@@ -332,7 +332,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
   <div class="big" id="pCover"></div>
   <canvas id="viz"></canvas>
   <div class="ptitle">
-    <div class="meta"><div class="t" id="pT"></div><div class="s" id="pS"></div></div>
+    <div class="meta"><div class="t" id="pT"></div><div class="s" id="pS"></div><div id="pCount"></div></div>
     <button class="ib" id="pFav" aria-label="المفضلة"></button>
   </div>
   <div class="pstat hide" id="pStat"><span id="pStatT"></span><button class="btn sm ghost hide" id="pRetry">إعادة المحاولة</button></div>
@@ -1256,7 +1256,7 @@ function updateNow(){
   if(t){
     const _ck=t.id+'|'+(t.cover||'')+'|'+((window.AppCfg&&AppCfg.app.coverUrl)||'');
     if(updateNow._ck!==_ck){updateNow._ck=_ck;$('#miniCv').innerHTML=coverHTML(t)+'<i class="eqb"><b></b><b></b><b></b></i>';$('#pCover').innerHTML=coverHTML(t)}
-    setMarqueeTitle($('#miniT'),t.title);$('#miniS').textContent=(t.artist||'فنان غير معروف')+' • '+listensLabel(t);setMarqueeTitle($('#pT'),t.title);$('#pS').textContent=(t.artist||'فنان غير معروف')+(t.album?' • '+t.album:'')+' • '+listensLabel(t);
+    setMarqueeTitle($('#miniT'),t.title);$('#miniS').textContent=(t.artist||'فنان غير معروف')+' • '+listensLabel(t);setMarqueeTitle($('#pT'),t.title);$('#pS').textContent=(t.artist||'فنان غير معروف')+(t.album?' • '+t.album:'');$('#pCount').textContent=listensLabel(t);
     $('#pFav').innerHTML=ico(Lib.fav.has(t.id)?'heartf':'heart');
     const o=Off.map.get(t.id),bs=$('#bSave'),bd=$('#bDl'),dp=$('#dlProg');
     if(bs){bs.className='dlbtn'+(o&&o.state==='saved'?' saved':'');bs.disabled=!!(o&&o.state==='saving');
