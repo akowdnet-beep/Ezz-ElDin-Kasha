@@ -4,8 +4,8 @@
   "direction": "ltr",
   "mode": "fade",
   "speed": 35,
-  "pauseStart": 1.2,
-  "pauseEnd": 1.2,
+  "pauseStart": 1,
+  "pauseEnd": 1,
   "apply": {
    "list": true,
    "player": true,
@@ -18,9 +18,9 @@
   ]
  },
  "playerCover": {
-  "shape": "rounded",
+  "shape": "circle",
   "effect": "none",
-  "spin": "none",
+  "spin": "slow",
   "size": 100,
   "borderWidth": 0,
   "borderColor": "#f5b301",
@@ -29,8 +29,8 @@
  "title": {
   "text": "الشيخ عزالدين كشة",
   "effect": "shine",
-  "speed": 5,
-  "intensity": 70,
+  "speed": 3,
+  "intensity": 45,
   "colors": [
    "#7c5cff",
    "#22d3ee",
@@ -40,7 +40,7 @@
  },
  "app": {
   "name": "عزالدين كشة",
-  "description": "محاضرات وخطب ودروس الشيخ عزالدين كشة صوتًا، مع حفظ للاستماع دون إنترنت",
+  "description": "محاضرات وخطب ودروس الشيخ عزالدين كشة",
   "artist": "الشيخ عزالدين كشة",
   "version": "1.0.0",
   "iconUrl": "",
@@ -85,7 +85,7 @@
   "email": "akowdnet@gmail.com",
   "phone": "",
   "whatsapp": "",
-  "website": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/",
+  "website": "",
   "facebook": "",
   "youtube": "",
   "tiktok": "",
@@ -126,7 +126,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 0,
+ "updatedAt": 1798097981518,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  }
