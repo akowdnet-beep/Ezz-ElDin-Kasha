@@ -576,7 +576,7 @@ function drawPane(){
   else if(St.tab==='list'){
     p.innerHTML=`<div class="stats" id="stats"></div>
     <div class="tools"><input id="q" type="search" placeholder="ابحث بالعنوان أو القارئ أو الوصف" value="${esc(St.q)}">
-    <select id="fs" aria-label="الترتيب">${[['new','الأحدث'],['old','الأقدم'],['name','الاسم'],['size','الحجم'],['dur','المدة']].map(([k,n])=>`<option value="${k}"${St.sort===k?' selected':''}>${n}</option>`).join('')}</select></div>
+    <select id="fs" aria-label="الترتيب">${[['new','الأحدث'],['old','الأقدم'],['name','الاسم'],['size','الحجم'],['dur','المدة'],['plays','الأكثر استماعًا']].map(([k,n])=>`<option value="${k}"${St.sort===k?' selected':''}>${n}</option>`).join('')}</select></div>
     <div class="chips" id="chips"></div><div class="seg" id="seg"></div>
     <div class="acts hide" id="batch" style="justify-content:flex-start"></div><div id="list"></div>`;drawList()}
   else if(St.tab==='up')drawUp();
@@ -587,10 +587,22 @@ function drawPane(){
 function visible(){
   const q=St.q.trim().toLowerCase();
   const a=St.items.filter(i=>(St.cat==='all'||i.category===St.cat)&&(St.vis==='all'||(St.vis==='pub'&&i.published)||(St.vis==='hid'&&!i.published)||(St.vis==='feat'&&i.featured))&&(!q||[i.title,i.artist,i.description].some(x=>x&&String(x).toLowerCase().includes(q))));
-  const f={new:(x,y)=>(y.createdAt||0)-(x.createdAt||0),old:(x,y)=>(x.createdAt||0)-(y.createdAt||0),name:(x,y)=>String(x.title).localeCompare(String(y.title),'ar'),size:(x,y)=>(y.size||0)-(x.size||0),dur:(x,y)=>(y.duration||0)-(x.duration||0)}[St.sort]||0;
+  const f={new:(x,y)=>(y.createdAt||0)-(x.createdAt||0),old:(x,y)=>(x.createdAt||0)-(y.createdAt||0),name:(x,y)=>String(x.title).localeCompare(String(y.title),'ar'),size:(x,y)=>(y.size||0)-(x.size||0),dur:(x,y)=>(y.duration||0)-(x.duration||0),plays:(x,y)=>listenCount(y)-listenCount(x)}[St.sort]||0;
   return f?a.sort(f):a;
 }
-const rowMeta=i=>`${esc(i.artist||'—')} • ${esc(catLabel(i.category))} • ${fmtSize(i.size)}${i.duration?' • '+fmt(i.duration):''}${i.source==='link'?' • رابط':''}`;
+const SharedPlays={counts:{},endpoint:''};
+const listenCount=i=>{const sh=SharedPlays.counts[i.id];return sh!=null?Math.max(sh,+i.plays||+i.listenCount||0):(+i.plays||+i.listenCount||0)};
+async function loadSharedPlays(){try{
+  const t=await gh(`${repoBase()}/contents/${P('settings.json')}?ref=${encodeURIComponent(St.cfg.branch)}`,{accept:'application/vnd.github.raw+json',text:true});
+  const j=JSON.parse(t)||{},ep=(j.counter&&j.counter.endpoint)||j.playsEndpoint||'';
+  const el=document.getElementById('counterEndpoint');if(el&&ep)el.value=ep;
+  if(!okUrl(ep))return;SharedPlays.endpoint=ep;
+  const r=await fetch(ep,{cache:'no-store'});if(!r.ok)return;
+  const d=await r.json(),c=d&&(d.counts||d.items||d);
+  if(c&&typeof c==='object')for(const k in c){const v=typeof c[k]==='number'?c[k]:(c[k]&&+c[k].count);if(isFinite(v))SharedPlays.counts[k]=v}
+  refreshView();
+}catch(e){}}
+const rowMeta=i=>`${esc(i.artist||'—')} • ${esc(catLabel(i.category))} • ${fmtSize(i.size)}${i.duration?' • '+fmt(i.duration):''}${i.source==='link'?' • رابط':''} • 🎧 ${new Intl.NumberFormat('ar-EG').format(listenCount(i))} استماع`;
 /* ---------- الرئيسية ---------- */
 function drawHome(){
   const p=$('#pane');if(!p||St.tab!=='home')return;
@@ -599,8 +611,10 @@ function drawHome(){
   const all=St.items,pub=all.filter(i=>i.published).length,feat=all.filter(i=>i.featured).length,sz=all.reduce((a,i)=>a+(i.size||0),0);
   const per=CATS.map(([k,n])=>[n,all.filter(i=>i.category===k).length]),mx=Math.max(1,...per.map(x=>x[1]));
   const latest=all.slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).slice(0,5),log=acts().slice(0,8);
-  p.innerHTML=`<div class="stats"><div class="stat"><b>${all.length}</b><span>إجمالي الملفات</span></div><div class="stat"><b>${pub}</b><span>منشور</span></div><div class="stat"><b>${all.length-pub}</b><span>مخفي</span></div><div class="stat"><b>${feat}</b><span>مميز</span></div><div class="stat"><b>${fmtSize(sz)}</b><span>الحجم</span></div></div>
+  p.innerHTML=`<div class="stats"><div class="stat"><b>${all.length}</b><span>إجمالي الملفات</span></div><div class="stat"><b>${pub}</b><span>منشور</span></div><div class="stat"><b>${all.length-pub}</b><span>مخفي</span></div><div class="stat"><b>${feat}</b><span>مميز</span></div><div class="stat"><b>${fmtSize(sz)}</b><span>الحجم</span></div><div class="stat"><b>${new Intl.NumberFormat('ar-EG').format(all.reduce((a,i)=>a+listenCount(i),0))}</b><span>🎧 إجمالي الاستماع</span></div></div>
   <div class="card hide" id="pubcard"></div>
+  <div class="sec"><h3>الأكثر استماعًا</h3></div>
+  <div class="card" style="padding:4px 8px">${all.slice().sort((a,b)=>listenCount(b)-listenCount(a)).slice(0,5).map(i=>`<div class="row" data-id="${esc(i.id)}"><div class="cv">${cover(i)}</div><div class="meta" data-a="edit"><div class="t">${esc(i.title)}</div><div class="s">${rowMeta(i)}</div></div><span class="badge ok">🎧 ${new Intl.NumberFormat('ar-EG').format(listenCount(i))}</span></div>`).join('')||'<div class="empty" style="padding:20px">لا توجد ملفات بعد.</div>'}</div>
   <div class="qa"><button data-go="up">${ico('upload')}<span>رفع ملفات</span></button><button data-go="ln">${ico('link')}<span>إضافة برابط</span></button><button data-a="reload">${ico('refresh')}<span>تحديث</span></button></div>
   <div class="sec"><h3>التصنيفات</h3><button data-go="list">عرض الكل</button></div>
   <div class="card">${per.map(([n,c])=>`<div class="cbar"><span>${esc(n)}</span><span class="tr"><i style="width:${Math.round(c/mx*100)}%"></i></span><b>${c}</b></div>`).join('')}</div>
@@ -891,7 +905,7 @@ function applyTheme(){const t=TH();if(t==='auto')document.documentElement.remove
 async function loadAdsSettings(){
   try{
     const t=await gh(`${repoBase()}/contents/${P('settings.json')}?ref=${encodeURIComponent(St.cfg.branch)}`,{accept:'application/vnd.github.raw+json',text:true});
-    const a=(JSON.parse(t)||{}).ads||{};
+    window._settingsCache=JSON.parse(t)||{};const a=window._settingsCache.ads||{};loadSharedPlays();
     const set=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v};
     const chk=(id,v)=>{const el=document.getElementById(id);if(el)el.checked=v!==false};
     chk('adEnabled',a.enabled);chk('adBannerOn',a.bannerEnabled);chk('adInterOn',a.interstitialEnabled);
@@ -911,11 +925,25 @@ async function saveAdsSettings(){
   try{
     let sha;try{sha=(await gh(`${repoBase()}/contents/${P('settings.json')}?ref=${encodeURIComponent(St.cfg.branch)}`)).sha}catch(e){if(e.status!==404)throw e}
     const body={message:'Update AdMob ads settings',branch:St.cfg.branch,
-      content:btoa(unescape(encodeURIComponent(JSON.stringify({ads,updatedAt:Date.now()},null,1))))};
+      content:btoa(unescape(encodeURIComponent(JSON.stringify(Object.assign({},window._settingsCache||{},{ads,updatedAt:Date.now()}),null,1))))};
     if(sha)body.sha=sha;
     await gh(`${repoBase()}/contents/${P('settings.json')}`,{method:'PUT',body});
     msg.textContent='✓ حُفظت الإعدادات. تظهر في التطبيق بعد نشر Pages (دقيقة تقريبًا) وعند إعادة فتحه.';
     toast('تم حفظ إعدادات الإعلانات');
+  }catch(e){msg.textContent='تعذر الحفظ: '+friendly(e)}
+}
+async function saveCounterSettings(){
+  const ep=document.getElementById('counterEndpoint').value.trim(),msg=document.getElementById('counterMsg');
+  if(ep&&!okUrl(ep)){toast('رابط العدّاد يجب أن يبدأ بـ https://');return}
+  msg.textContent='جارٍ الحفظ والنشر…';
+  try{
+    let cur={};try{cur=JSON.parse(await gh(`${repoBase()}/contents/${P('settings.json')}?ref=${encodeURIComponent(St.cfg.branch)}`,{accept:'application/vnd.github.raw+json',text:true}))||{}}catch(e){if(e.status!==404)throw e}
+    cur.counter={endpoint:ep};cur.updatedAt=Date.now();window._settingsCache=cur;
+    let sha;try{sha=(await gh(`${repoBase()}/contents/${P('settings.json')}?ref=${encodeURIComponent(St.cfg.branch)}`)).sha}catch(e){if(e.status!==404)throw e}
+    const body={message:'Update listen counter endpoint',branch:St.cfg.branch,content:btoa(unescape(encodeURIComponent(JSON.stringify(cur,null,1))))};
+    if(sha)body.sha=sha;
+    await gh(`${repoBase()}/contents/${P('settings.json')}`,{method:'PUT',body});
+    msg.textContent='✓ حُفظ. يقرؤه التطبيق عند فتحه وبعد نشر Pages.';toast('تم حفظ رابط العدّاد');loadSharedPlays();
   }catch(e){msg.textContent='تعذر الحفظ: '+friendly(e)}
 }
 function drawSetup(){
@@ -937,6 +965,11 @@ function drawSetup(){
   <label class="field"><span>لا بيني قبل مرور (ثوانٍ من فتح التطبيق)</span><input id="adFirstDelay" type="number" min="0" max="600" value="60"></label>
   <div class="acts" style="justify-content:flex-start"><button class="btn sm" data-a="saveads">حفظ إعدادات الإعلانات ونشرها</button></div>
   <div class="note" id="adMsg"></div></div>
+  <div class="card"><h3>🎧 عدد الاستماع</h3>
+  <div class="note">يظهر عدد الاستماع بجانب كل محاضرة في التطبيق وهنا، ويزيد مرة واحدة بعد سماع 10 ثوانٍ من تشغيل حقيقي (لا عند الاستئناف أو الضغط على الجارية). بدون نقطة عدّاد يكون العدد محليًا على جهاز كل مستخدم. لعدد مشترك بين الجميع ضع رابط نقطة عدّاد عامة مجانية (مثل Cloudflare Worker): GET يعيد {counts:{id:n}} وPOST {id,eventId} يزيد ويعيد {id,count} مع تجاهل eventId المكرر. لا تضع أي توكن هنا.</div>
+  <label class="field"><span>رابط نقطة العدّاد (اختياري)</span><input id="counterEndpoint" dir="ltr" placeholder="https://…workers.dev/plays"></label>
+  <div class="acts" style="justify-content:flex-start"><button class="btn sm" data-a="savecounter">حفظ رابط العدّاد ونشره</button></div>
+  <div class="note" id="counterMsg"></div></div>
   <div class="card"><h3>الاتصال الحالي</h3>
   <div class="note">المستودع: <code>${esc(c.owner+'/'+c.repo)}</code><br>الفرع: <code>${esc(c.branch)}</code> • المجلد: <code>${esc(c.dir)}</code><br>رابط الموقع: <code>${esc(c.site)}</code><br>رابط الكتالوج (الذي يقرؤه التطبيق):</div>
   <pre>${esc(url)}</pre>
@@ -1118,6 +1151,7 @@ root.addEventListener('click',async e=>{
   else if(act==='upload')uploadAll();
   else if(act==='lnsave')saveLink();
   else if(act==='saveads')saveAdsSettings();
+  else if(act==='savecounter')saveCounterSettings();
   else if(act==='cpurl')copy(catalogUrl());
   else if(act==='cpsnip')copy(SNIP.replace('__URL__',catalogUrl()));
   else if(act==='ping'){ping();toast('أُرسل إشعار للتطبيق ليحدّث نفسه')}
