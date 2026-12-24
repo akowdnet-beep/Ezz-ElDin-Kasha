@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798086375886,
+ "updatedAt": 1798086391104,
  "categories": [
   {
    "id": "quran",
@@ -45,10 +45,10 @@
    "duration": 3987.216,
    "size": 79785474,
    "mime": "audio/mpeg",
-   "published": false,
+   "published": true,
    "source": "upload",
    "createdAt": 1798084216697,
-   "updatedAt": 1798086373144,
+   "updatedAt": 1798086388580,
    "releaseAssetId": 932188456,
    "featured": false
   },
