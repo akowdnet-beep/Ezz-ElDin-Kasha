@@ -46,15 +46,15 @@
   document.head.appendChild(style);
   var bell = document.createElement('button');
   bell.type = 'button';
-  bell.className = 'hbtn kasha-bell';
+  bell.className = 'ib kasha-bell';
   bell.id = 'kashaBell';
   bell.title = 'الإشعارات';
   bell.setAttribute('aria-label', 'رسائل الإدارة والتحديثات');
   bell.innerHTML = '🔔';
   bell.addEventListener('click', openPanel);
   function placeBell() {
-    var box = document.querySelector('.hdr .hbtns');
-    if (box && bell.parentNode !== box) box.insertBefore(bell, box.firstChild);
+    var box = document.querySelector('.hdr');
+    if (box && bell.parentNode !== box) box.insertBefore(bell, document.getElementById('btnTheme'));
   }
   function unreadCount() {
     return items.filter(function (n) { return !read.has(String(n.id)); }).length;
@@ -169,4 +169,25 @@
   setInterval(load, 60000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
   window.KashaNotifications = { open: openPanel, refresh: load };
+})();
+
+/* Place the bell in Kasha's top header, beside theme/settings. */
+(function () {
+  var s = document.createElement('style');
+  s.textContent = '.k-noti-sheet{background:var(--surface,#fff);color:var(--text,#111)}' +
+    '.k-noti-item{background:var(--surface,#fff);border-color:var(--line,#e3e8e5)}' +
+    '.k-noti-item.unread{background:var(--surface2,#eef7f2);border-color:var(--accent,#0a7d4f)}' +
+    '.k-noti-head button{background:var(--surface2,#eef3f1)}';
+  document.head.appendChild(s);
+  function place() {
+    var hdr = document.querySelector('.hdr');
+    var bell = document.getElementById('kashaBell');
+    if (!hdr || !bell || bell.parentNode === hdr) return;
+    bell.className = 'ib kasha-bell';
+    var theme = document.getElementById('btnTheme');
+    if (theme && theme.parentNode === hdr) hdr.insertBefore(bell, theme);
+    else hdr.appendChild(bell);
+  }
+  place();
+  new MutationObserver(place).observe(document.body, { childList: true, subtree: true });
 })();
