@@ -87,6 +87,20 @@ select{background:var(--surface);border:1px solid var(--line);border-radius:14px
 .ptop span{color:var(--muted);font-size:13px}
 .big{width:min(88vw,calc(100dvh - 500px - var(--sat) - var(--sab)),520px);min-width:120px;aspect-ratio:1;margin:0 auto;flex:none;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);transition:transform .4s}
 .big.paused{transform:scale(.9)}
+/* صورة المشغل من الإدارة: الشكل/الدوران/الحركة/الإطار — الحجم تصغير فقط حتى يبقى المشغل ثابتًا بلا تمرير */
+.big{--pc-user:1;--pc-state:1;--pc-bw:0px;--pc-bc:#f5b301;--pc-sh:.5;box-sizing:border-box;border:var(--pc-bw) solid var(--pc-bc);box-shadow:0 calc(6px + 22px*var(--pc-sh)) calc(14px + 46px*var(--pc-sh)) rgba(0,0,0,calc(.18 + .5*var(--pc-sh)));transform:scale(calc(var(--pc-user)*var(--pc-state)))}
+.big.paused{--pc-state:.9}
+.big.pc-square{border-radius:0}.big.pc-rounded{border-radius:28px}.big.pc-circle{border-radius:50%}.big.pc-arch{border-radius:50% 50% 28px 28px/38% 38% 28px 28px}
+.big.pc-pulse{animation:pcPulse 2.2s ease-in-out infinite}.big.pc-zoom{animation:pcZoom 5s ease-in-out infinite alternate}.big.pc-float{animation:pcFloat 3.6s ease-in-out infinite}.big.pc-glow{animation:pcGlow 2.6s ease-in-out infinite}
+@keyframes pcPulse{0%,100%{transform:scale(calc(var(--pc-user)*var(--pc-state)))}50%{transform:scale(calc(var(--pc-user)*var(--pc-state)*1.035))}}
+@keyframes pcZoom{from{transform:scale(calc(var(--pc-user)*var(--pc-state)*.97))}to{transform:scale(calc(var(--pc-user)*var(--pc-state)*1.03))}}
+@keyframes pcFloat{0%,100%{transform:translateY(0) scale(calc(var(--pc-user)*var(--pc-state)))}50%{transform:translateY(-8px) scale(calc(var(--pc-user)*var(--pc-state)))}}
+@keyframes pcGlow{0%,100%{box-shadow:0 10px 28px rgba(0,0,0,.35),0 0 6px var(--pc-bc)}50%{box-shadow:0 14px 38px rgba(0,0,0,.4),0 0 34px var(--pc-bc)}}
+.big.pc-spin-slow>img,.big.pc-spin-slow>.ph{animation:pcSpin 24s linear infinite}.big.pc-spin-fast>img,.big.pc-spin-fast>.ph{animation:pcSpin 6s linear infinite}
+.big.paused>img,.big.paused>.ph{animation-play-state:paused}
+@keyframes pcSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.big{animation:none!important}.big>img,.big>.ph{animation:none!important}}
+
 .big img{width:100%;height:100%;object-fit:cover}
 .big .ph .ic{width:30%;height:30%}
 #viz{width:100%;height:clamp(26px,5.5dvh,56px);display:block;cursor:pointer;flex:none}
@@ -414,7 +428,7 @@ async function flushPlays(){if(!Plays.endpoint||!navigator.onLine)return;
   updateNow();if(S.tab==='online')render();}
 let _counterAt=0;
 /* ===== إعدادات الإدارة الشاملة: data/settings.json — تُقرأ كل دورة تحديث (20 ثانية) ===== */
-const AppCfg={title:{text:'الشيخ عزالدين كشة',effect:'shine',speed:5,intensity:70,colors:['#7c5cff','#22d3ee','#f5b301','#ff4d6d']},app:{name:'عزالدين كشة',description:'',artist:'الشيخ عزالدين كشة',version:'1.0.0',iconUrl:'',coverUrl:'',splashUrl:'',splashText:'',splashSeconds:2},
+const AppCfg={playerCover:{shape:'rounded',effect:'none',spin:'none',size:100,borderWidth:0,borderColor:'#f5b301',shadow:50},title:{text:'الشيخ عزالدين كشة',effect:'shine',speed:5,intensity:70,colors:['#7c5cff','#22d3ee','#f5b301','#ff4d6d']},app:{name:'عزالدين كشة',description:'',artist:'الشيخ عزالدين كشة',version:'1.0.0',iconUrl:'',coverUrl:'',splashUrl:'',splashText:'',splashSeconds:2},
 theme:{mode:'auto',accent:'',accent2:'',bg:'',surface:'',text:''},
 features:{search:true,sort:true,favorites:true,playlists:true,saved:true,download:true,offline:true,featuredFirst:true,showPlays:true,showCategories:true},
 defaults:{sort:'added',category:'all',tab:'online',searchPlaceholder:''},
@@ -436,6 +450,17 @@ function applyAppCfg(){
   const spd=Math.max(1,Math.min(10,+ti.speed||5));
   h.style.setProperty('--tfx-dur',((11-spd)*.7).toFixed(2)+'s');
   h.style.setProperty('--tfx-i',String(Math.max(0,Math.min(100,+ti.intensity||0))/100));}
+
+ const pcovEl=$('#pCover'),pc=AppCfg.playerCover||{};
+ if(pcovEl){const shape=['square','rounded','circle','arch'].includes(pc.shape)?pc.shape:'rounded';
+  const effect=['none','pulse','zoom','float','glow'].includes(pc.effect)?pc.effect:'none';
+  const spin=['none','slow','fast'].includes(pc.spin)?pc.spin:'none';
+  pcovEl.classList.remove('pc-square','pc-rounded','pc-circle','pc-arch','pc-pulse','pc-zoom','pc-float','pc-glow','pc-spin-slow','pc-spin-fast');
+  pcovEl.classList.add('pc-'+shape);if(effect!=='none')pcovEl.classList.add('pc-'+effect);if(spin!=='none')pcovEl.classList.add('pc-spin-'+spin);
+  pcovEl.style.setProperty('--pc-user',String(Math.max(60,Math.min(100,+pc.size||100))/100));
+  pcovEl.style.setProperty('--pc-bw',Math.max(0,Math.min(12,+pc.borderWidth||0))+'px');
+  pcovEl.style.setProperty('--pc-bc',/^#[0-9a-f]{6}$/i.test(pc.borderColor||'')?pc.borderColor:'#f5b301');
+  pcovEl.style.setProperty('--pc-sh',String(Math.max(0,Math.min(100,pc.shadow==null?50:+pc.shadow))/100));}
  const ic=$('#appIcon');if(ic){if(okUrl(ap.iconUrl)){ic.src=ap.iconUrl;ic.style.display=''}else ic.style.display='none'}
  const root=document.documentElement;
  if(th.accent)root.style.setProperty('--accent',th.accent);

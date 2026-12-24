@@ -170,6 +170,20 @@ details.card[open] summary{margin-bottom:8px}
 .title-colors{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .title-colors input{height:48px;padding:4px!important}
 @media(max-width:520px){.title-colors{grid-template-columns:repeat(2,1fr)}}
+/* معاينة صورة المشغل */
+.pc-preview-wrap{display:flex;justify-content:center;padding:16px 8px;border:1px dashed var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
+.pc-preview{--pc-user:1;--pc-bw:0px;--pc-bc:#f5b301;--pc-sh:.5;width:min(220px,70vw);aspect-ratio:1;overflow:hidden;box-sizing:border-box;border:var(--pc-bw) solid var(--pc-bc);box-shadow:0 calc(6px + 22px*var(--pc-sh)) calc(14px + 46px*var(--pc-sh)) rgba(0,0,0,calc(.18 + .5*var(--pc-sh)));transform:scale(var(--pc-user));background:linear-gradient(145deg,#14532d,#f5b301);display:flex;align-items:center;justify-content:center;font-size:64px}
+.pc-preview img{width:100%;height:100%;object-fit:cover;display:block}
+.pc-preview.pc-square{border-radius:0}.pc-preview.pc-rounded{border-radius:28px}.pc-preview.pc-circle{border-radius:50%}.pc-preview.pc-arch{border-radius:50% 50% 28px 28px/38% 38% 28px 28px}
+.pc-preview.pc-pulse{animation:pcPulse 2.2s ease-in-out infinite}.pc-preview.pc-zoom{animation:pcZoom 5s ease-in-out infinite alternate}.pc-preview.pc-float{animation:pcFloat 3.6s ease-in-out infinite}.pc-preview.pc-glow{animation:pcGlow 2.6s ease-in-out infinite}
+@keyframes pcPulse{0%,100%{transform:scale(var(--pc-user))}50%{transform:scale(calc(var(--pc-user)*1.035))}}
+@keyframes pcZoom{from{transform:scale(calc(var(--pc-user)*.97))}to{transform:scale(calc(var(--pc-user)*1.03))}}
+@keyframes pcFloat{0%,100%{transform:translateY(0) scale(var(--pc-user))}50%{transform:translateY(-8px) scale(var(--pc-user))}}
+@keyframes pcGlow{0%,100%{box-shadow:0 10px 28px rgba(0,0,0,.35),0 0 6px var(--pc-bc)}50%{box-shadow:0 14px 38px rgba(0,0,0,.4),0 0 34px var(--pc-bc)}}
+.pc-preview.pc-spin-slow>img,.pc-preview.pc-spin-slow>.pc-ph{animation:pcSpin 24s linear infinite}.pc-preview.pc-spin-fast>img,.pc-preview.pc-spin-fast>.pc-ph{animation:pcSpin 6s linear infinite}
+@keyframes pcSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.pc-preview,.pc-preview>img,.pc-preview>.pc-ph{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -966,7 +980,7 @@ async function saveCounterSettings(){
   }catch(e){msg.textContent='تعذر الحفظ: '+friendly(e)}
 }
 /* ===== التحكم الشامل: كل إعدادات التطبيق في data/settings.json ===== */
-const APP_DEF={title:{text:'الشيخ عزالدين كشة',effect:'shine',speed:5,intensity:70,colors:['#7c5cff','#22d3ee','#f5b301','#ff4d6d']},app:{name:'عزالدين كشة',description:'محاضرات وخطب ودروس الشيخ عزالدين كشة',artist:'الشيخ عزالدين كشة',version:'1.0.0',iconUrl:'',coverUrl:'',splashUrl:'',splashText:'',splashSeconds:2},
+const APP_DEF={playerCover:{shape:'rounded',effect:'none',spin:'none',size:100,borderWidth:0,borderColor:'#f5b301',shadow:50},title:{text:'الشيخ عزالدين كشة',effect:'shine',speed:5,intensity:70,colors:['#7c5cff','#22d3ee','#f5b301','#ff4d6d']},app:{name:'عزالدين كشة',description:'محاضرات وخطب ودروس الشيخ عزالدين كشة',artist:'الشيخ عزالدين كشة',version:'1.0.0',iconUrl:'',coverUrl:'',splashUrl:'',splashText:'',splashSeconds:2},
 theme:{mode:'auto',accent:'#7c5cff',accent2:'#22d3ee',bg:'',surface:'',text:''},
 features:{search:true,sort:true,favorites:true,playlists:true,saved:true,download:true,offline:true,featuredFirst:true,showPlays:true,showCategories:true},
 defaults:{sort:'added',category:'all',tab:'online',searchPlaceholder:'ابحث بعنوان المحاضرة أو القارئ'},
@@ -981,7 +995,7 @@ const F=(id,label,val,type,ph)=>`<label class="field"><span>${label}</span><inpu
 const TA=(id,label,val)=>`<label class="field"><span>${label}</span><textarea id="${id}">${esc(val||'')}</textarea></label>`;
 const SW=(id,label,val)=>`<label class="opt"><span>${label}</span><span class="sw"><input type="checkbox" id="${id}" ${val!==false?'checked':''}><i></i></span></label>`;
 function comprehensiveHTML(s){
- const d=deepMerge(APP_DEF,s||{}),ti=d.title,ap=d.app,th=d.theme,ft=d.features,df=d.defaults,nt=d.notifications,ct=d.contact,pv=d.privacy,mt=d.maintenance,up=d.update,an=d.announcement;
+ const d=deepMerge(APP_DEF,s||{}),pc=d.playerCover,ti=d.title,ap=d.app,th=d.theme,ft=d.features,df=d.defaults,nt=d.notifications,ct=d.contact,pv=d.privacy,mt=d.maintenance,up=d.update,an=d.announcement;
  const all=St.items,pub=all.filter(x=>x.published).length,feat=all.filter(x=>x.featured).length,sz=all.reduce((x,y)=>x+(y.size||0),0),plays=all.reduce((x,y)=>x+listenCount(y),0),dur=all.reduce((x,y)=>x+(y.duration||0),0);
  const byCat=CATS.map(([k,n])=>`${esc(n)}: ${all.filter(x=>x.category===k).length}`).join(' • ');
  return `<div class="card"><h3>🎛️ التحكم الشامل في التطبيق</h3><div class="note">كل ما هنا يُحفظ في <code>data/settings.json</code> ويقرؤه التطبيق تلقائيًا كل 20 ثانية دون تحديث من المتجر. الإعلانات والعدّاد أدناه، والتصنيفات وترتيبها في تبويب «القوائم»، والمحاضرات (تعديل/ترتيب/تمييز/حذف) في «المنشورات».</div>
@@ -991,6 +1005,16 @@ function comprehensiveHTML(s){
  ${F('appName','اسم التطبيق',ap.name)}${TA('appDesc','وصف التطبيق',ap.description)}${F('appArtist','اسم الشيخ / المحاضر',ap.artist)}${F('appVersion','رقم الإصدار المعروض',ap.version)}
  ${F('appIconUrl','رابط الأيقونة (https)',ap.iconUrl,'url')}${F('appCoverUrl','رابط الغلاف الافتراضي (https)',ap.coverUrl,'url')}
  ${F('appSplashUrl','رابط صورة شاشة البدء Splash (https)',ap.splashUrl,'url')}${F('appSplashText','نص شاشة البدء',ap.splashText)}${F('appSplashSec','مدة شاشة البدء (ثوانٍ)',ap.splashSeconds,'number')}</div>
+ <div class="card"><h3>🖼️ صورة المشغل وشكلها وحركتها</h3>
+ <div class="note">تحكم في صورة المحاضرة داخل المشغل، وشاهد المعاينة مباشرة. يُحفظ مع «حفظ كل الإعدادات» ويطبّقه التطبيق تلقائيًا دون تحديث من المتجر. الحجم تصغير فقط حتى يبقى المشغل ثابتًا داخل الشاشة بلا تمرير.</div>
+ <div class="pc-preview-wrap"><div id="pcPreview" class="pc-preview pc-${pc.shape}${pc.effect!=='none'?' pc-'+pc.effect:''}${pc.spin!=='none'?' pc-spin-'+pc.spin:''}" style="--pc-user:${Math.max(60,Math.min(100,+pc.size||100))/100};--pc-bw:${Math.max(0,Math.min(12,+pc.borderWidth||0))}px;--pc-bc:${pc.borderColor};--pc-sh:${Math.max(0,Math.min(100,pc.shadow==null?50:+pc.shadow))/100}">${okUrl(ap.coverUrl)?`<img src="${esc(ap.coverUrl)}" alt="">`:(all.find(x=>okUrl(x.coverUrl))?`<img src="${esc(all.find(x=>okUrl(x.coverUrl)).coverUrl)}" alt="">`:'<span class="pc-ph">🎧</span>')}</div></div>
+ <label class="field"><span>شكل الصورة</span><select id="pcShape" onchange="updateCoverPreview()">${[['rounded','مستديرة الزوايا'],['square','مربعة'],['circle','دائرية'],['arch','قوس / محراب']].map(([k,n])=>`<option value="${k}"${pc.shape===k?' selected':''}>${n}</option>`).join('')}</select></label>
+ <label class="field"><span>الدوران</span><select id="pcSpin" onchange="updateCoverPreview()">${[['none','ثابتة — بدون دوران'],['slow','دوران بطيء'],['fast','دوران سريع']].map(([k,n])=>`<option value="${k}"${pc.spin===k?' selected':''}>${n}</option>`).join('')}</select></label>
+ <label class="field"><span>حركة إضافية</span><select id="pcEffect" onchange="updateCoverPreview()">${[['none','بدون حركة'],['pulse','💓 نبض'],['zoom','🔍 تكبير وتصغير'],['float','🌊 عوم / طفو'],['glow','🔆 توهج']].map(([k,n])=>`<option value="${k}"${pc.effect===k?' selected':''}>${n}</option>`).join('')}</select></label>
+ <label class="field"><span>حجم الصورة: <b id="pcSizeVal">${pc.size}</b>%</span><input id="pcSize" type="range" min="60" max="100" step="5" value="${pc.size}" oninput="updateCoverPreview()"></label>
+ <label class="field"><span>سماكة الإطار: <b id="pcBorderVal">${pc.borderWidth}</b>px</span><input id="pcBorder" type="range" min="0" max="12" step="1" value="${pc.borderWidth}" oninput="updateCoverPreview()"></label>
+ <label class="field"><span>لون الإطار والتوهج</span><input id="pcBorderColor" type="color" value="${pc.borderColor}" oninput="updateCoverPreview()"></label>
+ <label class="field"><span>قوة الظل: <b id="pcShadowVal">${pc.shadow}</b>%</span><input id="pcShadow" type="range" min="0" max="100" step="5" value="${pc.shadow}" oninput="updateCoverPreview()"></label></div>
  <div class="card"><h3>✨ عنوان أعلى الشاشة وحركته</h3>
  <div class="note">غيّر النص والحركة والألوان، وشاهد المعاينة مباشرة. يُحفظ مع «حفظ كل الإعدادات» ويطبّقه التطبيق تلقائيًا.</div>
  <div id="titlePreview" class="title-preview title-fx fx-${ti.effect}" style="--tfx-c1:${ti.colors[0]};--tfx-c2:${ti.colors[1]};--tfx-c3:${ti.colors[2]};--tfx-c4:${ti.colors[3]};--tfx-dur:${((11-Math.max(1,Math.min(10,+ti.speed||5)))*.7).toFixed(2)}s;--tfx-i:${Math.max(0,Math.min(100,+ti.intensity||0))/100}">${esc(ti.text)}</div>
@@ -1031,9 +1055,17 @@ function updateTitlePreview(){
  p.style.setProperty('--tfx-i',String(inten/100));
  g('titleSpeedVal').textContent=spd;g('titleIntensityVal').textContent=inten;
 }
+function updateCoverPreview(){
+ const g=id=>document.getElementById(id),p=g('pcPreview');if(!p)return;
+ const size=Math.max(60,Math.min(100,+g('pcSize').value||100)),bw=Math.max(0,Math.min(12,+g('pcBorder').value||0)),sh=Math.max(0,Math.min(100,+g('pcShadow').value||0));
+ p.className='pc-preview pc-'+g('pcShape').value+(g('pcEffect').value!=='none'?' pc-'+g('pcEffect').value:'')+(g('pcSpin').value!=='none'?' pc-spin-'+g('pcSpin').value:'');
+ p.style.setProperty('--pc-user',String(size/100));p.style.setProperty('--pc-bw',bw+'px');p.style.setProperty('--pc-bc',g('pcBorderColor').value);p.style.setProperty('--pc-sh',String(sh/100));
+ g('pcSizeVal').textContent=size;g('pcBorderVal').textContent=bw;g('pcShadowVal').textContent=sh;
+}
 function collectAllSettings(cur){
  const v=id=>document.getElementById(id),t=id=>v(id)?v(id).value.trim():'',c=id=>!!(v(id)&&v(id).checked);
  const out=Object.assign({},cur||{});
+ out.playerCover={shape:t('pcShape')||'rounded',effect:t('pcEffect')||'none',spin:t('pcSpin')||'none',size:Math.max(60,Math.min(100,+t('pcSize')||100)),borderWidth:Math.max(0,Math.min(12,+t('pcBorder')||0)),borderColor:v('pcBorderColor')?v('pcBorderColor').value:'#f5b301',shadow:Math.max(0,Math.min(100,+t('pcShadow')||0))};
  out.title={text:t('titleText')||APP_DEF.title.text,effect:t('titleEffect')||'shine',speed:Math.max(1,Math.min(10,+t('titleSpeed')||5)),intensity:Math.max(0,Math.min(100,+t('titleIntensity')||0)),colors:[v('titleC1').value,v('titleC2').value,v('titleC3').value,v('titleC4').value]};
  out.app={name:t('appName')||APP_DEF.app.name,description:t('appDesc'),artist:t('appArtist'),version:t('appVersion'),iconUrl:t('appIconUrl'),coverUrl:t('appCoverUrl'),splashUrl:t('appSplashUrl'),splashText:t('appSplashText'),splashSeconds:Math.max(0,Math.min(10,+t('appSplashSec')||0))};
  out.theme={mode:t('thMode')||'auto',accent:v('thAccent').value,accent2:v('thAccent2').value,bg:t('thBg'),surface:t('thSurface'),text:t('thText')};
