@@ -117,16 +117,16 @@
   "button": "فتح"
  },
  "ads": {
-  "enabled": true,
-  "bannerEnabled": true,
-  "bannerUnit": "ca-app-pub-9586398636464750/3370504295",
+  "enabled": false,
+  "bannerEnabled": false,
+  "bannerUnit": "",
   "interstitialEnabled": true,
-  "interstitialUnit": "ca-app-pub-9586398636464750/9727019928",
+  "interstitialUnit": "",
   "interstitialEveryLectures": 3,
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798099298583,
+ "updatedAt": 1798099987026,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  }
