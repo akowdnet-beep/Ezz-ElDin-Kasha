@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798120683392,
+ "updatedAt": 1798122438814,
  "categories": [
   {
    "id": "quran",
@@ -52,8 +52,8 @@
    "published": true,
    "source": "upload",
    "createdAt": 1798118665645,
-   "updatedAt": 1798120675035,
-   "featured": false,
+   "updatedAt": 1798122438813,
+   "featured": true,
    "order": 0,
    "plays": 0
   },
