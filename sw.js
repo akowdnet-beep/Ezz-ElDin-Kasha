@@ -6,7 +6,7 @@
      تُستبدل بصورة بديلة مرسومة حتى لا تظهر أيقونة صورة مكسورة أبدًا.
    - واجهة التطبيق والكتالوج: الشبكة أولًا، والكاش عند انقطاع الإنترنت. */
 const AUDIO_CACHE = 'kasha-audio-v1';
-const SHELL_CACHE = 'kasha-shell-v5';
+const SHELL_CACHE = 'kasha-shell-v6';
 const IMAGE_CACHE = 'kasha-images-v1';
 const IMAGE_LIMIT = 250;
 const IMAGE_RE = /\.(?:png|jpe?g|gif|webp|avif|svg|ico)(?:\?|#|$)/i;
