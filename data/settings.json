@@ -19,11 +19,11 @@
  },
  "playerCover": {
   "shape": "rounded",
-  "effect": "glow",
+  "effect": "pulse",
   "spin": "none",
   "size": 100,
   "borderWidth": 0,
-  "borderColor": "#f5b301",
+  "borderColor": "#0000ff",
   "shadow": 50
  },
  "title": {
@@ -127,7 +127,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798123883109,
+ "updatedAt": 1798123977989,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  },
