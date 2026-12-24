@@ -581,7 +581,7 @@ function logout(){
 const NAV=[['home','الرئيسية','home'],['list','المنشورات','list'],['up','رفع','add'],['cats','القوائم','menu'],['ln','رابط','link'],
 ['s:stats','الإحصائيات','📊'],['s:app','التطبيق','📱'],['s:cover','الصورة','🖼️'],['s:title','العنوان','✨'],['s:marquee','حركة العناوين','↔️'],
 ['s:theme','الألوان','🎨'],['s:features','الميزات','🧩'],['s:notify','الإشعارات','🔔'],['s:contact','التواصل','☎️'],['s:privacy','الخصوصية','🔒'],
-['s:maint','الصيانة','🛠️'],['s:ads','الإعلانات','📢'],['s:counter','الاستماع','🎧'],['s:security','الأمان','🔐'],['s:conn','الاتصال','🔗'],
+['s:maint','الصيانة','🛠️'],['s:ads','إعلانات AdMob','📢'],['s:settings','الإعدادات','⚙️'],['s:counter','الاستماع','🎧'],['s:security','الأمان','🔐'],['s:conn','الاتصال','🔗'],
 ['s:content','المحتوى','🗂️'],['s:backup','النسخ','💾'],['s:guide','خطوات الإعداد','🧭'],['s:notes','ملاحظات','📝']];
 const isSetup=t=>typeof t==='string'&&t.startsWith('s:');
 const nico=n=>`<svg class="ni" aria-hidden="true"><use href="#n-${n}"></use></svg>`;
@@ -1136,7 +1136,7 @@ function updateCoverPreview(){
 }
 function collectAllSettings(cur){
  const v=id=>document.getElementById(id),t=id=>v(id)?v(id).value.trim():'',c=id=>!!(v(id)&&v(id).checked);
- const out=Object.assign({},cur||{});
+ const out=Object.assign({},cur||{});out.adminSettings=Object.assign({},(cur&&cur.adminSettings)||{});document.querySelectorAll('[data-settings-group]').forEach(el=>{const g=el.dataset.settingsGroup,k=el.dataset.settingsKey;out.adminSettings[g]=Object.assign({},out.adminSettings[g]||{});out.adminSettings[g][k]=el.type==='checkbox'?el.checked:el.value.trim();});
  out.marquee={enabled:c('mqEnabled'),direction:t('mqDirection')||'ltr',mode:t('mqMode')||'fade',speed:Math.max(5,Math.min(120,+t('mqSpeed')||35)),pauseStart:Math.max(0,Math.min(10,+t('mqPauseStart')||0)),pauseEnd:Math.max(0,Math.min(10,+t('mqPauseEnd')||0)),apply:{list:c('mqList'),player:c('mqPlayer'),mini:c('mqMini')},effect:t('mqEffect')||'none',colors:[v('mqC1').value,v('mqC2').value]};
  out.playerCover={shape:t('pcShape')||'rounded',effect:t('pcEffect')||'none',spin:t('pcSpin')||'none',size:Math.max(60,Math.min(100,+t('pcSize')||100)),borderWidth:Math.max(0,Math.min(12,+t('pcBorder')||0)),borderColor:v('pcBorderColor')?v('pcBorderColor').value:'#f5b301',shadow:Math.max(0,Math.min(100,+t('pcShadow')||0))};
  out.title={text:t('titleText')||APP_DEF.title.text,effect:t('titleEffect')||'shine',speed:Math.max(1,Math.min(10,+t('titleSpeed')||5)),intensity:Math.max(0,Math.min(100,+t('titleIntensity')||0)),colors:[v('titleC1').value,v('titleC2').value,v('titleC3').value,v('titleC4').value]};
@@ -1166,14 +1166,14 @@ async function saveAllSettings(){
  }catch(e){msgs.forEach(m=>m.textContent='تعذر الحفظ: '+friendly(e))}
 }
 
-function drawSetup(){
+const ADMIN_SETTINGS_GROUPS=[['admin','🛠️ تطبيق الإدارة',[['appName','اسم تطبيق الإدارة','text'],['adminUrl','رابط لوحة الإدارة','url'],['supportEmail','بريد الدعم','email']]],['github','🐙 GitHub',[['owner','المالك','text'],['repo','المستودع','text'],['branch','الفرع','text']]],['firebase','🔥 Firebase',[['projectId','Project ID','text'],['apiKey','API Key','text'],['authDomain','Auth Domain','text'],['storageBucket','Storage Bucket','text']]],['cloud','☁️ السحابة',[['provider','مزود السحابة','text'],['cloudName','Cloud Name','text'],['apiUrl','رابط API','url']]],['upload','⬆️ الرفع',[['uploadPreset','Upload Preset','text'],['maxFileSizeMb','أقصى حجم ملف (MB)','number'],['allowedTypes','أنواع الملفات المسموحة','text']]]]; function adminSettingsHTML(){const all=(window._settingsCache&&window._settingsCache.adminSettings)||{};const e=v=>String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');return ADMIN_SETTINGS_GROUPS.map(([g,title,fields])=>'<div class="card" data-sec="settings"><h3>'+title+'</h3>'+fields.map(([k,label,type])=>'<label class="field"><span>'+label+'</span><input type="'+type+'" data-settings-group="'+g+'" data-settings-key="'+k+'" dir="ltr" value="'+e(all[g]&&all[g][k])+'"></label>').join('')+'</div>').join('');} function drawSetup(){
   const c=St.cfg,url=catalogUrl();
   $('#pane').innerHTML=`<div class="savebar"><button class="btn sm" data-a="saveall">💾 حفظ كل الإعدادات ونشرها</button><div class="note" id="allMsg">اختر القسم من القائمة السفلية، وعدّل ثم احفظ.</div></div><div id="setupRoot">`+comprehensiveHTML(window._settingsCache)+`<div class="card" data-sec="security"><h3>🔐 الأمان والمظهر</h3>
   <label class="opt"><span>🔒 قفل الدخول</span><span class="sw"><input type="checkbox" id="lockSw" ${LOCK?'checked':''}><i></i></span></label>
   <div class="note"><b>مُعطَّل (الافتراضي):</b> يبقى التوكن محفوظًا على هذا الجهاز وتفتح اللوحة مباشرة.<br><b>مُفعَّل:</b> يُحفظ التوكن لهذه الجلسة فقط، ويُطلب لصقه من جديد كلما أغلقت الصفحة.</div>
   <label class="field"><span>مظهر اللوحة</span><select id="thSel"><option value="auto"${TH()==='auto'?' selected':''}>تلقائي (حسب الجهاز)</option><option value="dark"${TH()==='dark'?' selected':''}>داكن</option><option value="light"${TH()==='light'?' selected':''}>فاتح</option></select></label></div>
 
-  <div class="card" data-sec="ads"><h3>📢 إعلانات AdMob (تطبيق المتجر)</h3>
+  ${adminSettingsHTML()}<div class="card" data-sec="ads" style="border:2px solid var(--acc,#f59e0b)"><h3>📢 إعلانات AdMob (تطبيق المتجر)</h3>
   <div class="note">التحكم في إعلانات تطبيق أندرويد من هنا دون تحديث التطبيق: تُحفظ في <code>data/settings.json</code> ويقرؤها التطبيق عند كل فتح. اترك الوحدات فارغة لاستخدام وحدات تجريبية حتى تنشئ وحدات «عزالدين كشة» في AdMob.</div>
   <label class="opt"><span>تفعيل الإعلانات عمومًا</span><span class="sw"><input type="checkbox" id="adEnabled" checked><i></i></span></label>
   <label class="opt"><span>البانر السفلي</span><span class="sw"><input type="checkbox" id="adBannerOn" checked><i></i></span></label>
