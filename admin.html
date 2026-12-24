@@ -199,7 +199,7 @@ details.card[open] summary{margin-bottom:8px}
 @keyframes mqPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.6)}}
 @media (prefers-reduced-motion:reduce){.mq-preview .mq-in{animation:none!important}}
 
-</style>
+.row{flex-wrap:wrap}.catcover{flex:1 1 180px;min-width:140px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.catcovermode{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -251,7 +251,7 @@ details.card[open] summary{margin-bottom:8px}
    ========================================================================== */
 let CATS=[['quran','القرآن الكريم'],['lectures','المحاضرات'],['anasheed','الأناشيد'],['lessons','الدروس'],['audiobooks','الكتب الصوتية'],['other','أخرى']];
 const catLabel=k=>(CATS.find(c=>c[0]===k)||['',k||'أخرى'])[1];
-const cleanCats=a=>Array.isArray(a)&&a.length?a.filter(x=>x&&x.id&&x.name).map(x=>[String(x.id),String(x.name)]):[['quran','القرآن الكريم'],['lectures','المحاضرات'],['anasheed','الأناشيد'],['lessons','الدروس'],['audiobooks','الكتب الصوتية'],['other','أخرى']];
+const cleanCats=a=>Array.isArray(a)&&a.length?a.filter(x=>x&&x.id&&x.name).map(x=>[String(x.id),String(x.name),okUrl(x.coverUrl)?x.coverUrl:'',x.coverMode==='all'?'all':'missing']):[['quran','القرآن الكريم'],['lectures','المحاضرات'],['anasheed','الأناشيد'],['lessons','الدروس'],['audiobooks','الكتب الصوتية'],['other','أخرى']];
 /* ==========================================================================
    >>> إعدادات المستودع: عدّلها مرة واحدة بعد إنشاء حسابك ومستودعك الجديد <<<
    repo   : اسم-الحساب/اسم-المستودع   مثال: sheikh-kasha/kasha-app
@@ -293,7 +293,7 @@ const MIMES={mp3:'audio/mpeg',wav:'audio/wav',m4a:'audio/mp4',aac:'audio/aac',og
 const okUrl=u=>typeof u==='string'&&/^https:\/\/[^\s]+$/i.test(u);
 const rnd=()=>Math.random().toString(36).slice(2,8);
 let toastT;function toast(m,ms){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms||3200)}
-const cover=it=>okUrl(it.coverUrl)?`<img src="${esc(it.coverUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<div class="ph" style="--h:${hue(it.id||'0')}">${ico('music')}</div>`;
+const coverUrlOf=it=>{const c=CATS.find(x=>x[0]===it.category);if(c&&okUrl(c[2])&&c[3]==='all')return c[2];if(okUrl(it.coverUrl))return it.coverUrl;return c&&okUrl(c[2])?c[2]:'';};const cover=it=>okUrl(coverUrlOf(it))?`<img src="${esc(it.coverUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<div class="ph" style="--h:${hue(it.id||'0')}">${ico('music')}</div>`;
 
 /* تحويل الروابط الخارجية إلى روابط مباشرة (يقبل أي موقع) */
 function normalizeUrl(raw){
@@ -485,7 +485,7 @@ async function commitChanges(msg,o){
     const parent=ref.object.sha;
     const pc=await gh(`${base}/git/commits/${parent}`);
     const items=o.mutate(await readCatalogAt(parent));
-    const categories=o.categories||CATS.map(([id,name])=>({id,name}));
+    const categories=o.categories||CATS.map(([id,name,coverUrl,coverMode])=>({id,name,...(coverUrl?{coverUrl,coverMode:coverMode==='all'?'all':'missing'}:{})}));
     CATS=cleanCats(categories);St.categories=CATS;
     const cat={version:2,updatedAt:Date.now(),categories,items};
     const mk=withDel=>[...add.map(a=>({path:a.path,mode:'100644',type:'blob',sha:a.sha})),...(withDel?del.map(p=>({path:p,mode:'100644',type:'blob',sha:null})):[]),{path:P('catalog.json'),mode:'100644',type:'blob',content:JSON.stringify(cat,null,1)}];
@@ -920,14 +920,14 @@ async function saveLink(){
   }catch(e){b.disabled=false;say(friendly(e)+' — لم يُنشر شيء','err')}
 }
 /* ---------- إدارة التصنيفات ---------- */
-function drawCategories(){
-  const rows=CATS.map(([id,name],i)=>{const count=St.items.filter(x=>x.category===id).length,dis=(c)=>c?' disabled style="opacity:.35"':'';return `<div class="row" style="align-items:center;flex-wrap:wrap"><div class="grow"><b>${i+1}. ${esc(name)}</b><div class="note">${count} ملف صوتي • المعرف: <code>${esc(id)}</code></div></div><button class="btn sm ghost" data-a="catFirst" data-id="${esc(id)}"${dis(i===0)} title="جعله أولًا">⏫ أول</button><button class="btn sm ghost" data-a="catUp" data-id="${esc(id)}"${dis(i===0)} title="تقديم">▲</button><button class="btn sm ghost" data-a="catDown" data-id="${esc(id)}"${dis(i===CATS.length-1)} title="تأخير">▼</button><button class="btn sm ghost" data-a="catLast" data-id="${esc(id)}"${dis(i===CATS.length-1)} title="جعله أخيرًا">⏬ آخر</button><button class="btn sm ghost" data-a="catEdit" data-id="${esc(id)}">تعديل الاسم</button><button class="btn sm danger" data-a="catDel" data-id="${esc(id)}">حذف</button></div>`}).join('');
+function catCoverChange(el){const row=el.parentElement,id=el.dataset.id,url=row.querySelector('.catcover').value.trim(),mode=row.querySelector('.catcovermode').value;if(url&&!okUrl(url)){toast('رابط صورة التصنيف غير صالح');drawCategories();return;}saveCategories(CATS.map(c=>c[0]===id?[c[0],c[1],url,mode]:c),'تحديث صورة التصنيف');}function drawCategories(){
+  const rows=CATS.map(([id,name],i)=>{const count=St.items.filter(x=>x.category===id).length,dis=(c)=>c?' disabled style="opacity:.35"':'';return `<div class="row" style="align-items:center;flex-wrap:wrap"><div class="grow"><b>${i+1}. ${esc(name)}</b><div class="note">${count} ملف صوتي • المعرف: <code>${esc(id)}</code></div></div><button class="btn sm ghost" data-a="catFirst" data-id="${esc(id)}"${dis(i===0)} title="جعله أولًا">⏫ أول</button><button class="btn sm ghost" data-a="catUp" data-id="${esc(id)}"${dis(i===0)} title="تقديم">▲</button><button class="btn sm ghost" data-a="catDown" data-id="${esc(id)}"${dis(i===CATS.length-1)} title="تأخير">▼</button><button class="btn sm ghost" data-a="catLast" data-id="${esc(id)}"${dis(i===CATS.length-1)} title="جعله أخيرًا">⏬ آخر</button><button class="btn sm ghost" data-a="catEdit" data-id="${esc(id)}">تعديل الاسم</button><input class="catcover" data-id="${esc(id)}" value="${esc((CATS.find(c=>c[0]===id)||[])[2]||'')}" placeholder="رابط صورة التصنيف (اختياري)" dir="ltr" onchange="catCoverChange(this)"><select class="catcovermode" data-id="${esc(id)}" aria-label="تطبيق صورة التصنيف" onchange="catCoverChange(this)"><option value="missing"${(CATS.find(c=>c[0]===id)||[])[3]==='all'?'':' selected'}>فقط دون صورة</option><option value="all"${(CATS.find(c=>c[0]===id)||[])[3]==='all'?' selected':''}>تطبيق على الكل</option></select><button class="btn sm danger" data-a="catDel" data-id="${esc(id)}">حذف</button></div>`}).join('');
   $('#pane').innerHTML=`<div class="card"><h3>إدارة التصنيفات</h3><div class="note">أضف تصنيفات جديدة أو غيّر أسماء الحالية أو احذف غير المستخدم، ورتّبها بأزرار «أول / ▲ / ▼ / آخر» — هذا هو ترتيب ظهورها في التطبيق. ستظهر التغييرات تلقائيًا في تطبيق المستمعين بعد تحديث الكتالوج.</div><button class="btn" data-a="catAdd">＋ إضافة تصنيف جديد</button></div><div class="card"><h3>التصنيفات الحالية (${CATS.length})</h3>${rows||'<div class="empty">لا توجد تصنيفات</div>'}</div>`;
 }
 async function saveCategories(next,msg){
   if(!next.length){toast('يجب الإبقاء على تصنيف واحد على الأقل');return}
   const old=CATS;CATS=next;St.categories=CATS;
-  try{await commitChanges(msg,{categories:CATS.map(([id,name])=>({id,name})),mutate:a=>a});if(St.cat!=='all'&&!CATS.some(c=>c[0]===St.cat))St.cat='all';drawCategories();toast('تم حفظ التصنيفات ونشرها');}
+  try{await commitChanges(msg,{categories:CATS.map(([id,name,coverUrl,coverMode])=>({id,name,...(coverUrl?{coverUrl,coverMode:coverMode==='all'?'all':'missing'}:{})})),mutate:a=>a});if(St.cat!=='all'&&!CATS.some(c=>c[0]===St.cat))St.cat='all';drawCategories();toast('تم حفظ التصنيفات ونشرها');}
   catch(e){CATS=old;St.categories=old;toast(friendly(e));}
 }
 function categoryAction(act,id){
@@ -947,7 +947,7 @@ function categoryAction(act,id){
   }
   if(act==='catEdit'){
     const name=prompt('تعديل اسم التصنيف:',CATS[at][1]);if(!name||!name.trim())return;
-    const next=CATS.map((x,i)=>i===at?[x[0],name.trim()]:x);saveCategories(next,'تعديل تصنيف');
+    const next=CATS.map((x,i)=>i===at?[x[0],name.trim(),x[2]||'',x[3]||'missing']:x);saveCategories(next,'تعديل تصنيف');
   }else if(act==='catDel'){
     if(CATS.length===1){toast('لا يمكن حذف آخر تصنيف');return}
     const fallback=CATS.find(x=>x[0]!==id)[0];
