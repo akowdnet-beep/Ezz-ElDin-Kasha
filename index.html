@@ -603,7 +603,16 @@ function buildQueue(startId){
   if(S.set.shuffle){const rest=ids.filter(x=>x!==startId);P.queue=(startId?[startId]:[]).concat(shuffleArr(rest))}else P.queue=ids;
   P.qi=Math.max(0,P.queue.indexOf(startId));
 }
-async function start(id,ids){P.base=ids.slice();buildQueue(id);P.err=0;await load(id,{autoplay:true})}
+function openPlayer(){showLayer($('#player'));sizeViz();lastEl=lastRem='';tick()}
+async function start(id,ids){
+  /* الضغط على المحاضرة الجارية يفتح المشغل فقط: لا إعادة تحميل ولا تصفير للموضع */
+  if(id===P.cur&&audio.getAttribute('src')&&!audio.ended){
+    P.base=ids.slice();buildQueue(id);openPlayer();
+    if(audio.paused)await play(); /* استئناف من نفس الموضع إن كانت متوقفة مؤقتًا */
+    return;
+  }
+  P.base=ids.slice();buildQueue(id);P.err=0;await load(id,{autoplay:true})
+}
 async function load(id,o={}){
   const t=getT(id);if(!t)return false;
   const off=o.online?null:await offSrc(t);
@@ -1216,7 +1225,7 @@ function bind(){
   };
 
   // الشريط المصغر وشاشة التشغيل
-  $('#miniMeta').onclick=$('#miniCv').onclick=()=>{showLayer($('#player'));sizeViz();lastEl=lastRem='';tick()};
+  $('#miniMeta').onclick=$('#miniCv').onclick=openPlayer;
   $('#miniPlay').onclick=toggle;$('#bPlay').onclick=toggle;
   $('#miniPrev').onclick=prev;$('#bPrev').onclick=prev;$('#miniNext').onclick=next;$('#bNext').onclick=next;
   $('#pClose').onclick=()=>hideLayer($('#player'));
