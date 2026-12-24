@@ -29,27 +29,27 @@
  "title": {
   "text": "الشيخ عزالدين كشة",
   "effect": "shine",
-  "speed": 3,
-  "intensity": 35,
+  "speed": 5,
+  "intensity": 70,
   "colors": [
    "#7c5cff",
    "#22d3ee",
-   "#00ff00",
+   "#f5b301",
    "#ff4d6d"
   ]
  },
  "app": {
   "name": "عزالدين كشة",
-  "description": "تطبيق الشيخ عزالدين كشة يجمع محاضراته الصوتية في مكان واحد للاستماع",
+  "description": "محاضرات وخطب ودروس الشيخ عزالدين كشة",
   "artist": "الشيخ عزالدين كشة",
   "version": "1.0.0",
   "iconUrl": "",
   "coverUrl": "",
-  "splashUrl": "https://www.dropbox.com/scl/fi/e0nki1nb4ii7xax8hx54q/_.jpg?rlkey=fzsl6ibox1m1mjv82nsc2zynm&st=mju537jz&dl=0",
+  "splashUrl": "https://www.dropbox.com/scl/fi/e0nki1nb4ii7xax8hx54q/_.jpg?rlkey=fzsl6ibox1m1mjv82nsc2zynm&st=8n9mtw4f&dl=0",
   "splashText": "مؤسسة المثنى للإبداع الرقمي",
   "splashBackgroundColor": "#000000",
   "splashTextColor": "#ffffff",
-  "splashSeconds": 4
+  "splashSeconds": 5
  },
  "theme": {
   "mode": "auto",
@@ -75,7 +75,7 @@
   "sort": "added",
   "category": "all",
   "tab": "online",
-  "searchPlaceholder": "ابحث بعنوان المحاضرة أو الشيخ"
+  "searchPlaceholder": "ابحث بعنوان المحاضرة أو القارئ"
  },
  "notifications": {
   "enabled": true,
@@ -128,7 +128,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798139491165,
+ "updatedAt": 1798142511822,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  },
