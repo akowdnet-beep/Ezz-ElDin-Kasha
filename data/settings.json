@@ -127,7 +127,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798138313215,
+ "updatedAt": 1798138357949,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  },
