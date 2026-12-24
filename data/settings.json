@@ -24,7 +24,7 @@
   "size": 100,
   "borderWidth": 0,
   "borderColor": "#0000ff",
-  "shadow": 50
+  "shadow": 25
  },
  "title": {
   "text": "الشيخ عزالدين كشة",
@@ -127,7 +127,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798123977989,
+ "updatedAt": 1798124083936,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  },
