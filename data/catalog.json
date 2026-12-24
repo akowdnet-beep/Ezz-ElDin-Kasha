@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798086506719,
+ "updatedAt": 1798086689787,
  "categories": [
   {
    "id": "quran",
@@ -32,6 +32,36 @@
   }
  ],
  "items": [
+  {
+   "id": "1798086595713-1c3bu5",
+   "title": "محاضرة كيف نصلح وضعنا المعيشي",
+   "artist": "الشيخ عزالدين كشة",
+   "description": "مؤسسة المثنى للإبداع الرقمي",
+   "category": "quran",
+   "audioUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/pending/1798086595713-1c3bu5/part-000",
+   "coverUrl": null,
+   "storagePath": null,
+   "coverPath": null,
+   "duration": 4809.96,
+   "size": 96294518,
+   "mime": "audio/mpeg",
+   "published": false,
+   "source": "upload",
+   "createdAt": 1798086595713,
+   "updatedAt": 1798086595713,
+   "processing": true,
+   "pendingPublish": true,
+   "chunkPaths": [
+    "data/pending/1798086595713-1c3bu5/part-000",
+    "data/pending/1798086595713-1c3bu5/part-001",
+    "data/pending/1798086595713-1c3bu5/part-002",
+    "data/pending/1798086595713-1c3bu5/part-003",
+    "data/pending/1798086595713-1c3bu5/part-004",
+    "data/pending/1798086595713-1c3bu5/part-005",
+    "data/pending/1798086595713-1c3bu5/part-006"
+   ],
+   "manifestPath": "data/pending/1798086595713-1c3bu5.json"
+  },
   {
    "id": "1798084216696-szedbd",
    "title": "درس كيف يحفظك الله",
