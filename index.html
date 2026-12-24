@@ -1176,7 +1176,7 @@ function mqStop(el){if(el._mqAnim){try{el._mqAnim.cancel()}catch(e){}el._mqAnim=
 function setupMarquees(root){
   const cfg=mqCfg();
   (root||document).querySelectorAll('.meta .t').forEach(el=>{
-    if(mqIO&&!mqSeen.has(el)){mqSeen.add(el);mqIO.observe(el)}
+    if(mqIO&&!mqSeen.has(el)){mqSeen.add(el);mqIO.observe(el)}if(window.ResizeObserver&&!el._mqRO){el._mqRO=new ResizeObserver(()=>{const w=Math.round(el.clientWidth),p=+el.dataset.mqW||0;el.dataset.mqW=w;if(p&&Math.abs(w-p)>2){el.dataset.mqSig='';setupMarquees()}});el._mqRO.observe(el)}if(!window._mqDelayed||Date.now()-window._mqDelayed>6000){window._mqDelayed=Date.now();setTimeout(()=>{document.querySelectorAll('.meta .t').forEach(e=>e.dataset.mqSig='');setupMarquees()},1600)}
     let inner=el.querySelector(':scope > .mq-in');
     if(!inner){inner=document.createElement('span');inner.className='mq-in';inner.textContent=el.textContent;el.textContent='';el.appendChild(inner)}
     if(!el.dataset.mqHover){el.dataset.mqHover='1';
