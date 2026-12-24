@@ -261,7 +261,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
 
 <div id="app">
   <header class="hdr">
-    <h1>تطبيق الشيخ عزالدين كشة</h1>
+    <img id="appIcon" alt="" style="display:none;width:38px;height:38px;border-radius:10px;object-fit:cover"><h1 id="appName">عزالدين كشة</h1>
     <button class="ib" id="btnTheme" aria-label="تبديل الوضع"></button>
     <button class="ib" id="btnSet" aria-label="الإعدادات"></button>
   </header>
@@ -272,9 +272,10 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
       <option value="name">الاسم</option>
       <option value="duration">المدة</option>
       <option value="plays">الأكثر استماعًا</option>
+      <option value="manual">ترتيب الإدارة</option>
     </select>
   </div>
-  <nav class="tabs" id="tabs"></nav>
+  <div id="appBanner"></div><nav class="tabs" id="tabs"></nav>
   <main id="content"></main>
 </div>
 
@@ -327,6 +328,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
 </section>
 
 
+<div id="appOverlay" style="display:none;position:fixed;inset:0;z-index:200;background:var(--bg);color:var(--text);padding:calc(24px + var(--sat)) 24px calc(24px + var(--sab));text-align:center;overflow:auto"></div>
 <div class="ov" id="sheet"><div class="panel"><div class="grab"></div><h3 id="sheetTitle"></h3><div class="pbody" id="sheetBody"></div></div></div>
 <div class="ov" id="dlg"><div class="panel"><div id="dlgBody"></div></div></div>
 <div class="toast" id="toast"></div>
@@ -387,7 +389,7 @@ const savePlays=()=>{lsSet('sada.plays',Plays.local);lsSet('sada.playsPending',P
 const ridOf=t=>t.rid||String(t.id).replace(/^r:/,'');
 const playCount=t=>{const sh=Plays.shared[ridOf(t)];return sh!=null?Math.max(sh,(t.plays||0)):(t.plays||0)+(Plays.local[t.id]||0)};
 const fmtCount=n=>new Intl.NumberFormat('ar-EG').format(n||0);
-const listensLabel=t=>'🎧 '+fmtCount(playCount(t))+' استماع';
+const listensLabel=t=>(window.AppCfg&&AppCfg.features.showPlays===false)?'':'🎧 '+fmtCount(playCount(t))+' استماع';
 function applyShared(j){const c=j&&(j.counts||j.items||j);if(c&&typeof c==='object')for(const k in c){const v=typeof c[k]==='number'?c[k]:(c[k]&&+c[k].count);if(isFinite(v))Plays.shared[k]=v}
   if(j&&j.id!=null&&isFinite(+j.count))Plays.shared[j.id]=+j.count;}
 async function flushPlays(){if(!Plays.endpoint||!navigator.onLine)return;
@@ -396,14 +398,72 @@ async function flushPlays(){if(!Plays.endpoint||!navigator.onLine)return;
       if(!r.ok)break;applyShared(await r.json().catch(()=>null));Plays.pending.shift();savePlays();
     }catch(e){break}}
   updateNow();if(S.tab==='online')render();}
-let _counterAt=0;async function loadCounterSettings(){if(Date.now()-_counterAt<300000)return;_counterAt=Date.now();try{
-    const u=CATALOG_URL.replace(/catalog\.json$/,'settings.json');
-    const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
-    const j=await r.json(),ep=(j.counter&&j.counter.endpoint)||j.playsEndpoint||'';
-    if(okUrl(ep)){Plays.endpoint=ep;
-      const g=await fetch(ep,{cache:'no-store'});if(g.ok)applyShared(await g.json().catch(()=>null));
-      flushPlays();render();updateNow();}
-  }catch(e){}}
+let _counterAt=0;
+/* ===== إعدادات الإدارة الشاملة: data/settings.json — تُقرأ كل دورة تحديث (20 ثانية) ===== */
+const AppCfg={app:{name:'عزالدين كشة',description:'',artist:'الشيخ عزالدين كشة',version:'1.0.0',iconUrl:'',coverUrl:'',splashUrl:'',splashText:'',splashSeconds:2},
+theme:{mode:'auto',accent:'',accent2:'',bg:'',surface:'',text:''},
+features:{search:true,sort:true,favorites:true,playlists:true,saved:true,download:true,offline:true,featuredFirst:true,showPlays:true,showCategories:true},
+defaults:{sort:'added',category:'all',tab:'online',searchPlaceholder:''},
+notifications:{enabled:true,title:'محاضرة جديدة',body:'',newLectureText:''},
+contact:{},privacy:{url:'',text:''},maintenance:{enabled:false,title:'',message:''},
+update:{enabled:false,latestVersion:'',minVersion:'',message:'',url:'',force:false},
+announcement:{enabled:false,title:'',message:'',url:'',button:'فتح'}};
+window.AppCfg=AppCfg;
+const mergeCfg=(d,o)=>{if(o&&typeof o==='object')for(const k in o){if(d[k]&&typeof d[k]==='object'&&o[k]&&typeof o[k]==='object')mergeCfg(d[k],o[k]);else d[k]=o[k]}return d};
+let _cfgSig='',_splashShown=false,_defaultsApplied=false;
+function applyAppCfg(){
+ const ap=AppCfg.app,th=AppCfg.theme,ft=AppCfg.features,df=AppCfg.defaults;
+ document.title=ap.name||'عزالدين كشة';const h=$('#appName');if(h)h.textContent=ap.name||'عزالدين كشة';
+ const ic=$('#appIcon');if(ic){if(okUrl(ap.iconUrl)){ic.src=ap.iconUrl;ic.style.display=''}else ic.style.display='none'}
+ const root=document.documentElement;
+ if(th.accent)root.style.setProperty('--accent',th.accent);
+ if(th.accent2)root.style.setProperty('--accent2',th.accent2);
+ if(th.bg)root.style.setProperty('--bg',th.bg);
+ if(th.surface)root.style.setProperty('--surface',th.surface);
+ if(th.text)root.style.setProperty('--text',th.text);
+ if(th.mode==='dark'||th.mode==='light'){S.set.theme=th.mode;applyTheme()}
+ const q=$('#q');if(q&&df.searchPlaceholder)q.placeholder=df.searchPlaceholder;
+ const tb=document.querySelector('.toolbar');if(tb)tb.style.display=(ft.search===false&&ft.sort===false)?'none':'';
+ const sr=q&&q.closest('.search');if(sr)sr.style.display=ft.search===false?'none':'';
+ const so=$('#sort');if(so)so.style.display=ft.sort===false?'none':'';
+ const dl=$('#bDl');if(dl)dl.style.display=ft.download===false?'none':'';
+ const sv=$('#bSave');if(sv)sv.style.display=ft.offline===false?'none':'';
+ if(!_defaultsApplied){_defaultsApplied=true;
+   if(df.sort&&!lsGet('sada.set',{}).sort){S.set.sort=df.sort;if(so)so.value=df.sort}
+   if(df.category&&df.category!=='all'&&!localStorage.getItem('sada.cat'))Remote.cat=df.category;
+   if(df.tab&&['online','saved','fav','pls'].includes(df.tab)){S.tab=df.tab;renderTabs()}}
+ const bn=$('#appBanner');let bh='';
+ const an=AppCfg.announcement,up=AppCfg.update;
+ if(an.enabled&&(an.title||an.message))bh+=`<div class="card" style="margin:4px 16px;padding:12px"><b>${esc(an.title||'')}</b><div>${esc(an.message||'')}</div>${okUrl(an.url)?`<a class="btn sm" href="${esc(an.url)}" target="_blank" rel="noopener">${esc(an.button||'فتح')}</a>`:''}</div>`;
+ else if(ap.description)bh+=`<div style="margin:2px 16px;color:var(--muted);font-size:13px">${esc(ap.description)}</div>`;
+ if(up.enabled&&!up.force&&(up.message||up.latestVersion))bh+=`<div class="card" style="margin:4px 16px;padding:12px"><b>تحديث ${esc(up.latestVersion||'')}</b><div>${esc(up.message||'')}</div>${okUrl(up.url)?`<a class="btn sm" href="${esc(up.url)}" target="_blank" rel="noopener">حدّث الآن</a>`:''}</div>`;
+ if(bn&&bn.innerHTML!==bh)bn.innerHTML=bh;
+ const ov=$('#appOverlay'),mt=AppCfg.maintenance;
+ if(mt.enabled){ov.style.display='block';ov.innerHTML=`<div style="max-width:520px;margin:18vh auto"><h2>${esc(mt.title||'صيانة مؤقتة')}</h2><p>${esc(mt.message||'')}</p></div>`;return}
+ if(up.enabled&&up.force){ov.style.display='block';ov.innerHTML=`<div style="max-width:520px;margin:18vh auto"><h2>يلزم التحديث</h2><p>${esc(up.message||'حدّث التطبيق للمتابعة')}</p>${okUrl(up.url)?`<a class="btn" href="${esc(up.url)}" target="_blank" rel="noopener">حدّث الآن</a>`:''}</div>`;return}
+ if(!_splashShown&&(okUrl(ap.splashUrl)||ap.splashText)&&(ap.splashSeconds>0)){
+   _splashShown=true;ov.style.display='block';
+   ov.innerHTML=`<div style="max-width:520px;margin:12vh auto">${okUrl(ap.splashUrl)?`<img src="${esc(ap.splashUrl)}" alt="" style="max-width:100%;border-radius:20px">`:''}<h2>${esc(ap.name||'')}</h2><p>${esc(ap.splashText||'')}</p></div>`;
+   setTimeout(()=>{if(!AppCfg.maintenance.enabled&&!(AppCfg.update.enabled&&AppCfg.update.force))ov.style.display='none'},Math.min(10,ap.splashSeconds)*1000);
+ }else if(ov.style.display==='block'&&_splashShown&&!mt.enabled)ov.style.display='none';
+ renderTabs();if(S.tab==='online'&&!S.detail)render();
+}
+async function loadAppSettings(){
+ try{
+  const u=CATALOG_URL.replace(/catalog\.json$/,'settings.json');
+  const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+  const j=await r.json();if(!j||typeof j!=='object')return;
+  const sig=JSON.stringify(j);const changed=sig!==_cfgSig;_cfgSig=sig;
+  mergeCfg(AppCfg,j);
+  const ep=(j.counter&&j.counter.endpoint)||j.playsEndpoint||'';
+  if(okUrl(ep)&&ep!==Plays.endpoint){Plays.endpoint=ep;flushPlays()}
+  if(changed)applyAppCfg();
+  if(Plays.endpoint&&Date.now()-_counterAt>60000){_counterAt=Date.now();
+    const g=await fetch(Plays.endpoint,{cache:'no-store'});if(g.ok){applyShared(await g.json().catch(()=>null));updateNow();if(S.tab==='online')render()}}
+ }catch(e){}
+}
+
+async function loadCounterSettings(){return loadAppSettings()}
 function recordPlay(t){Plays.local[t.id]=(Plays.local[t.id]||0)+1;
   if(Plays.endpoint||true)Plays.pending.push({id:ridOf(t),eventId:uid()+uid()});
   if(Plays.pending.length>200)Plays.pending=Plays.pending.slice(-200);
@@ -996,9 +1056,9 @@ const TABS=[['online','الصوتيات'],['saved','المحفوظة'],['fav','�
 let CATS=[['quran','القرآن الكريم'],['lectures','المحاضرات'],['anasheed','الأناشيد'],['lessons','الدروس'],['audiobooks','الكتب الصوتية'],['other','أخرى']];
 const cleanCats=a=>Array.isArray(a)&&a.length?a.filter(x=>x&&x.id&&x.name).map(x=>[String(x.id),String(x.name)]):CATS;
 const catLabel=k=>(CATS.find(c=>c[0]===k)||['',k||'أخرى'])[1];
-function sortFn(){const s=S.set.sort;return s==='name'?(a,b)=>a.title.localeCompare(b.title,'ar'):s==='duration'?(a,b)=>(b.duration||0)-(a.duration||0):s==='plays'?(a,b)=>playCount(b)-playCount(a):(a,b)=>b.added-a.added}
+function sortFn(){const s=S.set.sort;return s==='manual'?(a,b)=>((a.order||1e9)-(b.order||1e9))||(b.added-a.added):s==='name'?(a,b)=>a.title.localeCompare(b.title,'ar'):s==='duration'?(a,b)=>(b.duration||0)-(a.duration||0):s==='plays'?(a,b)=>playCount(b)-playCount(a):(a,b)=>b.added-a.added}
 const sortedAll=()=>[...Remote.list].sort(sortFn());
-function coverHTML(t){return t&&t.cover?`<img src="${esc(t.cover)}" alt="" loading="lazy">`:`<div class="ph" style="--h:${hue(t?t.id:'0')}">${ico('music')}</div>`}
+function coverHTML(t){const dc=window.AppCfg&&AppCfg.app.coverUrl;return t&&t.cover?`<img src="${esc(t.cover)}" alt="" loading="lazy">`:dc?`<img src="${esc(dc)}" alt="" loading="lazy">`:`<div class="ph" style="--h:${hue(t?t.id:'0')}">${ico('music')}</div>`}
 function getView(){
   const q=S.q.trim().toLowerCase();
   const match=t=>!q||[t.title,t.artist,t.album,t.desc].some(x=>x&&String(x).toLowerCase().includes(q));
@@ -1011,7 +1071,7 @@ function getView(){
     case 'saved':return {type:'tracks',items:[...Off.map.entries()].filter(([,o])=>o.state==='saved').map(([id])=>getT(id)).filter(Boolean).filter(match).sort(sf)};
     case 'fav':return {type:'tracks',items:[...Lib.fav].map(getT).filter(Boolean).filter(match).sort(sf)};
     case 'pls':return {type:'pls',items:Lib.pls.filter(p=>!q||p.name.toLowerCase().includes(q))};
-    default:return {type:'tracks',online:true,items:Remote.list.filter(t=>(Remote.cat==='all'||t.cat===Remote.cat)&&match(t)).sort((a,b)=>((b.featured?1:0)-(a.featured?1:0))||sf(a,b))};
+    default:return {type:'tracks',online:true,items:Remote.list.filter(t=>(Remote.cat==='all'||t.cat===Remote.cat)&&match(t)).sort((a,b)=>(((window.AppCfg&&AppCfg.features.featuredFirst===false)?0:((b.featured?1:0)-(a.featured?1:0)))||sf(a,b)))};
   }
 }
 const rowSub=t=>`${t.artist||'فنان غير معروف'}${t.remote?' • '+catLabel(t.cat):''} • ${fmt(t.duration)} • ${listensLabel(t)}`;
@@ -1030,7 +1090,7 @@ function onlineHead(){
   else if(Remote.state==='error')st='تعذر التحميل';
   else if(Remote.state==='stale')st='تعذر التحديث — يُعرض آخر محتوى محفوظ';
   else if(Remote.time)st='آخر تحديث: '+new Date(Remote.time).toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'});
-  const chips=[['all','الكل']].concat(CATS).map(([k,n])=>`<button class="chip${Remote.cat===k?' on':''}" data-cat="${k}">${n}</button>`).join('');
+  const chips=(window.AppCfg&&AppCfg.features.showCategories===false)?[]:[['all','الكل']].concat(CATS).map(([k,n])=>`<button class="chip${Remote.cat===k?' on':''}" data-cat="${k}">${n}</button>`).join('');
   return `<div class="chips scroll">${chips}</div><div class="bar2"><span>${esc(st)}</span><button class="btn sm ghost" data-act="rload"${Remote.busy?' disabled':''}>${ico('refresh')} تحديث المحتوى</button></div>`;
 }
 function onlineEmpty(){
@@ -1087,7 +1147,7 @@ function render(){
       if(r.left<b.left||r.right>b.right)on.scrollIntoView({inline:'center',block:'nearest'});}}
   requestAnimationFrame(()=>setupMarquees(c));
 }
-function renderTabs(){$('#tabs').innerHTML=TABS.map(([k,n])=>`<button class="tab${S.tab===k&&!S.detail?' on':''}" data-tab="${k}">${n}${k==='online'&&Remote.newN>0&&S.tab!=='online'?`<span class="dot">${Remote.newN}</span>`:''}</button>`).join('')}
+function renderTabs(){const ft=(window.AppCfg&&AppCfg.features)||{};$('#tabs').innerHTML=TABS.filter(([k])=>k==='online'||(k==='saved'&&ft.saved!==false)||(k==='fav'&&ft.favorites!==false)||(k==='pls'&&ft.playlists!==false)).map(([k,n])=>`<button class="tab${S.tab===k&&!S.detail?' on':''}" data-tab="${k}">${n}${k==='online'&&Remote.newN>0&&S.tab!=='online'?`<span class="dot">${Remote.newN}</span>`:''}</button>`).join('')}
 
 /* ============ تحديث واجهة التشغيل (بدون إعادة بناء القائمة) ============ */
 function updateNow(){
@@ -1205,7 +1265,11 @@ function openSettings(){
     <div class="vhint">شكل المرئيات (ويمكنك لمس الرسم في شاشة التشغيل لتبديله)</div>
     <div class="chips">${VSTY.map(([k,n])=>`<button class="chip${(s.vizStyle||'bars')===k?' on':''}" data-vs="${k}">${n}</button>`).join('')}</div>
     <label class="opt"><span>التحديث التلقائي للمحتوى المنشور<br><small style="color:var(--muted)">يظهر ما يُنشر من الإدارة فورًا دون الخروج من التطبيق</small></span><span class="sw"><input type="checkbox" data-k="live" ${s.live!==false?'checked':''}><i></i></span></label>
+    <div class="note"><b>${esc(AppCfg.app.name||'')}</b>${AppCfg.app.version?' • إصدار '+esc(AppCfg.app.version):''}<br>${esc(AppCfg.app.description||'')}</div>
     <div class="menu">
+      <button data-x="contact">${ico('info')} التواصل والروابط</button>
+      <button data-x="privacy">${ico('lock')} سياسة الخصوصية</button>
+      <button data-x="notif">${ico('refresh')} تفعيل إشعارات المحاضرات الجديدة</button>
       <button data-x="remote">${ico('cloud')} تحديث المحتوى المنشور (الإنترنت)</button>
     </div>
     <div class="note">المعالج الصوتي: ${FX.ok===true?'يعمل (معادل / Bass / محيطي)':FX.ok===false?'غير مدعوم في هذه البيئة':'يبدأ مع أول تشغيل'}<br>المحتوى المنشور: ${remoteOK()?'مُعدّ':'غير مُعدّ'}</div>`,b=>{
@@ -1214,7 +1278,10 @@ function openSettings(){
       saveSet()});
     b.addEventListener('click',e=>{const vs=e.target.closest('[data-vs]');if(vs){s.vizStyle=vs.dataset.vs;saveSet();b.querySelectorAll('[data-vs]').forEach(c=>c.classList.toggle('on',c===vs));return}
       const x=e.target.closest('[data-x]');if(!x)return;hideLayer(sheet);
-      if(x.dataset.x==='remote'){NC.clear();lsSet('sada.nocors',[]);remoteOK()?loadRemote(true):toast('رابط الكتالوج غير مضبوط')}});
+      if(x.dataset.x==='remote'){NC.clear();lsSet('sada.nocors',[]);remoteOK()?loadRemote(true):toast('رابط الكتالوج غير مضبوط')}
+      else if(x.dataset.x==='notif'){if('Notification'in window)Notification.requestPermission().then(p=>toast(p==='granted'?'تم تفعيل الإشعارات':'لم تُفعَّل الإشعارات'));else toast('الإشعارات غير مدعومة هنا')}
+      else if(x.dataset.x==='contact'){const c=AppCfg.contact||{},L=[['البريد',c.email?'mailto:'+c.email:''],['الهاتف',c.phone?'tel:'+c.phone:''],['واتساب',okUrl(c.whatsapp)?c.whatsapp:(c.whatsapp?'https://wa.me/'+String(c.whatsapp).replace(/[^0-9]/g,''):'')],['الموقع',c.website],['فيسبوك',c.facebook],['يوتيوب',c.youtube],['تيك توك',c.tiktok],['تليجرام',c.telegram],['X',c.x]].filter(z=>z[1]);openSheet('التواصل والروابط',L.length?'<div class="menu">'+L.map(z=>`<a class="btn ghost" style="display:block;margin:6px 0;text-align:center" href="${esc(z[1])}" target="_blank" rel="noopener">${esc(z[0])}</a>`).join('')+'</div>':'<div class="empty">لا توجد روابط تواصل بعد.</div>')}
+      else if(x.dataset.x==='privacy'){const p=AppCfg.privacy||{};openSheet('سياسة الخصوصية',(p.text?`<div style="white-space:pre-wrap;line-height:1.9">${esc(p.text)}</div>`:'')+(okUrl(p.url)?`<p><a class="btn sm" href="${esc(p.url)}" target="_blank" rel="noopener">فتح سياسة الخصوصية</a></p>`:'<div class="empty">لا توجد سياسة خصوصية بعد.</div>'))}});
   });
 }
 function applyTheme(){
@@ -1235,7 +1302,7 @@ function friendly(e){
   return m;
 }
 const rtrack=r=>({id:'r:'+r.id,rid:r.id,remote:true,title:r.title||'بدون عنوان',artist:r.artist||'',album:catLabel(r.category),cat:r.category||'other',desc:r.description||'',
-  cover:okUrl(r.coverUrl)?r.coverUrl:null,url:r.audioUrl,duration:+r.duration||0,size:+r.size||0,type:r.mime||'',folder:'',added:+r.createdAt||Date.parse(r.createdAt)||0,plays:+r.plays||+r.listenCount||0,lastPlayed:0,upd:+r.updatedAt||0,featured:!!r.featured});
+  cover:okUrl(r.coverUrl)?r.coverUrl:null,url:r.audioUrl,duration:+r.duration||0,size:+r.size||0,type:r.mime||'',folder:'',added:+r.createdAt||Date.parse(r.createdAt)||0,plays:+r.plays||+r.listenCount||0,lastPlayed:0,upd:+r.updatedAt||0,featured:!!r.featured,order:+r.order||0});
 const remoteSig=()=>Remote.list.map(t=>t.id+':'+t.upd+':'+(t.featured?1:0)).join('|');
 function setCatalog(rows){
   const old=Remote.map;
@@ -1267,7 +1334,8 @@ async function loadRemote(manual){
     const fresh=Remote.list.filter(t=>!prev.has(t.id));
     if(prev.size&&fresh.length){
       fresh.forEach(t=>Remote.freshIds.add(t.id));if(S.tab!=='online')Remote.newN+=fresh.length;
-      toast(fresh.length===1?'أُضيف الآن: '+fresh[0].title:'أُضيف الآن '+fresh.length+' مقاطع جديدة');renderTabs();
+      const _nt=AppCfg.notifications;const _msg=fresh.length===1?((_nt.newLectureText||'أُضيف الآن: {title}').replace('{title}',fresh[0].title)):('أُضيف الآن '+fresh.length+' مقاطع جديدة');toast(_msg);renderTabs();
+      if(_nt.enabled!==false&&'Notification'in window&&Notification.permission==='granted'){try{new Notification(_nt.title||'محاضرة جديدة',{body:fresh.length===1?fresh[0].title:(_nt.body||_msg),icon:okUrl(AppCfg.app.iconUrl)?AppCfg.app.iconUrl:undefined})}catch(e){}}
     }
     Remote.time=Date.now();Remote.state='ok';Remote.err='';loadCounterSettings();
     try{const js=JSON.stringify({time:Remote.time,rows,categories:CATS.map(([id,name])=>({id,name}))});if(js.length<4000000)localStorage.setItem('sada.remote',js)}catch(e){}
@@ -1364,7 +1432,7 @@ async function init(){
     await load(last.id,{autoplay:false,startAt:last.pos||0});
   }
   updateNow();
-  if(remoteOK()&&navigator.onLine)loadRemote(false);
+  loadAppSettings();if(remoteOK()&&navigator.onLine)loadRemote(false);
   pollLoop();
 }
 init();
