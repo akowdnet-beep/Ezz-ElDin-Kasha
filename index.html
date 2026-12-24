@@ -70,23 +70,23 @@ select{background:var(--surface);border:1px solid var(--line);border-radius:14px
 .mini .prog i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(270deg,var(--accent),var(--accent2))}
 .pbtn{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#5b8cff);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .pbtn:active{transform:scale(.93)}
-/* شاشة التشغيل: العناصر لا تنكمش، والشاشة تتمرر عند الحاجة بدل قص الشريط */
-#player{position:fixed;inset:0;height:100dvh;z-index:20;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(2px,1.2dvh,14px);background:var(--bg);transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);visibility:hidden;overflow-y:auto;overflow-x:hidden;padding:max(10px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right),calc((100vw - 680px)/2)) calc(14px + var(--sb)) max(20px,env(safe-area-inset-left),calc((100vw - 680px)/2))}
+/* شاشة التشغيل ثابتة: كل العناصر داخل 100dvh بلا تمرير، والغلاف يصغر ليستوعب الباقي */
+#player{position:fixed;inset:0;height:100dvh;z-index:20;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(0px,.7dvh,8px);background:var(--bg);transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);visibility:hidden;overflow:hidden;padding:max(8px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right),calc((100vw - 680px)/2)) calc(10px + var(--sb)) max(20px,env(safe-area-inset-left),calc((100vw - 680px)/2))}
 #player.open{transform:none;visibility:visible}
 #player::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--accent) 35%,transparent),transparent 60%);pointer-events:none}
 #player>*{position:relative;flex:none}
 .ptop{display:flex;align-items:center;justify-content:space-between}
 .ptop span{color:var(--muted);font-size:13px}
-.big{width:min(88vw,46dvh,520px);aspect-ratio:1;margin:0 auto;flex:none;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);transition:transform .4s}
+.big{width:min(88vw,calc(100dvh - 500px),520px);min-width:120px;aspect-ratio:1;margin:0 auto;flex:none;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);transition:transform .4s}
 .big.paused{transform:scale(.9)}
 .big img{width:100%;height:100%;object-fit:cover}
 .big .ph .ic{width:30%;height:30%}
-#viz{width:100%;height:clamp(44px,9dvh,110px);display:block;cursor:pointer;flex:none}
-.ptitle{display:flex;align-items:center;gap:8px;margin-top:4px}
+#viz{width:100%;height:clamp(26px,5.5dvh,56px);display:block;cursor:pointer;flex:none}
+.ptitle{display:flex;align-items:center;gap:8px}
 .ptitle .meta .t{font-size:20px;font-weight:700}
 .ptitle .meta .s{font-size:14px}
-.pstat{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;padding:8px 12px;border-radius:12px;background:var(--surface2);font-size:13px}
-.seek{margin-top:10px}
+.pstat{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 12px;border-radius:12px;background:var(--surface2);font-size:13px}
+.seek{}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;direction:rtl;margin:0;touch-action:pan-y}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(to left,var(--accent) var(--p,0%),var(--line) var(--p,0%))}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;margin-top:-7px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
@@ -95,7 +95,7 @@ input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:v
 input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 /* منزلق مخصص (شريط التقدم والصوت): يعتمد على النسبة المئوية والخصائص المنطقية فلا يتأثر بالاتجاه ولا بحجم الشاشة،
    وهامشه الجانبي بقدر نصف المقبض فلا يُقص المقبض عند أي طرف */
-.sl{position:relative;height:34px;margin:0 12px;touch-action:none;cursor:pointer;outline:0;user-select:none;-webkit-user-select:none}
+.sl{position:relative;height:30px;margin:0 12px;touch-action:none;cursor:pointer;outline:0;user-select:none;-webkit-user-select:none}
 .sl::before{content:"";position:absolute;inset-inline:0;top:50%;height:6px;margin-top:-3px;border-radius:6px;background:var(--line)}
 .sl-fill{position:absolute;top:50%;inset-inline-start:0;width:0;height:6px;margin-top:-3px;border-radius:6px;background:linear-gradient(to left,var(--accent),var(--accent2))}
 .sl-thumb{position:absolute;top:50%;inset-inline-start:0;width:20px;height:20px;margin-top:-10px;margin-inline-start:-10px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.4);transition:transform .12s}
@@ -103,15 +103,15 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
 .sl:focus-visible .sl-thumb{outline:2px solid var(--accent);outline-offset:2px}
 .times{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px;padding-inline:2px}
 .times span{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
-.ctrls{display:flex;align-items:center;justify-content:space-between;margin:6px 0}
+.ctrls{display:flex;align-items:center;justify-content:space-between}
 .ctrls .ib{width:48px;height:48px}
 .ctrls .ic.lg{width:30px;height:30px}
 .pbtn.xl{width:68px;height:68px}.pbtn.xl .ic{width:34px;height:34px}
-.extra{display:flex;justify-content:space-around;margin-top:2px}
-.vol{display:flex;align-items:center;gap:6px;color:var(--muted);margin-top:4px}
+.extra{display:flex;justify-content:space-around}
+.vol{display:flex;align-items:center;gap:6px;color:var(--muted)}
 .vol .sl{flex:1}
-.dlrow{display:flex;gap:10px;margin-top:2px}
-.dlbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 8px;border-radius:14px;background:var(--surface2);font-weight:700;font-size:14px;min-height:48px}
+.dlrow{display:flex;gap:10px}
+.dlbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 8px;border-radius:14px;background:var(--surface2);font-weight:700;font-size:14px;min-height:44px}
 .dlbtn:active{transform:scale(.98)}
 .dlbtn.saved{background:color-mix(in srgb,#22c55e 22%,transparent);color:#22c55e}
 .dlbtn:disabled{opacity:.65}
@@ -120,10 +120,10 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
 .dlprog.on{display:block}
 .savedb{font-size:10.5px;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,#22c55e 22%,transparent);color:#22c55e;margin-inline-start:6px;vertical-align:middle;font-weight:600}
 .row .ib.saved{color:#22c55e}
-@media (min-height:900px){.ptitle .meta .t{font-size:23px}.ctrls .ib{width:56px;height:56px}.pbtn.xl{width:80px;height:80px}.extra .ib{width:52px;height:52px}}
+@media (min-height:900px){.big{width:min(88vw,calc(100dvh - 520px),520px)}.ptitle .meta .t{font-size:23px}.ctrls .ib{width:56px;height:56px}.pbtn.xl{width:80px;height:80px}.extra .ib{width:52px;height:52px}}
 /* شاشات قصيرة: نصغّر الغلاف والمرئيات حتى يبقى الشريط وأزرار التحكم ظاهرة دائمًا بلا تمرير */
-@media (max-height:720px){.big{width:min(72vw,32dvh,340px)}#viz{height:36px}.ptitle .meta .t{font-size:18px}.dlbtn{padding:9px 6px;min-height:42px}}
-@media (max-height:600px){#viz{display:none!important}.big{width:min(56vw,26dvh,260px)}.pbtn.xl{width:60px;height:60px}.ctrls .ib{width:44px;height:44px}}
+@media (max-height:760px){.big{width:min(80vw,calc(100dvh - 452px),340px)}#viz{height:30px}.ptitle .meta .t{font-size:18px}.ptitle .meta .s{font-size:13px}.dlbtn{padding:7px 6px;min-height:40px}.pbtn.xl{width:60px;height:60px}.ctrls .ib{width:44px;height:44px}.extra .ib{width:38px;height:38px}.sl{height:26px}}
+@media (max-height:640px){#viz{display:none!important}.big{width:min(64vw,calc(100dvh - 408px),260px)}.pbtn.xl{width:54px;height:54px}.ctrls .ib{width:40px;height:40px}.extra .ib{width:34px;height:34px}.dlbtn{min-height:36px;font-size:13px}.ptitle .meta .t{font-size:16px}}
 @media (orientation:landscape) and (max-height:540px){
   #player{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);column-gap:28px;align-content:space-between;padding-inline:max(24px,env(safe-area-inset-left)) max(24px,env(safe-area-inset-right))}
   #player>*{grid-column:2}
