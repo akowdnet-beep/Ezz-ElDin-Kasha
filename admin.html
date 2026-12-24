@@ -841,13 +841,13 @@ async function saveLink(){
 }
 /* ---------- إدارة التصنيفات ---------- */
 function drawCategories(){
-  const rows=CATS.map(([id,name])=>{const count=St.items.filter(x=>x.category===id).length;return `<div class="row" style="align-items:center"><div class="grow"><b>${esc(name)}</b><div class="note">${count} ملف صوتي • المعرف: <code>${esc(id)}</code></div></div><button class="btn sm ghost" data-a="catEdit" data-id="${esc(id)}">تعديل الاسم</button><button class="btn sm danger" data-a="catDel" data-id="${esc(id)}">حذف</button></div>`}).join('');
-  $('#pane').innerHTML=`<div class="card"><h3>إدارة التصنيفات</h3><div class="note">أضف تصنيفات جديدة أو غيّر أسماء الحالية أو احذف غير المستخدم. ستظهر التغييرات تلقائيًا في تطبيق المستمعين بعد تحديث الكتالوج.</div><button class="btn" data-a="catAdd">＋ إضافة تصنيف جديد</button></div><div class="card"><h3>التصنيفات الحالية (${CATS.length})</h3>${rows||'<div class="empty">لا توجد تصنيفات</div>'}</div>`;
+  const rows=CATS.map(([id,name],i)=>{const count=St.items.filter(x=>x.category===id).length,dis=(c)=>c?' disabled style="opacity:.35"':'';return `<div class="row" style="align-items:center;flex-wrap:wrap"><div class="grow"><b>${i+1}. ${esc(name)}</b><div class="note">${count} ملف صوتي • المعرف: <code>${esc(id)}</code></div></div><button class="btn sm ghost" data-a="catFirst" data-id="${esc(id)}"${dis(i===0)} title="جعله أولًا">⏫ أول</button><button class="btn sm ghost" data-a="catUp" data-id="${esc(id)}"${dis(i===0)} title="تقديم">▲</button><button class="btn sm ghost" data-a="catDown" data-id="${esc(id)}"${dis(i===CATS.length-1)} title="تأخير">▼</button><button class="btn sm ghost" data-a="catLast" data-id="${esc(id)}"${dis(i===CATS.length-1)} title="جعله أخيرًا">⏬ آخر</button><button class="btn sm ghost" data-a="catEdit" data-id="${esc(id)}">تعديل الاسم</button><button class="btn sm danger" data-a="catDel" data-id="${esc(id)}">حذف</button></div>`}).join('');
+  $('#pane').innerHTML=`<div class="card"><h3>إدارة التصنيفات</h3><div class="note">أضف تصنيفات جديدة أو غيّر أسماء الحالية أو احذف غير المستخدم، ورتّبها بأزرار «أول / ▲ / ▼ / آخر» — هذا هو ترتيب ظهورها في التطبيق. ستظهر التغييرات تلقائيًا في تطبيق المستمعين بعد تحديث الكتالوج.</div><button class="btn" data-a="catAdd">＋ إضافة تصنيف جديد</button></div><div class="card"><h3>التصنيفات الحالية (${CATS.length})</h3>${rows||'<div class="empty">لا توجد تصنيفات</div>'}</div>`;
 }
 async function saveCategories(next,msg){
   if(!next.length){toast('يجب الإبقاء على تصنيف واحد على الأقل');return}
   const old=CATS;CATS=next;St.categories=CATS;
-  try{await commitChanges(msg,{categories:CATS.map(([id,name])=>({id,name})),mutate:a=>a});St.cat='all';drawCategories();toast('تم حفظ التصنيفات ونشرها');}
+  try{await commitChanges(msg,{categories:CATS.map(([id,name])=>({id,name})),mutate:a=>a});if(St.cat!=='all'&&!CATS.some(c=>c[0]===St.cat))St.cat='all';drawCategories();toast('تم حفظ التصنيفات ونشرها');}
   catch(e){CATS=old;St.categories=old;toast(friendly(e));}
 }
 function categoryAction(act,id){
@@ -858,6 +858,13 @@ function categoryAction(act,id){
     saveCategories([...CATS,[key,n]],'إضافة تصنيف: '+n);return;
   }
   const at=CATS.findIndex(x=>x[0]===id);if(at<0)return;
+  if(act==='catFirst'||act==='catLast'||act==='catUp'||act==='catDown'){
+    const next=[...CATS],item=next.splice(at,1)[0];
+    const to=act==='catFirst'?0:act==='catLast'?next.length:act==='catUp'?at-1:at+1;
+    if(to<0||to>next.length)return;
+    next.splice(to,0,item);
+    saveCategories(next,'ترتيب التصنيفات: '+item[1]);return;
+  }
   if(act==='catEdit'){
     const name=prompt('تعديل اسم التصنيف:',CATS[at][1]);if(!name||!name.trim())return;
     const next=CATS.map((x,i)=>i===at?[x[0],name.trim()]:x);saveCategories(next,'تعديل تصنيف');
@@ -1082,7 +1089,7 @@ root.addEventListener('click',async e=>{
   const sg=e.target.closest('[data-seg]');if(sg){St.vis=sg.dataset.seg;drawList();return}
   const cc=e.target.closest('[data-cc]');if(cc){St.cat=cc.dataset.cc;drawList();return}
   const a=e.target.closest('[data-a]');if(!a)return;const act=a.dataset.a,row=e.target.closest('.row'),id=row&&row.dataset.id,it=id&&St.items.find(x=>x.id===id);
-  if(act==='catAdd'||act==='catEdit'||act==='catDel'){categoryAction(act,a.dataset.id);return}
+  if(act==='catAdd'||act==='catEdit'||act==='catDel'||act==='catFirst'||act==='catLast'||act==='catUp'||act==='catDown'){categoryAction(act,a.dataset.id);return}
   if(act==='reload')loadCatalog();
   else if(act==='logout')logout();
   else if(act==='sel'||(act==='selall')){
