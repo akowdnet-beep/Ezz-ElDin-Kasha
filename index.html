@@ -409,9 +409,9 @@ const aLoc=$('#audio'),aRem=$('#audioR'),aFx=$('#audioF');let audio=aLoc;
   el.autoplay=false;
 });
 
-const DEF={theme:'dark',viz:true,volume:1,repeat:'off',shuffle:false,sort:'added',eqOn:true,preset:'flat',gains:[0,0,0,0,0],bass:0,virt:0,vizStyle:'wave',live:true};
+const DEF={theme:'dark',viz:true,volume:1,repeat:'off',shuffle:false,sort:'added',eqOn:true,preset:'flat',gains:[0,0,0,0,0],bass:0,virt:0,vizStyle:'bars',live:true};
 const S={set:Object.assign({},DEF,lsGet('sada.set',{})),q:'',tab:'online',detail:null,limit:300,items:[]};
-const saveSet=()=>lsSet('sada.set',S.set);if(!S.set.vizWaveV3){S.set.vizStyle='wave';S.set.vizWaveV3=1;saveSet()}
+const saveSet=()=>lsSet('sada.set',S.set);if(!S.set.vizBarsV4){S.set.vizStyle='bars';S.set.vizBarsV4=1;saveSet()}
 const Lib={fav:new Set(lsGet('sada.fav',[])),pls:lsGet('sada.pls',[])};
 const saveFav=()=>lsSet('sada.fav',[...Lib.fav]);
 const savePls=()=>lsSet('sada.pls',Lib.pls);
@@ -1041,7 +1041,7 @@ function spectrum(n){
 }
 function vizLoop(id,once){
   vizStatic=!!once;if(!once&&(!vizRun||id!==vizId))return;
-  const st=S.set.vizStyle||'wave',N=st==='wave'?48:32,W=cv.width,H=cv.height,r=window.devicePixelRatio||1;
+  const st=S.set.vizStyle||'bars',N=st==='wave'?48:32,W=cv.width,H=cv.height,r=window.devicePixelRatio||1;
   if(once){for(let k=0;k<14;k++)spectrum(N)}else spectrum(N);cx.clearRect(0,0,W,H);
   const g=cx.createLinearGradient(0,0,W,0);g.addColorStop(0,vizCol.b);g.addColorStop(1,vizCol.a);cx.fillStyle=g;cx.strokeStyle=g;
   const px=i=>W-(i+.5)*W/N,bw=W/N;
@@ -1061,7 +1061,7 @@ function vizLoop(id,once){
   pcov.style.setProperty('--pu',(vizPu*vizPu*1.2).toFixed(3));
   if(!once)requestAnimationFrame(()=>vizLoop(id));
 }
-cv.addEventListener('click',()=>{const i=VSTY.findIndex(x=>x[0]===(S.set.vizStyle||'wave'));const n=VSTY[(i+1)%VSTY.length];S.set.vizStyle=n[0];saveSet();vizCheck();toast('شكل المرئيات: '+n[1])});
+cv.addEventListener('click',()=>{const i=VSTY.findIndex(x=>x[0]===(S.set.vizStyle||'bars'));const n=VSTY[(i+1)%VSTY.length];S.set.vizStyle=n[0];saveSet();vizCheck();toast('شكل المرئيات: '+n[1])});
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden)saveLast();
   else{
@@ -1360,7 +1360,7 @@ function openSettings(){
     <label class="opt"><span>الوضع الليلي</span><span class="sw"><input type="checkbox" data-k="theme" ${s.theme==='dark'?'checked':''}><i></i></span></label>
     <label class="opt"><span>المرئيات المتحركة أثناء التشغيل</span><span class="sw"><input type="checkbox" data-k="viz" ${s.viz?'checked':''}><i></i></span></label>
     <div class="vhint">شكل المرئيات (ويمكنك لمس الرسم في شاشة التشغيل لتبديله)</div>
-    <div class="chips">${VSTY.map(([k,n])=>`<button class="chip${(s.vizStyle||'wave')===k?' on':''}" data-vs="${k}">${n}</button>`).join('')}</div>
+    <div class="chips">${VSTY.map(([k,n])=>`<button class="chip${(s.vizStyle||'bars')===k?' on':''}" data-vs="${k}">${n}</button>`).join('')}</div>
     <label class="opt"><span>التحديث التلقائي للمحتوى المنشور<br><small style="color:var(--muted)">يظهر ما يُنشر من الإدارة فورًا دون الخروج من التطبيق</small></span><span class="sw"><input type="checkbox" data-k="live" ${s.live!==false?'checked':''}><i></i></span></label>
     <div class="note"><b>${esc(AppCfg.app.name||'')}</b>${AppCfg.app.version?' • إصدار '+esc(AppCfg.app.version):''}<br>${esc(AppCfg.app.description||'')}</div>
     <div class="menu">
