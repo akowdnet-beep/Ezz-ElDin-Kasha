@@ -45,13 +45,13 @@
   "version": "1.0.0",
   "iconUrl": "",
   "coverUrl": "",
-  "splashUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/splash/1798235226040-muj1t5.jpg",
+  "splashUrl": "",
   "splashText": "",
-  "splashTextPosition": "bottom",
+  "splashTextPosition": "center",
   "splashTextSize": 28,
   "splashBackgroundColor": "#000000",
   "splashTextColor": "#ffffff",
-  "splashSeconds": 5
+  "splashSeconds": 2
  },
  "theme": {
   "mode": "auto",
@@ -130,7 +130,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798235360329,
+ "updatedAt": 1798235770350,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  },
