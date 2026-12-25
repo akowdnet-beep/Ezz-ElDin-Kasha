@@ -98,12 +98,12 @@ code{direction:ltr;unicode-bidi:isolate;background:var(--surface2);padding:1px 6
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{display:flex;flex-direction:column;height:100vh;height:100dvh}
 #scr{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:none;-webkit-overflow-scrolling:touch}
-.bnav{--bh:74px;position:relative;flex:none;z-index:30;width:100%;height:calc(var(--bh) + var(--sb));display:flex;align-items:stretch;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;touch-action:pan-x;
+.bnav{--bh:74px;position:relative;flex:none;z-index:30;width:100%;height:calc(var(--bh) + var(--sb));display:flex;align-items:stretch;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scroll-behavior:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior-x:contain;
   padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left);box-sizing:border-box;
   background:var(--surface);border-top:1px solid color-mix(in srgb,var(--text) 8%,transparent);
   -webkit-user-select:none;user-select:none;touch-action:manipulation}
 .bnav button{position:relative;flex:0 0 80px;min-width:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 0 var(--sb);color:var(--muted);font-size:11px;line-height:1.2;transition:color .25s}
-.bnav button::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--accent) 15%,var(--surface));opacity:0;transition:opacity .25s}
+.bnav button>*{pointer-events:none}.bnav button::after{pointer-events:none}.bnav button::before{content:"";position:absolute;inset:0;pointer-events:none;background:color-mix(in srgb,var(--accent) 15%,var(--surface));opacity:0;transition:opacity .25s}
 .bnav button::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--accent);opacity:0;transition:opacity .25s}
 .bnav button.on::before,.bnav button.on::after{opacity:1}
 .bnav button>*{position:relative;z-index:1}
@@ -580,8 +580,8 @@ function logout(){
 /* ============ الرسم ============ */
 const NAV=[['home','الرئيسية','home'],['list','المنشورات','list'],['up','رفع','add'],['cats','القوائم','menu'],['ln','رابط','link'],
 ['s:stats','الإحصائيات','📊'],['s:app','التطبيق','📱'],['s:cover','الصورة','🖼️'],['s:title','العنوان','✨'],['s:marquee','حركة العناوين','↔️'],
-['s:theme','الألوان','🎨'],['s:features','الميزات','🧩'],['s:notify','الإشعارات','🔔'],['s:contact','التواصل','☎️'],['s:privacy','الخصوصية','🔒'],
-['s:maint','الصيانة','🛠️'],['s:ads','إعلانات AdMob','📢'],['s:settings','الإعدادات','⚙️'],['s:counter','الاستماع','🎧'],['s:security','الأمان','🔐'],['s:conn','الاتصال','🔗'],
+['s:marquee','الشريط','📜'],['s:theme','الألوان','🎨'],['s:features','الميزات','🧩'],['s:notify','الإشعارات','🔔'],['s:contact','التواصل','☎️'],['s:privacy','الخصوصية','🔒'],
+['s:privacy','الخصوصية','🛡️'],['s:maint','الصيانة','🛠️'],['s:ads','إعلانات AdMob','📢'],['s:settings','الإعدادات','⚙️'],['s:counter','الاستماع','🎧'],['s:security','الأمان','🔐'],['s:conn','الاتصال','🔗'],
 ['s:content','المحتوى','🗂️'],['s:backup','النسخ','💾'],['s:guide','خطوات الإعداد','🧭'],['s:notes','ملاحظات','📝']];
 const isSetup=t=>typeof t==='string'&&t.startsWith('s:');
 const nico=n=>`<svg class="ni" aria-hidden="true"><use href="#n-${n}"></use></svg>`;
@@ -594,7 +594,7 @@ function syncNav(){
     b.classList.toggle('on',on);
     if(on){b.setAttribute('aria-current','page');if(!was){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}}
     else{b.removeAttribute('aria-current');b.classList.remove('pop')}
-    if(on&&!was)try{b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}catch(e){}
+    if(on&&!was)try{b.scrollIntoView({inline:'center',block:'nearest',behavior:'auto'})}catch(e){}
   });
 }
 function animPane(){
@@ -612,10 +612,10 @@ function showSetupSection(){
   if(key==='cover')setTimeout(updateCoverPreview,30);
 }
 function go(t,noPush){
-  if(St.tab===t&&!noPush)return;
+  if(!NAV.some(n=>n[0]===t))t='home';if(St.tab===t&&!noPush){syncNav();try{drawPane()}catch(e){console.error(e)}return}
   if(isSetup(St.tab)&&!isSetup(t))snapSetup();
   St.tab=t;if(!noPush){try{history.pushState({t},'')}catch(e){}}
-  syncNav();drawPane();const sc=$('#scr');if(sc)sc.scrollTop=0;animPane();
+  syncNav();try{drawPane()}catch(e){console.error(e);const p=$('#pane');if(p)p.innerHTML='<div class="card"><b>تعذّر فتح هذا التبويب</b><div class="note err">'+esc(e&&e.message||e)+'</div><button class="btn" onclick="go(\'home\',true)">العودة للرئيسية</button></div>';toast('تعذّر فتح التبويب: '+(e&&e.message||e))}const sc=$('#scr');if(sc)sc.scrollTop=0;animPane();
 }
 function draw(){
   if(!St.cfg){
