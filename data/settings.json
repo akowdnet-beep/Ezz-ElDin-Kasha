@@ -51,7 +51,7 @@
   "splashTextSize": 28,
   "splashBackgroundColor": "#000000",
   "splashTextColor": "#ffffff",
-  "splashSeconds": 2
+  "splashSeconds": 5
  },
  "theme": {
   "mode": "auto",
@@ -130,7 +130,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798226922938,
+ "updatedAt": 1798226948385,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  },
