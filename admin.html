@@ -647,8 +647,8 @@ function drawPane(){
   else if(St.tab==='up')drawUp();
   else if(St.tab==='ln')drawLn();
   else if(St.tab==='cats')drawCategories();
-  else if($('#setupRoot')){showSetupSection()}
-  else {drawSetup();loadAdsSettings()}
+  else if($('#setupRoot')&&window._settingsLoaded){showSetupSection()}else if($('#setupRoot')){loadAdsSettings().then(()=>{if(isSetup(St.tab))drawSetup()})}
+  else{loadAdsSettings().then(()=>{if(isSetup(St.tab))drawSetup()})}
 }
 function visible(){
   const q=St.q.trim().toLowerCase();
@@ -659,7 +659,7 @@ function visible(){
 const SharedPlays={counts:{},endpoint:''};
 const listenCount=i=>{const sh=SharedPlays.counts[i.id];return sh!=null?Math.max(sh,+i.plays||+i.listenCount||0):(+i.plays||+i.listenCount||0)};
 async function loadSharedPlays(){try{
-  const t=await gh(`${repoBase()}/contents/${P('settings.json')}?ref=${encodeURIComponent(St.cfg.branch)}`,{accept:'application/vnd.github.raw+json',text:true});
+  let t;try{t=await gh(`${repoBase()}/contents/${P('settings.json')}?ref=${encodeURIComponent(St.cfg.branch)}`,{accept:'application/vnd.github.raw+json',text:true})}catch(e){const r=await fetch('data/settings.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw e;t=await r.text()}
   const j=JSON.parse(t)||{},ep=(j.counter&&j.counter.endpoint)||j.playsEndpoint||'';
   const el=document.getElementById('counterEndpoint');if(el&&ep)el.value=ep;
   if(!okUrl(ep))return;SharedPlays.endpoint=ep;
@@ -970,8 +970,8 @@ function applyTheme(){const t=TH();if(t==='auto')document.documentElement.remove
 /* ===== إعلانات AdMob: قراءة/حفظ data/settings.json ===== */
 async function loadAdsSettings(){
   try{
-    const t=await gh(`${repoBase()}/contents/${P('settings.json')}?ref=${encodeURIComponent(St.cfg.branch)}`,{accept:'application/vnd.github.raw+json',text:true});
-    window._settingsCache=JSON.parse(t)||{};const as=window._settingsCache.adminSettings||{};document.querySelectorAll('[data-settings-group]').forEach(el=>{const v=as[el.dataset.settingsGroup]&&as[el.dataset.settingsGroup][el.dataset.settingsKey];if(v!=null)el.value=v;});const a=window._settingsCache.ads||{};loadSharedPlays();if(isSetup(St.tab)&&!window._setupLoaded){window._setupLoaded=1;drawSetup();loadAdsSettings();return}
+    let t;try{t=await gh(`${repoBase()}/contents/${P('settings.json')}?ref=${encodeURIComponent(St.cfg.branch)}`,{accept:'application/vnd.github.raw+json',text:true})}catch(e){const r=await fetch('data/settings.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw e;t=await r.text()}
+    window._settingsCache=JSON.parse(t)||{};window._settingsLoaded=true;const as=window._settingsCache.adminSettings||{};document.querySelectorAll('[data-settings-group]').forEach(el=>{const v=as[el.dataset.settingsGroup]&&as[el.dataset.settingsGroup][el.dataset.settingsKey];if(v!=null)el.value=v;});const a=window._settingsCache.ads||{};loadSharedPlays();if(isSetup(St.tab)&&!window._setupLoaded){window._setupLoaded=1;drawSetup();loadAdsSettings();return}
     const set=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v};
     const chk=(id,v)=>{const el=document.getElementById(id);if(el)el.checked=v!==false};
     chk('adEnabled',a.enabled);chk('adBannerOn',a.bannerEnabled);chk('adInterOn',a.interstitialEnabled);
@@ -990,8 +990,8 @@ async function saveAdsSettings(){
   const msg=v('adMsg');msg.textContent='جارٍ الحفظ والنشر…';
   try{
     let sha;try{sha=(await gh(`${repoBase()}/contents/${P('settings.json')}?ref=${encodeURIComponent(St.cfg.branch)}`)).sha}catch(e){if(e.status!==404)throw e}
-    const body={message:'Update AdMob ads settings',branch:St.cfg.branch,
-      content:btoa(unescape(encodeURIComponent(JSON.stringify(Object.assign({},window._settingsCache||{},{ads,updatedAt:Date.now()}),null,1))))};
+    let cur={};try{cur=JSON.parse(await gh(`${repoBase()}/contents/${P('settings.json')}?ref=${encodeURIComponent(St.cfg.branch)}`,{accept:'application/vnd.github.raw+json',text:true}))||{}}catch(e){}const body={message:'Update AdMob ads settings',branch:St.cfg.branch,
+      content:btoa(unescape(encodeURIComponent(JSON.stringify(Object.assign({},cur,{ads,updatedAt:Date.now()}),null,1))))};
     if(sha)body.sha=sha;
     await gh(`${repoBase()}/contents/${P('settings.json')}`,{method:'PUT',body});
     msg.textContent='✓ حُفظت الإعدادات. تظهر في التطبيق بعد نشر Pages (دقيقة تقريبًا) وعند إعادة فتحه.';
@@ -1156,13 +1156,13 @@ async function uploadSplashImage(input){const f=input.files&&input.files[0];inpu
  const msgs=['allMsg','allMsg2'].map(id=>document.getElementById(id)).filter(Boolean);msgs.forEach(m=>m.textContent='جارٍ الحفظ والنشر…');
  try{
   let cur={};try{cur=JSON.parse(await gh(`${repoBase()}/contents/${P('settings.json')}?ref=${encodeURIComponent(St.cfg.branch)}`,{accept:'application/vnd.github.raw+json',text:true}))||{}}catch(e){if(e.status!==404)throw e}
-  const out=collectAllSettings(cur);
+  if(!window._settingsLoaded){msgs.forEach(m=>m.textContent='لم تُحمَّل الإعدادات المحفوظة من GitHub بعد، فلم يُحفظ شيء حتى لا تُمسح إعداداتك السابقة. أعد فتح تبويب الإعدادات ثم حاول الحفظ مجدداً.');return}const out=collectAllSettings(cur);
   for(const u of [out.app.iconUrl,out.app.coverUrl,out.app.splashUrl,out.announcement.url,out.update.url,out.privacy.url])if(u&&!okUrl(u))throw new Error('رابط غير صحيح: يجب أن يبدأ بـ https://');
   let sha;try{sha=(await gh(`${repoBase()}/contents/${P('settings.json')}?ref=${encodeURIComponent(St.cfg.branch)}`)).sha}catch(e){if(e.status!==404)throw e}
   const body={message:'Update comprehensive app settings',branch:St.cfg.branch,content:btoa(unescape(encodeURIComponent(JSON.stringify(out,null,1))))};
   if(sha)body.sha=sha;
   await gh(`${repoBase()}/contents/${P('settings.json')}`,{method:'PUT',body});
-  window._settingsCache=out;setupSnap=null;setupDirty=false;try{ping()}catch(e){}msgs.forEach(m=>m.textContent='✓ حُفظ كل شيء. يصل التطبيق تلقائيًا بعد نشر Pages (دقيقة تقريبًا).');toast('تم حفظ التحكم الشامل');
+  window._settingsCache=out;window._settingsLoaded=true;setupSnap=null;setupDirty=false;try{ping()}catch(e){}msgs.forEach(m=>m.textContent='✓ حُفظ كل شيء. يصل التطبيق تلقائيًا بعد نشر Pages (دقيقة تقريبًا).');toast('تم حفظ التحكم الشامل');
  }catch(e){msgs.forEach(m=>m.textContent='تعذر الحفظ: '+friendly(e))}
 }
 
