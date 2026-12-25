@@ -48,9 +48,9 @@
   "splashUrl": "",
   "splashText": "تطبيق الشيخ عزالدين كشة",
   "splashTextPosition": "bottom",
-  "splashTextSize": 28,
+  "splashTextSize": 10,
   "splashBackgroundColor": "#000000",
-  "splashTextColor": "#ffffff",
+  "splashTextColor": "#0000ff",
   "splashSeconds": 5
  },
  "theme": {
@@ -130,7 +130,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798228711935,
+ "updatedAt": 1798228728553,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  },
