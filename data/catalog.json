@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798236241173,
+ "updatedAt": 1798236804876,
  "categories": [
   {
    "id": "quran",
@@ -38,6 +38,35 @@
   }
  ],
  "items": [
+  {
+   "id": "1798236598939-txv4t0",
+   "title": "تقوى الله تعالى _ خطبة جمعة",
+   "artist": "الشيخ عزالدين كشة",
+   "description": "مؤسسة المثنى للإبداع الرقمي",
+   "category": "lectures",
+   "audioUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/pending/1798236598939-txv4t0/part-000",
+   "coverUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/covers/1798236597638-cw1t2f.jpg",
+   "storagePath": null,
+   "coverPath": "data/covers/1798236597638-cw1t2f.jpg",
+   "duration": 4504.152,
+   "size": 90138691,
+   "mime": "audio/mpeg",
+   "published": false,
+   "source": "upload",
+   "createdAt": 1798236598942,
+   "updatedAt": 1798236598942,
+   "processing": true,
+   "pendingPublish": true,
+   "chunkPaths": [
+    "data/pending/1798236598939-txv4t0/part-000",
+    "data/pending/1798236598939-txv4t0/part-001",
+    "data/pending/1798236598939-txv4t0/part-002",
+    "data/pending/1798236598939-txv4t0/part-003",
+    "data/pending/1798236598939-txv4t0/part-004",
+    "data/pending/1798236598939-txv4t0/part-005"
+   ],
+   "manifestPath": "data/pending/1798236598939-txv4t0.json"
+  },
   {
    "id": "1798236105431-t85tia",
    "title": "تحذير للبشرية _ خطبة جمعة",
