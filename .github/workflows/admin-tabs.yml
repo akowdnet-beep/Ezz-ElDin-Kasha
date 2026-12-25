@@ -18,7 +18,7 @@ jobs:
           import assert from 'node:assert';
           import {JSDOM} from 'jsdom';
           const raw=fs.readFileSync('admin.html','utf8');
-          const html=raw.replace(/\}\)\(\);\s*<\/script>/,';window.__T={go,syncNav,St,NAV,drawSetup,showSetupSection};})();</'+'script>');
+          const html=raw.replace(/\}\)\(\);\s*<\/script>/,';window.__T={go,syncNav,St,NAV,draw,drawSetup,showSetupSection};})();</'+'script>');
           assert(html!==raw,'test hook injection failed');
           const settings=fs.readFileSync('data/settings.json','utf8');
           let offline=false;
@@ -31,8 +31,9 @@ jobs:
           const w=dom.window,d=w.document;
           await new Promise(r=>setTimeout(r,100));
           assert(w.__T,'admin test hook missing');
-          const {go,syncNav,NAV}=w.__T;
-          syncNav();
+          const {go,syncNav,NAV,St,draw}=w.__T;
+          St.cfg={owner:'x',repo:'y',branch:'main',dir:'data',site:'https://example.test/',token:'test'};
+          St.loaded=true;draw();
           const btns=[...d.querySelectorAll('.bnav button')];
           assert.equal(btns.length,NAV.length,'nav buttons='+btns.length+' NAV='+NAV.length);
           for(const b of btns){assert(b.querySelector('svg'),'button without SVG icon: '+b.textContent.trim());
