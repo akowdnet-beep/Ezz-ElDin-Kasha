@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798233657727,
+ "updatedAt": 1798233673540,
  "categories": [
   {
    "id": "quran",
@@ -18,7 +18,7 @@
    "id": "cat-1797228008456",
    "name": "سلسلة المشكاة",
    "coverUrl": "https://www.dropbox.com/scl/fi/9fxyaca67n2rvjyhjhwfr/_.png?rlkey=ma6q58s4r2gababca64m997xt&st=7y7b8xlg&dl=0",
-   "coverMode": "all"
+   "coverMode": "missing"
   },
   {
    "id": "lessons",
