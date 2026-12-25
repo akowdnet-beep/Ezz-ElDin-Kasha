@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798236182366,
+ "updatedAt": 1798236241173,
  "categories": [
   {
    "id": "quran",
@@ -44,25 +44,18 @@
    "artist": "الشيخ عزالدين كشة",
    "description": "مؤسسة المثنى للإبداع الرقمي",
    "category": "lectures",
-   "audioUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/pending/1798236105431-t85tia/part-000",
+   "audioUrl": "https://github.com/akowdnet-beep/Ezz-ElDin-Kasha/releases/download/audio-files/1798236105431-t85tia.mp3",
    "coverUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/covers/1798236104238-vlj3ks.jpg",
    "storagePath": null,
    "coverPath": "data/covers/1798236104238-vlj3ks.jpg",
    "duration": 1646.952,
    "size": 32973492,
    "mime": "audio/mpeg",
-   "published": false,
+   "published": true,
    "source": "upload",
    "createdAt": 1798236105432,
    "updatedAt": 1798236105432,
-   "processing": true,
-   "pendingPublish": true,
-   "chunkPaths": [
-    "data/pending/1798236105431-t85tia/part-000",
-    "data/pending/1798236105431-t85tia/part-001",
-    "data/pending/1798236105431-t85tia/part-002"
-   ],
-   "manifestPath": "data/pending/1798236105431-t85tia.json"
+   "releaseAssetId": 942992005
   },
   {
    "id": "1798118665645-fbtb58",
