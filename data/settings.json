@@ -40,10 +40,10 @@
  },
  "app": {
   "name": "عزالدين كشة",
-  "description": "محاضرات وخطب ودروس الشيخ عزالدين كشة",
+  "description": "تطبيق الشيخ عزالدين كشة يجمع محاضراته الصوتية في مكان واحد للاستماع",
   "artist": "الشيخ عزالدين كشة",
   "version": "1.0.0",
-  "iconUrl": "",
+  "iconUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/icon/1798226858527-5hiqkt.jpg",
   "coverUrl": "",
   "splashUrl": "",
   "splashText": "",
@@ -130,7 +130,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798180134095,
+ "updatedAt": 1798226861453,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  },
