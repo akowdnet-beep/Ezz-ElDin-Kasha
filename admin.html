@@ -316,7 +316,7 @@ function normalizeUrl(raw){
   return {url:u.toString(),site:''};
 }
 
-function decodeText(d){
+/* رابط صورة مباشر للعرض: يعيد نصًا (لا كائنًا مثل normalizeUrl)، ويحوّل روابط مشاركة Drive إلى مصغّرة قابلة للعرض في <img> */ function normalizeImgUrl(raw){let s=String(raw||'').trim().replace(/^[<"'\s]+|[>"'\s]+$/g,'');if(!s)return'';if(/^(data:|blob:)/i.test(s))return s;if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(s)&&!/^\/\//.test(s)&&!/^[\w-]+(\.[\w-]+)+(\/|$)/.test(s))return s;const r=normalizeUrl(s);const u=(r&&r.url)?r.url:s;const m=/drive\.usercontent\.google\.com\/download\?id=([\w-]+)/.exec(u)||/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/.exec(u);if(m)return'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w1000';return u;} function decodeText(d){
   if(!d.length)return '';const enc=d[0];let b=d.subarray(1),s='';
   try{
     if(enc===1){const le=b[0]===0xFF&&b[1]===0xFE,be=b[0]===0xFE&&b[1]===0xFF;if(le||be)b=b.subarray(2);s=new TextDecoder(be?'utf-16be':'utf-16le').decode(b)}
