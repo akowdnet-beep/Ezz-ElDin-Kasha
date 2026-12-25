@@ -45,9 +45,9 @@
   "version": "1.0.0",
   "iconUrl": "",
   "coverUrl": "",
-  "splashUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/splash/1798235116958-prbqgn.jpg",
+  "splashUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/splash/1798235226040-muj1t5.jpg",
   "splashText": "تطبيق الشيخ عزالدين كشة",
-  "splashTextPosition": "center",
+  "splashTextPosition": "bottom",
   "splashTextSize": 15,
   "splashBackgroundColor": "#000000",
   "splashTextColor": "#ffffff",
@@ -130,7 +130,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798235150267,
+ "updatedAt": 1798235229633,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  },
