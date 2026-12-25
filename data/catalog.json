@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798122447354,
+ "updatedAt": 1798180659617,
  "categories": [
   {
    "id": "quran",
@@ -42,17 +42,17 @@
    "artist": "الشيخ اسعد السر رحمه الله",
    "description": "مؤسسة المثنى للإبداع الرقمي",
    "category": "cat-1798118468426",
-   "audioUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/audio/1798118665645-fbtb58.mp3",
+   "audioUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/audio/1798180651515-lilrma.mp3",
    "coverUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/covers/1798120675035-wxbcuo.jpg",
-   "storagePath": "data/audio/1798118665645-fbtb58.mp3",
+   "storagePath": "data/audio/1798180651515-lilrma.mp3",
    "coverPath": "data/covers/1798120675035-wxbcuo.jpg",
-   "duration": 136.104,
-   "size": 3266496,
+   "duration": 132.192,
+   "size": 3173229,
    "mime": "audio/mpeg",
    "published": true,
    "source": "upload",
    "createdAt": 1798118665645,
-   "updatedAt": 1798122447354,
+   "updatedAt": 1798180651515,
    "featured": true,
    "order": 0,
    "plays": 0
