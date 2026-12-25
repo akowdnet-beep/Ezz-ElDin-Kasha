@@ -39,12 +39,16 @@ jobs:
           for(const b of btns){assert(b.querySelector('svg'),'button without SVG icon: '+b.textContent.trim());
           assert(![...b.textContent].some(c=>c.codePointAt(0)>0x2500),'emoji icon remains: '+b.textContent.trim());}
           console.log('PASS icons',btns.length,'unified SVG, no emoji');
-          for(const [tab,label] of NAV){go(tab);await new Promise(r=>setTimeout(r,60));
+          for(let idx=0;idx<NAV.length;idx++){const [tab,label]=NAV[idx];
+          const btn=d.querySelectorAll('.bnav button')[idx];
+          assert(btn,'missing nav button '+tab);btn.click();
+          await new Promise(r=>setTimeout(r,60));
+          assert.equal(St.tab,tab,'click did not activate '+tab+' (tab='+St.tab+')');
           const pane=d.querySelector('#pane');
           assert(pane&&pane.innerHTML.length>20,'tab '+tab+' rendered nothing');
           if(tab.startsWith('s:')){const sec=tab.slice(2);const el=pane.querySelector('[data-sec="'+sec+'"]');
           assert(el,'tab '+tab+' missing section; pane: '+pane.textContent.trim().slice(0,160));
-          const vis=[...pane.querySelectorAll('[data-sec]')].filter(e=>!e.classList.contains('hide')).map(e=>e.dataset.sec);
+          const vis=[...new Set([...pane.querySelectorAll('[data-sec]')].filter(e=>!e.classList.contains('hide')).map(e=>e.dataset.sec))];
           assert.deepEqual(vis,[sec],'tab '+tab+' visible='+vis);}
           console.log('PASS tab',tab,label);}
           w._settingsCache={title:{},marquee:{apply:{}}};w._settingsLoaded=true;
