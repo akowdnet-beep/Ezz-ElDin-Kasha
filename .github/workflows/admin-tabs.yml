@@ -17,39 +17,42 @@ jobs:
           import fs from 'node:fs';
           import assert from 'node:assert';
           import {JSDOM} from 'jsdom';
-          const html=fs.readFileSync('admin.html','utf8');
+          const raw=fs.readFileSync('admin.html','utf8');
+          const html=raw.replace(/\}\)\(\);\s*<\/script>/,';window.__T={go,syncNav,St,NAV,drawSetup,showSetupSection};})();</'+'script>');
+          assert(html!==raw,'test hook injection failed');
           const settings=fs.readFileSync('data/settings.json','utf8');
           let offline=false;
           const dom=new JSDOM(html,{url:'https://example.test/admin.html',runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){
+          w.addEventListener('error',e=>console.log('PAGE ERROR',e.message));
           w.fetch=async u=>{if(offline)throw new Error('offline');
           if(String(u).includes('settings.json'))return{ok:true,status:200,text:async()=>settings,json:async()=>JSON.parse(settings)};
           return{ok:false,status:404,text:async()=>'{}',json:async()=>({})}};
           w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=()=>{};}});
           const w=dom.window,d=w.document;
           await new Promise(r=>setTimeout(r,100));
-          assert.equal(typeof w.go,'function','go() missing');
-          w.syncNav();
+          assert(w.__T,'admin test hook missing');
+          const {go,syncNav,NAV}=w.__T;
+          syncNav();
           const btns=[...d.querySelectorAll('.bnav button')];
-          assert(btns.length>=20,'nav buttons='+btns.length);
+          assert.equal(btns.length,NAV.length,'nav buttons='+btns.length+' NAV='+NAV.length);
           for(const b of btns){assert(b.querySelector('svg'),'button without SVG icon: '+b.textContent.trim());
           assert(![...b.textContent].some(c=>c.codePointAt(0)>0x2500),'emoji icon remains: '+b.textContent.trim());}
           console.log('PASS icons',btns.length,'unified SVG, no emoji');
-          const tabs=['home','list','up','cats','ln','s:stats','s:app','s:cover','s:title','s:marquee','s:theme','s:features','s:notify','s:contact','s:privacy','s:maint','s:security','s:ads','s:settings','s:counter','s:conn','s:content','s:backup','s:guide','s:notes'];
-          for(const tab of tabs){w.go(tab);await new Promise(r=>setTimeout(r,60));
+          for(const [tab,label] of NAV){go(tab);await new Promise(r=>setTimeout(r,60));
           const pane=d.querySelector('#pane');
           assert(pane&&pane.innerHTML.length>20,'tab '+tab+' rendered nothing');
           if(tab.startsWith('s:')){const sec=tab.slice(2);const el=pane.querySelector('[data-sec="'+sec+'"]');
           assert(el,'tab '+tab+' missing section; pane: '+pane.textContent.trim().slice(0,160));
           const vis=[...pane.querySelectorAll('[data-sec]')].filter(e=>!e.classList.contains('hide')).map(e=>e.dataset.sec);
           assert.deepEqual(vis,[sec],'tab '+tab+' visible='+vis);}
-          console.log('PASS tab',tab);}
+          console.log('PASS tab',tab,label);}
           w._settingsCache={title:{},marquee:{apply:{}}};w._settingsLoaded=true;
-          w.go('home');await new Promise(r=>setTimeout(r,30));w.go('s:theme');await new Promise(r=>setTimeout(r,60));
+          go('home');await new Promise(r=>setTimeout(r,30));go('s:theme');await new Promise(r=>setTimeout(r,60));
           assert(d.querySelector('[data-sec="theme"]:not(.hide)'),'partial settings blanked theme');
           offline=true;w._settingsCache=undefined;w._settingsLoaded=undefined;
-          w.go('home');await new Promise(r=>setTimeout(r,30));w.go('s:stats');await new Promise(r=>setTimeout(r,60));
+          go('home');await new Promise(r=>setTimeout(r,30));go('s:stats');await new Promise(r=>setTimeout(r,60));
           assert(d.querySelector('[data-sec="stats"]:not(.hide)'),'offline settings blanked stats');
           console.log('PASS resilience partial/offline');
-          console.log('ALL',tabs.length,'ADMIN TABS PASS');
+          console.log('ALL',NAV.length,'ADMIN TABS PASS');
           w.close();
           EOF
