@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798232764946,
+ "updatedAt": 1798232783272,
  "categories": [
   {
    "id": "quran",
@@ -203,7 +203,7 @@
    "category": "lectures",
    "audioUrl": "https://dl.dropboxusercontent.com/scl/fi/yef5ebg9zumr0h50p04zn/_-_-MP3_160K.mp3?rlkey=h2snmgonyl9g3o947ydi8dga1&st=trz3xzti&raw=1",
    "originalUrl": "https://www.dropbox.com/scl/fi/yef5ebg9zumr0h50p04zn/_-_-MP3_160K.mp3?rlkey=h2snmgonyl9g3o947ydi8dga1&st=trz3xzti&dl=0",
-   "coverUrl": "https://dl.dropboxusercontent.com/scl/fi/s6zmdp9qxip88xmhenne2/_.png?rlkey=rx04306hqplk35kj4g7892aa3&st=mak8eane&raw=1",
+   "coverUrl": "https://dl.dropboxusercontent.com/scl/fi/2gjcge66y7lj39eaklp15/_.png?rlkey=7bt0u0gzx3xx5wafcxibyac3q&st=ei0pjpj1&raw=1",
    "storagePath": null,
    "coverPath": null,
    "duration": 1646.952,
@@ -212,7 +212,10 @@
    "published": true,
    "source": "link",
    "createdAt": 1797209010295,
-   "updatedAt": 1797209010295
+   "updatedAt": 1798232781061,
+   "featured": false,
+   "order": 0,
+   "plays": 0
   },
   {
    "id": "1797206126842-bdevwr",
