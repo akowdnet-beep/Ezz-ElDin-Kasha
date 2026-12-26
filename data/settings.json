@@ -81,8 +81,8 @@
  },
  "notifications": {
   "enabled": true,
-  "title": "محاضرة جديدة",
-  "body": "أُضيفت محاضرة جديدة في تطبيق عزالدين كشة",
+  "title": "🔴 محتوى جديد",
+  "body": "أُضيفت مادة جديدة في تطبيق عزالدين كشة",
   "newLectureText": "أُضيف الآن: {title}"
  },
  "contact": {
@@ -130,7 +130,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798268308316,
+ "updatedAt": 1798268405784,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  },
