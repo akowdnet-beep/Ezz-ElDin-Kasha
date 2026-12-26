@@ -48,9 +48,9 @@
   "splashUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/splash/1798266362702-lmvubv.jpg",
   "splashText": "مؤسسة المثنى للإبداع الرقمي",
   "splashTextPosition": "bottom",
-  "splashTextSize": 10,
+  "splashTextSize": 20,
   "splashBackgroundColor": "#000000",
-  "splashTextColor": "#000000",
+  "splashTextColor": "#0000ff",
   "splashSeconds": 5
  },
  "theme": {
@@ -130,7 +130,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798266501232,
+ "updatedAt": 1798266752421,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  },
