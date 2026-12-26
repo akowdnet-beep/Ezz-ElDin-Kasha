@@ -45,7 +45,7 @@
   "version": "1.0.0",
   "iconUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/icon/1798237138568-6b9mmx.jpg",
   "coverUrl": "",
-  "splashUrl": "",
+  "splashUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/splash/1798266362702-lmvubv.jpg",
   "splashText": "",
   "splashTextPosition": "center",
   "splashTextSize": 28,
@@ -130,7 +130,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798237163372,
+ "updatedAt": 1798266367730,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  },
