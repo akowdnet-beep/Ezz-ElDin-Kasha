@@ -3,7 +3,7 @@
   "enabled": true,
   "direction": "ltr",
   "mode": "continuous",
-  "speed": 35,
+  "speed": 25,
   "pauseStart": 1,
   "pauseEnd": 1,
   "apply": {
@@ -130,7 +130,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798268196152,
+ "updatedAt": 1798268255045,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  },
