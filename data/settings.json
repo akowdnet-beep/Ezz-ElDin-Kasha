@@ -42,9 +42,9 @@
   "name": "عزالدين كشة",
   "description": "تطبيق الشيخ عزالدين كشة يجمع محاضراته الصوتية في مكان واحد للاستماع",
   "artist": "الشيخ عزالدين كشة",
-  "version": "1.0.0",
+  "version": "1.0.3",
   "iconUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/icon/1798237138568-6b9mmx.jpg",
-  "coverUrl": "",
+  "coverUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/cover/1798361517224-haiv97.jpg",
   "splashUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/splash/1798361329884-56ok02.jpg",
   "splashText": "تطبيق الشيخ عزالدين كشة",
   "splashTextPosition": "bottom",
@@ -130,7 +130,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798361341230,
+ "updatedAt": 1798361521331,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  },
