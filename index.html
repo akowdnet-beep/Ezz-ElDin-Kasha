@@ -45,6 +45,12 @@ select{background:var(--surface);border:1px solid var(--line);border-radius:14px
 .row.on{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .row.bad{opacity:.5}
 .cv{position:relative;width:48px;height:48px;border-radius:12px;overflow:hidden;flex:none;background:var(--surface2)}
+html[data-thumb=circle] .cv{border-radius:50%}
+html[data-thumb=square] .cv{border-radius:0}
+html[data-thumb=squircle] .cv{border-radius:18px}
+html[data-thumb=arch] .cv{border-radius:50% 50% 12px 12px/38% 38% 12px 12px}
+html[data-thumb=hexagon] .cv{border-radius:0;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+html[data-thumb=diamond] .cv{border-radius:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .cv img{width:100%;height:100%;object-fit:cover;display:block}
 .ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,hsl(var(--h) 60% 48%),hsl(calc(var(--h) + 40) 65% 34%))}
 .meta{flex:1;min-width:0}
@@ -435,7 +441,7 @@ async function flushPlays(){if(!Plays.endpoint||!navigator.onLine)return;
   updateNow();if(S.tab==='online')render();}
 let _counterAt=0;
 /* ===== إعدادات الإدارة الشاملة: data/settings.json — تُقرأ كل دورة تحديث (20 ثانية) ===== */
-const AppCfg={marquee:{enabled:true,direction:'ltr',mode:'continuous',speed:35,pauseStart:1.2,pauseEnd:1.2,apply:{list:true,player:true,mini:true},effect:'none',colors:['#7c5cff','#22d3ee']},playerCover:{shape:'rounded',effect:'none',spin:'none',size:100,borderWidth:0,borderColor:'#f5b301',shadow:50},title:{text:'الشيخ عزالدين كشة',effect:'shine',speed:5,intensity:70,colors:['#7c5cff','#22d3ee','#f5b301','#ff4d6d']},app:{name:'عزالدين كشة',description:'',artist:'الشيخ عزالدين كشة',version:'1.0.0',iconUrl:'',coverUrl:'',splashUrl:'',splashText:'',splashSeconds:2},
+const AppCfg={marquee:{enabled:true,direction:'ltr',mode:'continuous',speed:35,pauseStart:1.2,pauseEnd:1.2,apply:{list:true,player:true,mini:true},effect:'none',colors:['#7c5cff','#22d3ee']},playerCover:{shape:'rounded',effect:'none',spin:'none',size:100,borderWidth:0,borderColor:'#f5b301',shadow:50},listThumb:{shape:'rounded'},title:{text:'الشيخ عزالدين كشة',effect:'shine',speed:5,intensity:70,colors:['#7c5cff','#22d3ee','#f5b301','#ff4d6d']},app:{name:'عزالدين كشة',description:'',artist:'الشيخ عزالدين كشة',version:'1.0.0',iconUrl:'',coverUrl:'',splashUrl:'',splashText:'',splashSeconds:2},
 theme:{mode:'auto',accent:'',accent2:'',bg:'',surface:'',text:''},
 features:{search:true,sort:true,favorites:true,playlists:true,saved:true,download:true,offline:true,featuredFirst:true,showPlays:true,showCategories:true},
 defaults:{sort:'added',category:'all',tab:'online',searchPlaceholder:''},
@@ -447,6 +453,7 @@ window.AppCfg=AppCfg;
 const mergeCfg=(d,o)=>{if(o&&typeof o==='object')for(const k in o){if(d[k]&&typeof d[k]==='object'&&o[k]&&typeof o[k]==='object')mergeCfg(d[k],o[k]);else d[k]=o[k]}return d};
 let _cfgSig='',_splashShown=false,_defaultsApplied=false;
 function applyAppCfg(){
+ document.documentElement.dataset.thumb=['rounded','circle','square','squircle','arch','hexagon','diamond'].includes((AppCfg.listThumb||{}).shape)?AppCfg.listThumb.shape:'rounded';
  const ap=AppCfg.app,th=AppCfg.theme,ft=AppCfg.features,df=AppCfg.defaults;
  const ti=AppCfg.title||{};document.title=ti.text||ap.name||'الشيخ عزالدين كشة';const h=$('#appName');
  if(h){h.textContent=ti.text||ap.name||'الشيخ عزالدين كشة';
@@ -717,7 +724,7 @@ function fileName(t){const ext=(extOf(t.url.split('?')[0])||extOf(t.title)||'mp3
 function triggerDownload(href,name){const a=document.createElement('a');a.href=href;a.download=name;
   document.body.appendChild(a);a.click();a.remove();}
 async function downloadFile(id){
-  const t=getT(id);if(!t)return;
+  const t=getT(id);if(window.AndroidDownload&&t.url&&navigator.onLine){AndroidDownload.save(t.url,fileName(t));toast('جارٍ تنزيل «'+t.title+'» إلى مجلد التنزيلات…');return}if(!t)return;
   const o=Off.map.get(id);
   if(o&&o.state==='saved'&&o.kind==='native'&&navigator.onLine){const a=document.createElement('a');a.href=t.url;a.download=fileName(t);document.body.appendChild(a);a.click();a.remove();toast('بدأ تنزيل الملف');return}if(o&&o.state==='saved'&&o.kind==='idb'){
     try{const rec=await idbReq('readonly',st=>st.get(id));
