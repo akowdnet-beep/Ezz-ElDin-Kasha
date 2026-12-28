@@ -77,7 +77,7 @@
   "sort": "added",
   "category": "all",
   "tab": "online",
-  "searchPlaceholder": "ابحث بعنوان المحاضرة أو القارئ"
+  "searchPlaceholder": "ابحث بعنوان المحاضرة أو الشيخ"
  },
  "notifications": {
   "enabled": true,
@@ -130,7 +130,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798466599896,
+ "updatedAt": 1798469641584,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  },
