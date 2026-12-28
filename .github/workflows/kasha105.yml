@@ -1,0 +1,60 @@
+name: kasha105-web-patch
+on:
+  push:
+    paths: ['.github/workflows/kasha105.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply exact 1.0.5 web changes
+        run: |
+          python3 - <<'PY'
+          import re, pathlib, sys
+          def load(p): return pathlib.Path(p).read_text(encoding='utf-8')
+          def save(p,s): pathlib.Path(p).write_text(s,encoding='utf-8')
+          def rep(s,pat,repl,label,flags=0):
+              ms=re.findall(pat,s,flags)
+              if len(ms)!=1:
+                  print('ANCHOR FAIL',label,len(ms)); sys.exit(1)
+              return re.sub(pat,lambda m: repl(m),s,count=1,flags=flags)
+          # index.html
+          s=load('index.html')
+          if 'listThumb' in s: print('already patched index'); sys.exit(1)
+          s=rep(s,r"(playerCover:\{[^}]*\},)",lambda m:m.group(1)+"listThumb:{shape:'rounded'},",'index AppCfg')
+          css="\n".join([
+           "html[data-thumb=circle] .cv{border-radius:50%}",
+           "html[data-thumb=square] .cv{border-radius:0}",
+           "html[data-thumb=squircle] .cv{border-radius:18px}",
+           "html[data-thumb=arch] .cv{border-radius:50% 50% 12px 12px/38% 38% 12px 12px}",
+           "html[data-thumb=hexagon] .cv{border-radius:0;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}",
+           "html[data-thumb=diamond] .cv{border-radius:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}"])+"\n"
+          s=rep(s,r"(^\.cv\{[^}]*\}\n)",lambda m:m.group(1)+css,'index CSS',re.M)
+          line=" document.documentElement.dataset.thumb=['rounded','circle','square','squircle','arch','hexagon','diamond'].includes((AppCfg.listThumb||{}).shape)?AppCfg.listThumb.shape:'rounded';\n"
+          s=rep(s,r"(function applyAppCfg\(\)\{\n)",lambda m:m.group(1)+line,'index applyAppCfg')
+          bridge="if(window.AndroidDownload&&t.url&&navigator.onLine){AndroidDownload.save(t.url,fileName(t));toast('جارٍ تنزيل «'+t.title+'» إلى مجلد التنزيلات…');return}"
+          s=rep(s,r"(async function downloadFile\(id\)\{const t=getT\(id\);)",lambda m:m.group(1)+bridge,'index downloadFile')
+          save('index.html',s)
+          # admin.html
+          a=load('admin.html')
+          if 'listThumb' in a or 'ltShape' in a: print('already patched admin'); sys.exit(1)
+          a=rep(a,r"(playerCover:\{[^}]*\},)",lambda m:m.group(1)+"listThumb:{shape:'rounded'},",'admin APP_DEF')
+          a=rep(a,r"(pc=d\.playerCover,)",lambda m:m.group(1)+"lt=d.listThumb||{shape:'rounded'},",'admin lt')
+          ltline=r""" <label class="field"><span>شكل الصور الصغيرة في قائمة الصوتيات</span><select id="ltShape">${[['rounded','مربعة بزوايا منحنية (الحالي)'],['circle','دائرة'],['square','مربع حاد'],['squircle','مربعة شديدة الاستدارة'],['arch','قوس / محراب'],['hexagon','سداسي'],['diamond','معيّن']].map(([k,n])=>`<option value="${k}"${lt.shape===k?' selected':''}>${n}</option>`).join('')}</select></label>"""+"\n"
+          a=rep(a,r"(^.*id=\"pcShape\".*\n)",lambda m:m.group(1)+ltline,'admin ltShape',re.M)
+          a=rep(a,r"(^ out\.playerCover=.*\n)",lambda m:m.group(1)+" out.listThumb={shape:t('ltShape')||'rounded'};\n",'admin collect',re.M)
+          save('admin.html',a)
+          print('PATCH OK')
+          PY
+      - name: Commit and remove temp workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm .github/workflows/kasha105.yml
+          git add index.html admin.html .github/workflows/kasha105.yml
+          git diff --cached --stat
+          git commit -m "Kasha 1.0.5: list thumbnail shape setting and Android download bridge"
+          git push
