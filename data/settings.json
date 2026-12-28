@@ -114,9 +114,9 @@
   "force": false
  },
  "announcement": {
-  "enabled": true,
-  "title": "مؤسسة المثنى للإبداع الرقمي",
-  "message": "ترقبو جديدنا",
+  "enabled": false,
+  "title": "",
+  "message": "",
   "url": "",
   "button": "فتح"
  },
@@ -130,7 +130,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798466464295,
+ "updatedAt": 1798466555008,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  },
