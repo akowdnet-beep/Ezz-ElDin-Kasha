@@ -130,7 +130,7 @@
   "interstitialMinIntervalMinutes": 5,
   "interstitialFirstDelaySeconds": 60
  },
- "updatedAt": 1798469641584,
+ "updatedAt": 1798469785355,
  "counter": {
   "endpoint": "https://kasha-counter.akowdnet.workers.dev"
  },
@@ -161,5 +161,8 @@
    "maxFileSizeMb": "",
    "allowedTypes": ""
   }
+ },
+ "listThumb": {
+  "shape": "circle"
  }
 }
