@@ -1,1 +1,20 @@
-{"items":[{"id":"welcome-notifications-20261224","type":"update","title":"🔔 الإشعارات وصلت Kasha","body":"الآن تصلك رسائل الإدارة والتحديثات المهمة من الجرس أعلى التطبيق.","url":"","createdAt":"2026-12-24T14:15:00.000Z"}]}
+{
+  "items": [
+    {
+      "id": "n-my7p32fq-keg6n",
+      "type": "update",
+      "title": "تم تحديث التطبيق",
+      "body": "ثبن التحديث الجديد",
+      "url": "https://play.google.com/apps/testing/akowd.net.kasha",
+      "createdAt": "2026-12-28T19:53:26.294Z"
+    },
+    {
+      "id": "welcome-notifications-20261224",
+      "type": "update",
+      "title": "🔔 الإشعارات وصلت Kasha",
+      "body": "الآن تصلك رسائل الإدارة والتحديثات المهمة من الجرس أعلى التطبيق.",
+      "url": "",
+      "createdAt": "2026-12-24T14:15:00.000Z"
+    }
+  ]
+}
