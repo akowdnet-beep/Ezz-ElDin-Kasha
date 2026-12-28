@@ -36,7 +36,8 @@ jobs:
           line=" document.documentElement.dataset.thumb=['rounded','circle','square','squircle','arch','hexagon','diamond'].includes((AppCfg.listThumb||{}).shape)?AppCfg.listThumb.shape:'rounded';\n"
           s=rep(s,r"(function applyAppCfg\(\)\{\n)",lambda m:m.group(1)+line,'index applyAppCfg')
           bridge="if(window.AndroidDownload&&t.url&&navigator.onLine){AndroidDownload.save(t.url,fileName(t));toast('جارٍ تنزيل «'+t.title+'» إلى مجلد التنزيلات…');return}"
-          s=rep(s,r"(async function downloadFile\(id\)\{const t=getT\(id\);)",lambda m:m.group(1)+bridge,'index downloadFile')
+          s=rep(s,r"(async function downloadFile\(id\)\{
+const t=getT\(id\);)",lambda m:m.group(1)+bridge,'index downloadFile')
           save('index.html',s)
           # admin.html
           a=load('admin.html')
