@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798661007762,
+ "updatedAt": 1798665459836,
  "categories": [
   {
    "id": "quran",
@@ -38,6 +38,25 @@
   }
  ],
  "items": [
+  {
+   "id": "1798665452403-f6opm0",
+   "title": "كشة",
+   "artist": "الشيخ عزالدين كشة",
+   "description": "مؤسسة المثنى للإبداع الرقمي",
+   "category": "audiobooks",
+   "audioUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/audio/1798665452403-f6opm0.mp3",
+   "coverUrl": "",
+   "storagePath": "data/audio/1798665452403-f6opm0.mp3",
+   "coverPath": null,
+   "duration": 61,
+   "size": 1951488,
+   "mime": "audio/mpeg",
+   "published": true,
+   "source": "record",
+   "createdAt": 1798665459017,
+   "updatedAt": 1798665459017,
+   "releaseAssetId": null
+  },
   {
    "id": "1798236598939-txv4t0",
    "title": "تقوى الله تعالى _ خطبة جمعة",
