@@ -1,1 +1,13 @@
-[]
+[
+ {
+  "id": 1798665361129,
+  "name": "ابو المثنى",
+  "codeHash": "b84c16716425babd6c5d576b65d6c1908cb4ed5d6ff1bc2d49a6bf87a3fa5be2",
+  "perms": {
+   "record": true,
+   "publish": true,
+   "save": true
+  },
+  "createdAt": 1798665361129
+ }
+]
