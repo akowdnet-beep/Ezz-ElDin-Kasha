@@ -1454,25 +1454,12 @@ draw();
 if(St.cfg)loadCatalog();
 })();
 </script>
-<!-- مشرفو التسجيل وطلبات التسجيل: الصق هذا المقطع كاملًا قبل </body> في admin.html بمستودع Ezz-ElDin-Kasha -->
+<!-- مشرفو التسجيل والتسجيلات v1.0.12: الصق هذا المقطع كاملًا قبل </body> في admin.html بمستودع Ezz-ElDin-Kasha -->
 <style>
-#bnav{z-index:9998!important}#kAdminsCard{display:none;position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;right:12px;bottom:0;overflow-y:auto;z-index:9997;background:#fff;color:#191735;border:2px solid #5b5bd6;border-radius:20px 20px 0 0;padding:18px 18px calc(94px + env(safe-area-inset-bottom,0px));margin:0;box-shadow:0 14px 36px rgba(20,14,70,.18);font-family:inherit;direction:rtl;text-align:right}
-#kAdminsCard h3{margin:0 0 6px;font-size:18px}
-#kAdminsCard p{color:#6b6884;font-size:13px;line-height:1.9;margin:0 0 12px}
-#kAdminsCard input{width:100%;padding:12px;border:1px solid #d8d5ee;border-radius:12px;margin:5px 0;box-sizing:border-box;font-size:15px;font-family:inherit}
-#kAdminsAdd{width:100%;padding:13px;border:none;border-radius:14px;background:linear-gradient(90deg,#5b5bd6,#7b4fd3);color:#fff;font-size:15px;font-weight:900;cursor:pointer;font-family:inherit;margin-top:8px}
-#kAdminsCard .kAdmRow{display:flex;align-items:center;gap:10px;padding:10px 4px;border-top:1px solid #eee}
-#kAdminsCard .kAdmRow b{flex:1}
-#kAdminsCard .kAdmEdit{border:none;background:#eef0ff;color:#3d3dbb;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;font-family:inherit}#kAdminsCard .kAdmPerms{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 4px;border-top:1px dashed #eee}#kAdminsCard .kAdmPerms label{display:flex;gap:6px;align-items:center;font-weight:700;font-size:14px;cursor:pointer}#kAdminsCard .kAdmPerms input{width:auto;margin:0}#kAdminsCard .kAdmSave{border:none;background:#5b5bd6;color:#fff;border-radius:10px;padding:8px 16px;font-weight:800;cursor:pointer;font-family:inherit}#kAdminsCard .kAdmDel{border:none;background:#fdecec;color:#c62828;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;font-family:inherit}
-#kAdminsMsg{text-align:center;font-size:14px;font-weight:700;margin-top:8px;min-height:20px}
-#kAdminsCard .kReqRow{display:flex;align-items:center;gap:8px;padding:10px 4px;border-top:1px solid #eee}
-#kAdminsCard .kReqRow b{flex:1}
-#kAdminsCard .kReqOk{border:none;background:#e8f7ee;color:#1b7a43;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;font-family:inherit}
-#kAdminsCard .kReqNo{border:none;background:#fdecec;color:#c62828;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;font-family:inherit}
-#kRecsCard{display:none;position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;right:12px;bottom:0;overflow-y:auto;z-index:9997;background:#fff;color:#191735;border:2px solid #5b5bd6;border-radius:20px 20px 0 0;padding:18px 18px calc(94px + env(safe-area-inset-bottom,0px));margin:0;box-shadow:0 14px 36px rgba(20,14,70,.18);font-family:inherit;direction:rtl;text-align:right}#kRecsCard h3{margin:0 0 6px;font-size:18px}#kRecsCard p{color:#6b6884;font-size:13px;line-height:1.9;margin:0 0 12px}#kRecsCard .kRecItem{border-top:1px solid #eee;padding:12px 2px}#kRecsCard input,#kRecsCard select{width:100%;padding:12px;border:1px solid #d8d5ee;border-radius:12px;margin:5px 0;box-sizing:border-box;font-size:15px;font-family:inherit;background:#fff}#kRecsCard audio{width:100%;margin:6px 0}#kRecsCard .kRecMeta{color:#6b6884;font-size:12px;font-weight:700}#kRecsCard .kRecBtns{display:flex;gap:8px;margin-top:8px}#kRecsCard .kRecPub{flex:1;border:none;background:linear-gradient(90deg,#5b5bd6,#7b4fd3);color:#fff;border-radius:10px;padding:10px;font-weight:900;cursor:pointer;font-family:inherit}#kRecsCard .kRecSave{flex:1;border:none;background:#eef0ff;color:#3d3dbb;border-radius:10px;padding:10px;font-weight:800;cursor:pointer;font-family:inherit}#kRecsCard .kRecDel{border:none;background:#fdecec;color:#c62828;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer;font-family:inherit}#kRecsMsg{text-align:center;font-size:14px;font-weight:700;margin-top:8px;min-height:20px}
+#bnav{z-index:9998!important}#kAdminsCard,#kRecsCard{display:none;position:fixed;top:0;left:0;right:0;bottom:calc(74px + env(safe-area-inset-bottom,0px));overflow-y:auto;z-index:29;background:var(--bg,#f5f6fa);color:var(--text,#14161c);padding:calc(12px + env(safe-area-inset-top,0px)) 14px 28px;box-sizing:border-box;font-family:inherit;direction:rtl;text-align:right}.kSec{background:var(--surface,#fff);border:1px solid var(--line,#e2e5ee);border-radius:16px;padding:14px;margin:0 auto 12px;max-width:920px;box-sizing:border-box}#kAdminsCard h3,#kRecsCard h3{margin:0 0 10px;font-size:16px}#kAdminsCard input,#kRecsCard input,#kRecsCard select{width:100%;padding:11px 12px;border:1px solid var(--line,#d8d5ee);border-radius:12px;margin:5px 0;box-sizing:border-box;font-size:15px;font-family:inherit;background:var(--bg,#fff);color:var(--text,#14161c)}#kAdminsCard input[type=checkbox]{width:auto;margin:0}#kAdminsAdd{width:100%;padding:12px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--accent,#7c5cff),#5b8cff);color:#fff;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:8px}.kAdmRow,.kReqRow{display:flex;align-items:center;gap:8px;padding:10px 2px;border-top:1px solid var(--line,#eee)}.kAdmRow b,.kReqRow b{flex:1;min-width:0}.kAdmEdit{border:none;background:var(--surface2,#eef0ff);color:var(--text,#3d3dbb);border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;font-family:inherit}.kAdmPerms{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 2px;border-top:1px dashed var(--line,#eee)}.kAdmPerms label{display:flex;gap:6px;align-items:center;font-weight:700;font-size:14px;cursor:pointer}.kAdmSave{border:none;background:#1b9e4b;color:#fff;border-radius:10px;padding:8px 16px;font-weight:800;cursor:pointer;font-family:inherit}.kAdmDel,.kReqNo,.kRecDel{border:none;background:#fdecec;color:#c62828;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;font-family:inherit}.kReqOk{border:none;background:#e8f7ee;color:#1b7a43;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;font-family:inherit}#kAdminsMsg,#kRecsMsg{text-align:center;font-size:14px;font-weight:700;margin:8px auto;min-height:20px;max-width:920px}#kRecsCard audio{width:100%;margin:6px 0}.kRecMeta{color:var(--muted,#6b6884);font-size:12px;font-weight:700;margin-bottom:6px}.kRecBtns{display:flex;gap:8px;margin-top:8px}.kRecPub{flex:1;border:none;background:#1565d8;color:#fff;border-radius:10px;padding:11px;font-weight:900;cursor:pointer;font-family:inherit}.kRecSave{flex:1;border:none;background:#1b9e4b;color:#fff;border-radius:10px;padding:11px;font-weight:800;cursor:pointer;font-family:inherit}#kAdminsCard p,#kRecsCard p{color:var(--muted,#6b6884);font-size:13px;margin:0}
 </style>
 <script>
-(function(){if(window.__kashaAdmins)return;window.__kashaAdmins=1;
+(function(){if(window.__kashaAdmins12)return;window.__kashaAdmins12=1;window.__kashaAdmins=1;
 function cfg(){try{return JSON.parse(localStorage.getItem('kasha_gh')||sessionStorage.getItem('kasha_gh')||'null')}catch(e){return null}}
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function normName(n){return String(n||'').trim().replace(/\s+/g,' ')}
@@ -1500,31 +1487,63 @@ async function saveAdmins(list,sha){var g=ghBase();
   {method:'PUT',headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+g.token,
    'X-GitHub-Api-Version':'2022-11-28'},body:JSON.stringify(body)});
  if(!r.ok)throw new Error('HTTP '+r.status)}
-function ensureAdminsNav(card){var nav=document.getElementById('bnav');if(!nav)return;
- if(!document.getElementById('kAdminsNav')){var b=document.createElement('button');
-  b.id='kAdminsNav';b.dataset.tab='kadmins';b.setAttribute('aria-label','المشرفون');
-  b.innerHTML='<span class="bi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span><span class="lb">المشرفون</span>';
-  b.onclick=function(e){e.stopPropagation();e.preventDefault();
-   nav.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
-   b.classList.add('on');card.style.display='block';card.scrollTop=0};
-  nav.appendChild(b)}
- if(!nav.dataset.kAdmHook){nav.dataset.kAdmHook='1';
-  nav.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('button');
-   if(t&&t.id!=='kAdminsNav')card.style.display='none'})}}
+var kNavScroll=null,kNavBusy=false;
+function kSaveNavScroll(){var nav=document.getElementById('bnav');if(nav)kNavScroll=nav.scrollLeft}
+function kRestoreNavScroll(){var nav=document.getElementById('bnav');if(nav&&kNavScroll!==null&&Math.abs(nav.scrollLeft-kNavScroll)>1)nav.scrollLeft=kNavScroll}
+function kNavBtn(id,tab,label,svg,cardId,drawFn){var b=document.createElement('button');
+ b.id=id;b.dataset.tab=tab;b.dataset.v12='1';b.setAttribute('aria-label',label);
+ b.innerHTML='<span class="bi">'+svg+'</span><span class="lb">'+label+'</span>';
+ b.onclick=function(e){e.stopPropagation();e.preventDefault();kSaveNavScroll();
+  var nav=document.getElementById('bnav');
+  if(nav)nav.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+  b.classList.add('on');
+  ['kAdminsCard','kRecsCard'].forEach(function(cid){var c=document.getElementById(cid);if(c)c.style.display=cid===cardId?'block':'none'});
+  var card=document.getElementById(cardId);if(card)card.scrollTop=0;
+  if(drawFn)drawFn();
+  requestAnimationFrame(kRestoreNavScroll);setTimeout(kRestoreNavScroll,60)};
+ return b}
+var K_SVG_ADM='<svg class="ni" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>';
+var K_SVG_REC='<svg class="ni" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>';
+function ensureKNav(){var nav=document.getElementById('bnav');if(!nav||kNavBusy)return;
+ var recs=document.getElementById('kRecsCard'),adms=document.getElementById('kAdminsCard');
+ if(!recs&&!adms)return;
+ kNavBusy=true;
+ try{
+  var oldR=document.getElementById('kRecsNav'),oldA=document.getElementById('kAdminsNav');
+  if(oldR&&oldR.dataset.v12!=='1'){oldR.remove();oldR=null}
+  if(oldA&&oldA.dataset.v12!=='1'){oldA.remove();oldA=null}
+  if(recs&&!oldR)nav.appendChild(kNavBtn('kRecsNav','krecs','تسجيلات',K_SVG_REC,'kRecsCard',function(){var c=document.getElementById('kRecsCard');if(c&&c._draw)c._draw()}));
+  if(adms&&!oldA)nav.appendChild(kNavBtn('kAdminsNav','kadmins','المشرفون',K_SVG_ADM,'kAdminsCard',function(){var c=document.getElementById('kAdminsCard');if(c&&c._draw){c._draw();if(c._drawReqs)c._drawReqs()}}));
+  var rb=document.getElementById('kRecsNav'),ab=document.getElementById('kAdminsNav');
+  if(rb&&ab&&rb.compareDocumentPosition(ab)&Node.DOCUMENT_POSITION_PRECEDING)nav.insertBefore(rb,ab);
+  if(recs&&recs.style.display==='block'&&rb)rb.classList.add('on');
+  if(adms&&adms.style.display==='block'&&ab)ab.classList.add('on');
+  if(!nav.dataset.kHook12){nav.dataset.kHook12='1';
+   nav.addEventListener('scroll',function(){if(!kNavBusy)kNavScroll=nav.scrollLeft},{passive:true});
+   nav.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('button');
+    if(t&&t.id!=='kRecsNav'&&t.id!=='kAdminsNav'){['kAdminsCard','kRecsCard'].forEach(function(cid){var c=document.getElementById(cid);if(c)c.style.display='none'})}});
+   new MutationObserver(function(){if(kNavBusy)return;
+    if((document.getElementById('kRecsCard')&&!document.getElementById('kRecsNav'))||
+       (document.getElementById('kAdminsCard')&&!document.getElementById('kAdminsNav'))){
+     ensureKNav();requestAnimationFrame(kRestoreNavScroll);setTimeout(kRestoreNavScroll,60)}})
+    .observe(nav,{childList:true})}
+ }finally{kNavBusy=false}}
+function ensureAdminsNav(card){ensureKNav()}
 function initAdminsManager(){if(!/admin\.html$/.test(location.pathname))return;
- var exCard=document.getElementById('kAdminsCard');if(exCard){ensureAdminsNav(exCard);return}if(!isOwner())return;
+ var exCard=document.getElementById('kAdminsCard');if(exCard&&exCard.dataset.v12==='1'){ensureKNav();return}if(exCard)exCard.remove();if(!isOwner())return;
  var card=document.createElement('div');card.id='kAdminsCard';
- card.innerHTML='<h3>🎙 مشرفو التسجيل</h3>'+
+ card.dataset.v12='1';
+ card.innerHTML='<div class="kSec"><h3>مشرفو التسجيل</h3>'+
  '<input id="kAdmNewName" placeholder="اسم المشرف" autocomplete="off">'+
  '<input id="kAdmNewCode" type="password" placeholder="رمز المشرف (6 أحرف فأكثر)" autocomplete="off">'+
- '<button id="kAdminsAdd">إضافة مشرف</button>'+
- '<h3 style="margin-top:18px">📩 طلبات التسجيل</h3><div id="kReqList"><p>جارٍ جلب الطلبات…</p></div>'+
- '<h3 style="margin-top:18px">المشرفون الحاليون</h3><div id="kAdminsList"></div><div id="kAdminsMsg"></div>';
+ '<button id="kAdminsAdd">إضافة مشرف</button></div>'+
+ '<div class="kSec"><h3>طلبات التسجيل</h3><div id="kReqList"><p>جارٍ جلب الطلبات…</p></div></div>'+
+ '<div class="kSec"><h3>المشرفون الحاليون</h3><div id="kAdminsList"></div></div><div id="kAdminsMsg"></div>';
  card.style.display='none';document.body.appendChild(card);ensureAdminsNav(card);
  var msg=card.querySelector('#kAdminsMsg'),box=card.querySelector('#kAdminsList');
  async function draw(){try{var f=await adminsFile();adminsList=f.list;
    box.innerHTML=f.list.length?f.list.map(function(a,i){
-    var pm=permsOf(a);return '<div class="kAdmRow"><b>'+esc(a.name)+'</b><button class="kAdmEdit" data-i="'+i+'">تعديل</button><button class="kAdmDel" data-i="'+i+'">حذف</button></div><div class="kAdmPerms" data-p="'+i+'" style="display:none"><label><input type="checkbox" data-k="record"'+(pm.record?' checked':'')+'> التسجيل</label><label><input type="checkbox" data-k="publish"'+(pm.publish?' checked':'')+'> النشر المباشر</label><label><input type="checkbox" data-k="save"'+(pm.save?' checked':'')+'> الحفظ دون نشر</label><button class="kAdmSave" data-i="'+i+'">حفظ</button></div>'}).join('')
+    var pm=permsOf(a);return '<div class="kAdmRow"><b>'+esc(a.name)+'</b><button class="kAdmEdit" data-i="'+i+'">تعديل</button><button class="kAdmDel" data-i="'+i+'">حذف</button></div><div class="kAdmPerms" data-p="'+i+'" style="display:none"><label><input type="checkbox" data-k="record"'+(pm.record?' checked':'')+'> التسجيل</label><label><input type="checkbox" data-k="publish"'+(pm.publish?' checked':'')+'> النشر المباشر</label><label><input type="checkbox" data-k="save"'+(pm.save?' checked':'')+'> الحفظ</label><button class="kAdmSave" data-i="'+i+'">حفظ</button></div>'}).join('')
     :'<p>لا يوجد مشرفون بعد. أضف أول مشرف من الأعلى.</p>';
    box.querySelectorAll('.kAdmDel').forEach(function(b){b.onclick=async function(){
     if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='تأكيد الحذف؟';setTimeout(function(){b.dataset.ok='';b.textContent='حذف'},3000);return}
@@ -1583,20 +1602,15 @@ function initAdminsManager(){if(!/admin\.html$/.test(location.pathname))return;
       body:JSON.stringify({id:q.id,action:ok?'approve':'reject'})});
      if(!rr.ok)throw new Error('HTTP '+rr.status);
      msg.textContent=ok?'✓ وافقت على «'+q.name+'»، سيفتح له التسجيل من هاتفه.':'رُفض طلب «'+q.name+'».';
-     draw();drawReqs()}
+     card._draw=draw;card._drawReqs=drawReqs;draw();drawReqs()}
     catch(e){msg.textContent='تعذر تنفيذ القرار: '+e.message}}});
   }catch(e){rb.innerHTML='<p>تعذر جلب الطلبات: '+esc(e.message)+'</p>'}}
  draw();drawReqs()}
 
-function idb(){return new Promise(function(res,rej){var r=indexedDB.open('kasha-rec',1);
- r.onupgradeneeded=function(){r.result.createObjectStore('drafts',{keyPath:'id'})};
- r.onsuccess=function(){res(r.result)};r.onerror=rej})}
-async function draftPut(d){var db=await idb();return new Promise(function(res){var tx=db.transaction('drafts','readwrite');tx.objectStore('drafts').put(d);tx.oncomplete=res})}
-async function draftAll(){var db=await idb();return new Promise(function(res){var q=db.transaction('drafts').objectStore('drafts').getAll();q.onsuccess=function(){res(q.result||[])};q.onerror=function(){res([])}})}
-async function draftDel(id){var db=await idb();db.transaction('drafts','readwrite').objectStore('drafts').delete(id)}
-
 function kFmt(s){s=Math.max(0,Math.floor(s||0));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
  return (h?String(h).padStart(2,'0')+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')}
+async function ghErr(r,stage){var m='';try{var j=await r.json();m=j.message||''}catch(e){}
+ return new Error(stage+' '+r.status+(m?' — '+m:''))}
 async function ensureRelease(base,H){
  var r=await fetch(base+'/releases/tags/audio-files',{headers:H});
  if(r.ok){var j=await r.json();if(j.id)return j}
@@ -1606,55 +1620,65 @@ async function ensureRelease(base,H){
  if(cr.ok){var cj=await cr.json();if(cj.id)return cj}
  var r2=await fetch(base+'/releases/tags/audio-files',{headers:H});
  if(r2.ok){var j2=await r2.json();if(j2.id)return j2}
- throw new Error('release '+cr.status)}
-async function publishDraft(d,title,cat,msg,btn){
- if(!title){msg.textContent='اكتب عنوان المحاضرة أولًا.';return}
- var c=cfg();if(!c||!c.token){msg.textContent='النشر يحتاج توكن النشر.';return}
+ var lr=await fetch(base+'/releases?per_page=100',{headers:H});
+ if(lr.ok){var list=await lr.json();var f=(list||[]).find(function(x){return x.tag_name==='audio-files'});
+  if(f&&f.id)return f}
+ throw await ghErr(cr,'release')}
+async function uploadAudio(owner,repo,branch,H,id,ext,blob){
+ try{
+  var rel=await ensureRelease('https://api.github.com/repos/'+owner+'/'+repo,H);
+  var up=await fetch('https://uploads.github.com/repos/'+owner+'/'+repo+'/releases/'+rel.id+'/assets?name='+id+'.'+ext,
+   {method:'POST',headers:Object.assign({'Content-Type':blob.type||'audio/webm'},H),body:blob});
+  if(up.ok){var asset=await up.json();return{url:asset.browser_download_url,assetId:asset.id,path:null}}
+  if(blob.size>24*1024*1024)throw await ghErr(up,'upload');
+ }catch(e){if(blob.size>24*1024*1024)throw e}
+ var path='data/audio/'+id+'.'+ext;
+ var r=await fetch('https://api.github.com/repos/'+owner+'/'+repo+'/contents/'+path,
+  {method:'PUT',headers:H,body:JSON.stringify({message:'audio '+id,branch:branch,
+   content:b64(await blob.arrayBuffer())})});
+ if(!r.ok)throw await ghErr(r,'upload');
+ return{url:'https://'+owner+'.github.io/'+repo+'/'+path,assetId:null,path:path}}
+async function publishBlob(d,title,cat,msg,btn){
+ if(!title){msg.textContent='اكتب عنوان المحاضرة أولًا.';return false}
+ var c=cfg();if(!c||!c.token){msg.textContent='النشر يحتاج توكن النشر.';return false}
  var owner=c.owner||'akowdnet-beep',repo=c.repo||'Ezz-ElDin-Kasha',branch=c.branch||'main';
  var H={'Accept':'application/vnd.github+json','Authorization':'Bearer '+c.token,'X-GitHub-Api-Version':'2022-11-28'};
  var base='https://api.github.com/repos/'+owner+'/'+repo,blob=d.blob;
- btn.disabled=true;msg.textContent='جارٍ النشر…';
+ if(btn)btn.disabled=true;msg.textContent='جارٍ النشر…';
  try{
   var id=Date.now()+'-'+Math.random().toString(36).slice(2,8);
   var ext=blob.type.indexOf('mpeg')>-1?'mp3':blob.type.indexOf('wav')>-1?'wav':(blob.type.indexOf('mp4')>-1?'m4a':'webm');
-  var rel=await ensureRelease(base,H);
-  var up=await fetch('https://uploads.github.com/repos/'+owner+'/'+repo+'/releases/'+rel.id+'/assets?name='+id+'.'+ext,
-   {method:'POST',headers:Object.assign({'Content-Type':blob.type||'audio/webm'},H),body:blob});
-  if(!up.ok)throw new Error('upload '+up.status);
-  var asset=await up.json(),coverUrl='',coverPath=null;
+  var up=await uploadAudio(owner,repo,branch,H,id,ext,blob);
+  var coverUrl='',coverPath=null;
   if(d.img){coverPath='data/covers/'+id+'.jpg';
    var r=await fetch(base+'/contents/'+coverPath,{method:'PUT',headers:H,body:JSON.stringify(
     {message:'cover '+title,branch:branch,content:b64(await d.img.arrayBuffer())})});
-   if(r.ok)coverUrl='https://'+owner+'.github.io/'+repo+'/'+coverPath;}
-  var cf=await (await fetch(base+'/contents/data/catalog.json?ref='+branch,{headers:H})).json();
-  var catalog=JSON.parse(decodeURIComponent(escape(atob(cf.content.replace(/\n/g,'')))));
-  catalog.items=catalog.items||[];catalog.updatedAt=Date.now();
-  catalog.items.unshift({id:id,title:title,artist:'الشيخ عزالدين كشة',description:'مؤسسة المثنى للإبداع الرقمي',
-   category:cat,audioUrl:asset.browser_download_url,coverUrl:coverUrl,
-   storagePath:null,coverPath:coverPath,duration:d.sec||0,size:blob.size,mime:blob.type||'audio/webm',
-   published:true,source:'record',createdAt:Date.now(),updatedAt:Date.now(),releaseAssetId:asset.id});
-  var put=await fetch(base+'/contents/data/catalog.json',{method:'PUT',headers:H,body:JSON.stringify(
-   {message:'publish '+title,branch:branch,sha:cf.sha,content:b64(new TextEncoder().encode(JSON.stringify(catalog,null,1)))})});
-  if(!put.ok)throw new Error('catalog '+put.status);
-  draftDel(d.id);msg.textContent='✓ نُشرت المحاضرة.';
- }catch(e){msg.textContent='تعذر النشر: '+e.message;btn.disabled=false}}
-function ensureRecsNav(card,draw){var nav=document.getElementById('bnav');if(!nav)return;
- if(!document.getElementById('kRecsNav')){var b=document.createElement('button');
-  b.id='kRecsNav';b.dataset.tab='krecs';b.setAttribute('aria-label','تسجيلات');
-  b.innerHTML='<span class="bi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span><span class="lb">تسجيلات</span>';
-  b.onclick=function(e){e.stopPropagation();e.preventDefault();
-   nav.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
-   b.classList.add('on');card.style.display='block';card.scrollTop=0;draw()};
-  var adm=document.getElementById('kAdminsNav');
-  if(adm)nav.insertBefore(b,adm);else nav.appendChild(b)}
- if(!nav.dataset.kRecHook){nav.dataset.kRecHook='1';
-  nav.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('button');
-   if(t&&t.id!=='kRecsNav')card.style.display='none'})}}
+   if(r.ok)coverUrl='https://'+owner+'.github.io/'+repo+'/'+coverPath;else coverPath=null;}
+  var item={id:id,title:title,artist:'الشيخ عزالدين كشة',description:'مؤسسة المثنى للإبداع الرقمي',
+   category:cat,audioUrl:up.url,coverUrl:coverUrl,storagePath:up.path,coverPath:coverPath,
+   duration:d.sec||0,size:blob.size,mime:blob.type||'audio/webm',published:true,source:'record',
+   createdAt:Date.now(),updatedAt:Date.now(),releaseAssetId:up.assetId};
+  for(var attempt=0;attempt<2;attempt++){
+   var cfr=await fetch(base+'/contents/data/catalog.json?ref='+branch,{headers:H});
+   if(!cfr.ok)throw await ghErr(cfr,'catalog');
+   var cf=await cfr.json();
+   var catalog=JSON.parse(decodeURIComponent(escape(atob(cf.content.replace(/\n/g,'')))));
+   catalog.items=catalog.items||[];catalog.updatedAt=Date.now();
+   if(!catalog.items.some(function(x){return x.id===id}))catalog.items.unshift(item);
+   var put=await fetch(base+'/contents/data/catalog.json',{method:'PUT',headers:H,body:JSON.stringify(
+    {message:'publish '+title,branch:branch,sha:cf.sha,content:b64(new TextEncoder().encode(JSON.stringify(catalog,null,1)))})});
+   if(put.ok)break;
+   if(attempt===1||(put.status!==409&&put.status!==422))throw await ghErr(put,'catalog');
+  }
+  if(d.id)draftDel(d.id);msg.textContent='✓ نُشرت المحاضرة.';return true;
+ }catch(e){msg.textContent='تعذر النشر: '+e.message;if(btn)btn.disabled=false;return false}}
+async function publishDraft(d,title,cat,msg,btn){return publishBlob(d,title,cat,msg,btn)}
+function ensureRecsNav(card,draw){if(card)card._draw=draw;ensureKNav()}
 function initRecsManager(){if(!/admin\.html$/.test(location.pathname))return;
- var ex=document.getElementById('kRecsCard');if(ex){ensureRecsNav(ex,ex._draw||function(){});return}
+ var ex=document.getElementById('kRecsCard');if(ex&&ex.dataset.v12==='1'){ensureKNav();return}if(ex)ex.remove();
  if(!isOwner())return;
  var card=document.createElement('div');card.id='kRecsCard';
- card.innerHTML='<h3>تسجيلات غير منشورة</h3><div id="kRecsList"></div><div id="kRecsMsg"></div>';
+ card.dataset.v12='1';card.innerHTML='<div id="kRecsList"></div><div id="kRecsMsg"></div>';
  card.style.display='none';document.body.appendChild(card);
  var msg=card.querySelector('#kRecsMsg'),box=card.querySelector('#kRecsList'),cats=null;
  async function loadCats(){if(cats)return cats;
@@ -1662,18 +1686,18 @@ function initRecsManager(){if(!/admin\.html$/.test(location.pathname))return;
    cats=(c.categories||[]).map(function(x){return{id:x.id,name:x.name}})}catch(e){cats=[]}
   if(!cats.length)cats=[{id:'quran',name:'محاضرات'},{id:'lectures',name:'خطب الجمعة'},{id:'anasheed',name:'نصائح الفجر'},{id:'lessons',name:'الدروس'},{id:'audiobooks',name:'منوع'},{id:'other',name:'مرئي'}];
   return cats}
- async function draw(){var cs=await loadCats();var ds=await draftAll();
+ async function draw(){try{var cs=await loadCats();var ds=await draftAll();
   ds.sort(function(a,b){return (b.at||b.id)-(a.at||a.id)});
   box.innerHTML=ds.length?ds.map(function(d,i){
-   return '<div class="kRecItem" data-i="'+i+'"><div class="kRecMeta">'+kFmt(d.sec||0)+
+   return '<div class="kSec kRecItem" data-i="'+i+'"><div class="kRecMeta">'+kFmt(d.sec||0)+
     (d.at?' • '+new Date(d.at).toLocaleDateString('ar'):'')+'</div>'+
     '<input class="kRecTitle" placeholder="عنوان المحاضرة" value="'+esc(d.title||'')+'">'+
     '<select class="kRecCat">'+cs.map(function(x){
      return '<option value="'+esc(x.id)+'"'+(x.id===d.cat?' selected':'')+'>'+esc(x.name)+'</option>'}).join('')+'</select>'+
     '<audio controls preload="metadata"></audio>'+
-    '<div class="kRecBtns"><button class="kRecPub">نشر</button>'+
-    '<button class="kRecSave">حفظ التعديل</button><button class="kRecDel">حذف</button></div></div>'}).join('')
-   :'<p>لا توجد تسجيلات غير منشورة.</p>';
+    '<div class="kRecBtns"><button class="kRecPub">نشر مباشر</button>'+
+    '<button class="kRecSave">حفظ</button><button class="kRecDel">حذف</button></div></div>'}).join('')
+   :'<div class="kSec"><h3>تسجيلات</h3><p>لا توجد تسجيلات محفوظة.</p></div>';
   box.querySelectorAll('.kRecItem').forEach(function(item){
    var d=ds[+item.dataset.i];
    try{item.querySelector('audio').src=URL.createObjectURL(d.blob)}catch(e){}
@@ -1682,16 +1706,22 @@ function initRecsManager(){if(!/admin\.html$/.test(location.pathname))return;
     d.cat=item.querySelector('.kRecCat').value;
     await draftPut(d);msg.textContent='✓ حُفظ التعديل.'};
    item.querySelector('.kRecPub').onclick=async function(){
-    await publishDraft(d,item.querySelector('.kRecTitle').value.trim(),
-     item.querySelector('.kRecCat').value,msg,this);draw()};
+    var ok=await publishDraft(d,item.querySelector('.kRecTitle').value.trim(),
+     item.querySelector('.kRecCat').value,msg,this);if(ok)draw()};
    item.querySelector('.kRecDel').onclick=function(){
     if(this.dataset.ok!=='1'){this.dataset.ok='1';this.textContent='تأكيد الحذف؟';
      var btn=this;setTimeout(function(){btn.dataset.ok='';btn.textContent='حذف'},3000);return}
-    draftDel(d.id);msg.textContent='✓ حُذف التسجيل.';draw()}})}
+    draftDel(d.id);msg.textContent='✓ حُذف التسجيل.';draw()}})}catch(e){box.innerHTML='<div class="kSec"><p>تعذر قراءة التسجيلات: '+esc(e.message)+'</p></div>'}}
  card._draw=draw;ensureRecsNav(card,draw)}
 
+function idb(){return new Promise(function(res,rej){var r=indexedDB.open('kasha-rec',2);
+ r.onupgradeneeded=function(){if(!r.result.objectStoreNames.contains('drafts'))r.result.createObjectStore('drafts',{keyPath:'id'})};
+ r.onsuccess=function(){res(r.result)};r.onerror=rej})}
+async function draftPut(d){var db=await idb();return new Promise(function(res,rej){var tx=db.transaction('drafts','readwrite');tx.objectStore('drafts').put(d);tx.oncomplete=function(){res()};tx.onerror=function(){rej(tx.error||new Error('save'))}})}
+async function draftAll(){var db=await idb();return new Promise(function(res,rej){var q=db.transaction('drafts').objectStore('drafts').getAll();q.onsuccess=function(){res(q.result||[])};q.onerror=function(){rej(q.error||new Error('read'))}})}
+async function draftDel(id){var db=await idb();db.transaction('drafts','readwrite').objectStore('drafts').delete(id)}
 initAdminsManager();initRecsManager();setInterval(function(){initAdminsManager();initRecsManager()},2000);
-})();
+})()
 </script>
 </body>
 </html>
