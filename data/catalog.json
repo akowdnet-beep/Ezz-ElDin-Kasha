@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798669115756,
+ "updatedAt": 1798669245884,
  "categories": [
   {
    "id": "quran",
@@ -42,6 +42,24 @@
   }
  ],
  "items": [
+  {
+   "id": "1798669219315-w0k9y1",
+   "title": "سلسلة حقيقة الكلمة _ الدرس الأول",
+   "artist": "محمد يوسف عبدالقادر رحمه الله",
+   "description": null,
+   "category": "quran",
+   "audioUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/audio/1798669219315-w0k9y1.mp3",
+   "coverUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/covers/1798669219315-w0k9y1.jpg",
+   "storagePath": "data/audio/1798669219315-w0k9y1.mp3",
+   "coverPath": "data/covers/1798669219315-w0k9y1.jpg",
+   "duration": 636.624,
+   "size": 12778654,
+   "mime": "audio/mpeg",
+   "published": true,
+   "source": "upload",
+   "createdAt": 1798669219316,
+   "updatedAt": 1798669219316
+  },
   {
    "id": "1798665452403-f6opm0",
    "title": "كشة",
