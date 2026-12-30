@@ -1,8 +1,14 @@
 [
-  {
-    "id": 1767100000000,
-    "name": "عزالدين كشة",
-    "codeHash": "856b9d4608c0f46ebf601759857818cd36f1a2029f369bcdcd8d4e346cdea69b",
-    "createdAt": 1767100000000
-  }
+ {
+  "id": 1767100000000,
+  "name": "عزالدين كشة",
+  "codeHash": "856b9d4608c0f46ebf601759857818cd36f1a2029f369bcdcd8d4e346cdea69b",
+  "createdAt": 1767100000000,
+  "perms": {
+   "record": true,
+   "publish": false,
+   "save": true
+  },
+  "updatedAt": 1798656972679
+ }
 ]
