@@ -1,0 +1,42 @@
+name: Insert admins snippet into admin.html
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'kasha-admins-snippet.html'
+      - '.github/workflows/insert-admins-snippet.yml'
+permissions:
+  contents: write
+jobs:
+  insert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Insert snippet before closing body tag
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          admin = Path('admin.html')
+          snippet_path = Path('kasha-admins-snippet.html')
+          if not snippet_path.exists():
+              print('snippet already inserted')
+              raise SystemExit(0)
+          html = admin.read_text(encoding='utf-8')
+          snippet = snippet_path.read_text(encoding='utf-8').strip()
+          if snippet not in html:
+              idx = html.rfind('</body>')
+              assert idx != -1, 'no closing body tag in admin.html'
+              html = html[:idx] + snippet + '\n' + html[idx:]
+              admin.write_text(html, encoding='utf-8')
+          snippet_path.unlink()
+          print('admin.html updated, snippet removed')
+          PY
+      - name: Commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then echo 'no changes'; exit 0; fi
+          git commit -m 'Add admins and registration requests to admin.html'
+          git push
