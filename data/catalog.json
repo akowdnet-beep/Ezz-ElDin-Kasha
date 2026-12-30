@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798669759560,
+ "updatedAt": 1798670277411,
  "categories": [
   {
    "id": "quran",
@@ -48,17 +48,20 @@
    "artist": "محمد يوسف عبدالقادر رحمه الله",
    "description": "مؤسسة المثنى للإبداع الرقمي",
    "category": "cat-1798669101220",
-   "audioUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/audio/1798669739600-z9p9pv.mp3",
+   "audioUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/audio/1798670257911-ycj7nu.mp3",
    "coverUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/covers/1798669738786-1ijepn.jpg",
-   "storagePath": "data/audio/1798669739600-z9p9pv.mp3",
+   "storagePath": "data/audio/1798670257911-ycj7nu.mp3",
    "coverPath": "data/covers/1798669738786-1ijepn.jpg",
-   "duration": 636.624,
-   "size": 12778654,
+   "duration": 635.88,
+   "size": 12755313,
    "mime": "audio/mpeg",
    "published": true,
    "source": "upload",
    "createdAt": 1798669739600,
-   "updatedAt": 1798669739600
+   "updatedAt": 1798670257910,
+   "featured": false,
+   "order": 0,
+   "plays": 0
   },
   {
    "id": "1798669219315-w0k9y1",
