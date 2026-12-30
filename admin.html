@@ -1469,6 +1469,7 @@ if(St.cfg)loadCatalog();
 #kAdminsCard .kReqRow b{flex:1}
 #kAdminsCard .kReqOk{border:none;background:#e8f7ee;color:#1b7a43;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;font-family:inherit}
 #kAdminsCard .kReqNo{border:none;background:#fdecec;color:#c62828;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;font-family:inherit}
+#kRecsCard{display:none;position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;right:12px;bottom:0;overflow-y:auto;z-index:9997;background:#fff;color:#191735;border:2px solid #5b5bd6;border-radius:20px 20px 0 0;padding:18px 18px calc(94px + env(safe-area-inset-bottom,0px));margin:0;box-shadow:0 14px 36px rgba(20,14,70,.18);font-family:inherit;direction:rtl;text-align:right}#kRecsCard h3{margin:0 0 6px;font-size:18px}#kRecsCard p{color:#6b6884;font-size:13px;line-height:1.9;margin:0 0 12px}#kRecsCard .kRecItem{border-top:1px solid #eee;padding:12px 2px}#kRecsCard input,#kRecsCard select{width:100%;padding:12px;border:1px solid #d8d5ee;border-radius:12px;margin:5px 0;box-sizing:border-box;font-size:15px;font-family:inherit;background:#fff}#kRecsCard audio{width:100%;margin:6px 0}#kRecsCard .kRecMeta{color:#6b6884;font-size:12px;font-weight:700}#kRecsCard .kRecBtns{display:flex;gap:8px;margin-top:8px}#kRecsCard .kRecPub{flex:1;border:none;background:linear-gradient(90deg,#5b5bd6,#7b4fd3);color:#fff;border-radius:10px;padding:10px;font-weight:900;cursor:pointer;font-family:inherit}#kRecsCard .kRecSave{flex:1;border:none;background:#eef0ff;color:#3d3dbb;border-radius:10px;padding:10px;font-weight:800;cursor:pointer;font-family:inherit}#kRecsCard .kRecDel{border:none;background:#fdecec;color:#c62828;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer;font-family:inherit}#kRecsMsg{text-align:center;font-size:14px;font-weight:700;margin-top:8px;min-height:20px}
 </style>
 <script>
 (function(){if(window.__kashaAdmins)return;window.__kashaAdmins=1;
@@ -1586,7 +1587,101 @@ function initAdminsManager(){if(!/admin\.html$/.test(location.pathname))return;
     catch(e){msg.textContent='تعذر تنفيذ القرار: '+e.message}}});
   }catch(e){rb.innerHTML='<p>تعذر جلب الطلبات: '+esc(e.message)+'</p>'}}
  draw();drawReqs()}
-initAdminsManager();setInterval(initAdminsManager,2000);
+
+function idb(){return new Promise(function(res,rej){var r=indexedDB.open('kasha-rec',1);
+ r.onupgradeneeded=function(){r.result.createObjectStore('drafts',{keyPath:'id'})};
+ r.onsuccess=function(){res(r.result)};r.onerror=rej})}
+async function draftPut(d){var db=await idb();return new Promise(function(res){var tx=db.transaction('drafts','readwrite');tx.objectStore('drafts').put(d);tx.oncomplete=res})}
+async function draftAll(){var db=await idb();return new Promise(function(res){var q=db.transaction('drafts').objectStore('drafts').getAll();q.onsuccess=function(){res(q.result||[])};q.onerror=function(){res([])}})}
+async function draftDel(id){var db=await idb();db.transaction('drafts','readwrite').objectStore('drafts').delete(id)}
+
+function kFmt(s){s=Math.max(0,Math.floor(s||0));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+ return (h?String(h).padStart(2,'0')+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')}
+async function publishDraft(d,title,cat,msg,btn){
+ if(!title){msg.textContent='اكتب عنوان المحاضرة أولًا.';return}
+ var c=cfg();if(!c||!c.token){msg.textContent='النشر يحتاج توكن النشر.';return}
+ var owner=c.owner||'akowdnet-beep',repo=c.repo||'Ezz-ElDin-Kasha',branch=c.branch||'main';
+ var H={'Accept':'application/vnd.github+json','Authorization':'Bearer '+c.token,'X-GitHub-Api-Version':'2022-11-28'};
+ var base='https://api.github.com/repos/'+owner+'/'+repo,blob=d.blob;
+ btn.disabled=true;msg.textContent='جارٍ النشر…';
+ try{
+  var id=Date.now()+'-'+Math.random().toString(36).slice(2,8);
+  var ext=blob.type.indexOf('mpeg')>-1?'mp3':blob.type.indexOf('wav')>-1?'wav':(blob.type.indexOf('mp4')>-1?'m4a':'webm');
+  var rel=await (await fetch(base+'/releases/tags/audio-files',{headers:H})).json();
+  if(!rel.id)throw new Error('release');
+  var up=await fetch('https://uploads.github.com/repos/'+owner+'/'+repo+'/releases/'+rel.id+'/assets?name='+id+'.'+ext,
+   {method:'POST',headers:Object.assign({'Content-Type':blob.type||'audio/webm'},H),body:blob});
+  if(!up.ok)throw new Error('upload '+up.status);
+  var asset=await up.json(),coverUrl='',coverPath=null;
+  if(d.img){coverPath='data/covers/'+id+'.jpg';
+   var r=await fetch(base+'/contents/'+coverPath,{method:'PUT',headers:H,body:JSON.stringify(
+    {message:'cover '+title,branch:branch,content:b64(await d.img.arrayBuffer())})});
+   if(r.ok)coverUrl='https://'+owner+'.github.io/'+repo+'/'+coverPath;}
+  var cf=await (await fetch(base+'/contents/data/catalog.json?ref='+branch,{headers:H})).json();
+  var catalog=JSON.parse(decodeURIComponent(escape(atob(cf.content.replace(/\n/g,'')))));
+  catalog.items=catalog.items||[];catalog.updatedAt=Date.now();
+  catalog.items.unshift({id:id,title:title,artist:'الشيخ عزالدين كشة',description:'مؤسسة المثنى للإبداع الرقمي',
+   category:cat,audioUrl:asset.browser_download_url,coverUrl:coverUrl,
+   storagePath:null,coverPath:coverPath,duration:d.sec||0,size:blob.size,mime:blob.type||'audio/webm',
+   published:true,source:'record',createdAt:Date.now(),updatedAt:Date.now(),releaseAssetId:asset.id});
+  var put=await fetch(base+'/contents/data/catalog.json',{method:'PUT',headers:H,body:JSON.stringify(
+   {message:'publish '+title,branch:branch,sha:cf.sha,content:b64(new TextEncoder().encode(JSON.stringify(catalog,null,1)))})});
+  if(!put.ok)throw new Error('catalog '+put.status);
+  draftDel(d.id);msg.textContent='✓ نُشرت المحاضرة.';
+ }catch(e){msg.textContent='تعذر النشر: '+e.message;btn.disabled=false}}
+function ensureRecsNav(card,draw){var nav=document.getElementById('bnav');if(!nav)return;
+ if(!document.getElementById('kRecsNav')){var b=document.createElement('button');
+  b.id='kRecsNav';b.dataset.tab='krecs';b.setAttribute('aria-label','تسجيلات');
+  b.innerHTML='<span class="bi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span><span class="lb">تسجيلات</span>';
+  b.onclick=function(e){e.stopPropagation();e.preventDefault();
+   nav.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+   b.classList.add('on');card.style.display='block';card.scrollTop=0;draw()};
+  var adm=document.getElementById('kAdminsNav');
+  if(adm)nav.insertBefore(b,adm);else nav.appendChild(b)}
+ if(!nav.dataset.kRecHook){nav.dataset.kRecHook='1';
+  nav.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('button');
+   if(t&&t.id!=='kRecsNav')card.style.display='none'})}}
+function initRecsManager(){if(!/admin\.html$/.test(location.pathname))return;
+ var ex=document.getElementById('kRecsCard');if(ex){ensureRecsNav(ex,ex._draw||function(){});return}
+ if(!isOwner())return;
+ var card=document.createElement('div');card.id='kRecsCard';
+ card.innerHTML='<h3>تسجيلات غير منشورة</h3><div id="kRecsList"></div><div id="kRecsMsg"></div>';
+ card.style.display='none';document.body.appendChild(card);
+ var msg=card.querySelector('#kRecsMsg'),box=card.querySelector('#kRecsList'),cats=null;
+ async function loadCats(){if(cats)return cats;
+  try{var c=await (await fetch('data/catalog.json?t='+Date.now())).json();
+   cats=(c.categories||[]).map(function(x){return{id:x.id,name:x.name}})}catch(e){cats=[]}
+  if(!cats.length)cats=[{id:'quran',name:'محاضرات'},{id:'lectures',name:'خطب الجمعة'},{id:'anasheed',name:'نصائح الفجر'},{id:'lessons',name:'الدروس'},{id:'audiobooks',name:'منوع'},{id:'other',name:'مرئي'}];
+  return cats}
+ async function draw(){var cs=await loadCats();var ds=await draftAll();
+  ds.sort(function(a,b){return (b.at||b.id)-(a.at||a.id)});
+  box.innerHTML=ds.length?ds.map(function(d,i){
+   return '<div class="kRecItem" data-i="'+i+'"><div class="kRecMeta">'+kFmt(d.sec||0)+
+    (d.at?' • '+new Date(d.at).toLocaleDateString('ar'):'')+'</div>'+
+    '<input class="kRecTitle" placeholder="عنوان المحاضرة" value="'+esc(d.title||'')+'">'+
+    '<select class="kRecCat">'+cs.map(function(x){
+     return '<option value="'+esc(x.id)+'"'+(x.id===d.cat?' selected':'')+'>'+esc(x.name)+'</option>'}).join('')+'</select>'+
+    '<audio controls preload="metadata"></audio>'+
+    '<div class="kRecBtns"><button class="kRecPub">نشر</button>'+
+    '<button class="kRecSave">حفظ التعديل</button><button class="kRecDel">حذف</button></div></div>'}).join('')
+   :'<p>لا توجد تسجيلات غير منشورة.</p>';
+  box.querySelectorAll('.kRecItem').forEach(function(item){
+   var d=ds[+item.dataset.i];
+   try{item.querySelector('audio').src=URL.createObjectURL(d.blob)}catch(e){}
+   item.querySelector('.kRecSave').onclick=async function(){
+    d.title=item.querySelector('.kRecTitle').value.trim();
+    d.cat=item.querySelector('.kRecCat').value;
+    await draftPut(d);msg.textContent='✓ حُفظ التعديل.'};
+   item.querySelector('.kRecPub').onclick=async function(){
+    await publishDraft(d,item.querySelector('.kRecTitle').value.trim(),
+     item.querySelector('.kRecCat').value,msg,this);draw()};
+   item.querySelector('.kRecDel').onclick=function(){
+    if(this.dataset.ok!=='1'){this.dataset.ok='1';this.textContent='تأكيد الحذف؟';
+     var btn=this;setTimeout(function(){btn.dataset.ok='';btn.textContent='حذف'},3000);return}
+    draftDel(d.id);msg.textContent='✓ حُذف التسجيل.';draw()}})}
+ card._draw=draw;ensureRecsNav(card,draw)}
+
+initAdminsManager();initRecsManager();setInterval(function(){initAdminsManager();initRecsManager()},2000);
 })();
 </script>
 </body>
