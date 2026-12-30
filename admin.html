@@ -1456,7 +1456,7 @@ if(St.cfg)loadCatalog();
 </script>
 <!-- مشرفو التسجيل وطلبات التسجيل: الصق هذا المقطع كاملًا قبل </body> في admin.html بمستودع Ezz-ElDin-Kasha -->
 <style>
-#kAdminsCard{position:relative;z-index:9997;background:#fff;color:#191735;border:2px solid #5b5bd6;border-radius:20px;padding:18px;margin:14px;box-shadow:0 14px 36px rgba(20,14,70,.18);font-family:inherit;direction:rtl;text-align:right}
+#kAdminsCard{display:none;position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom,0px));overflow-y:auto;z-index:9997;background:#fff;color:#191735;border:2px solid #5b5bd6;border-radius:20px;padding:18px;margin:0;box-shadow:0 14px 36px rgba(20,14,70,.18);font-family:inherit;direction:rtl;text-align:right}
 #kAdminsCard h3{margin:0 0 6px;font-size:18px}
 #kAdminsCard p{color:#6b6884;font-size:13px;line-height:1.9;margin:0 0 12px}
 #kAdminsCard input{width:100%;padding:12px;border:1px solid #d8d5ee;border-radius:12px;margin:5px 0;box-sizing:border-box;font-size:15px;font-family:inherit}
@@ -1498,8 +1498,19 @@ async function saveAdmins(list,sha){var g=ghBase();
   {method:'PUT',headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+g.token,
    'X-GitHub-Api-Version':'2022-11-28'},body:JSON.stringify(body)});
  if(!r.ok)throw new Error('HTTP '+r.status)}
+function ensureAdminsNav(card){var nav=document.getElementById('bnav');if(!nav)return;
+ if(!document.getElementById('kAdminsNav')){var b=document.createElement('button');
+  b.id='kAdminsNav';b.dataset.tab='kadmins';b.setAttribute('aria-label','المشرفون');
+  b.innerHTML='<span class="bi" style="font-size:21px;line-height:1">🎙</span><span class="lb">المشرفون</span>';
+  b.onclick=function(e){e.stopPropagation();e.preventDefault();
+   nav.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+   b.classList.add('on');card.style.display='block';card.scrollTop=0};
+  nav.appendChild(b)}
+ if(!nav.dataset.kAdmHook){nav.dataset.kAdmHook='1';
+  nav.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('button');
+   if(t&&t.id!=='kAdminsNav')card.style.display='none'})}}
 function initAdminsManager(){if(!/admin\.html$/.test(location.pathname))return;
- if(document.getElementById('kAdminsCard')||!isOwner())return;
+ var exCard=document.getElementById('kAdminsCard');if(exCard){ensureAdminsNav(exCard);return}if(!isOwner())return;
  var card=document.createElement('div');card.id='kAdminsCard';
  card.innerHTML='<h3>🎙 مشرفو التسجيل</h3><p>أضف مشرفًا بالاسم والرمز، ثم أعطهما له: يضغط زر «تسجيل» في التطبيق فيكتب اسمه ورمزه أول مرة فقط. ومن لا رمز له يقدم طلبًا من التطبيق فيصلك هنا للموافقة أو الرفض، وعند الموافقة يفتح له التسجيل تلقائيًا من هاتفه. النشر من التطبيق يحتاج أيضًا توكن نشر تعطيه له بنفسك إن أردت أن ينشر مباشرة.</p>'+
  '<input id="kAdmNewName" placeholder="اسم المشرف" autocomplete="off">'+
@@ -1507,7 +1518,7 @@ function initAdminsManager(){if(!/admin\.html$/.test(location.pathname))return;
  '<button id="kAdminsAdd">إضافة مشرف</button>'+
  '<h3 style="margin-top:18px">📩 طلبات التسجيل</h3><div id="kReqList"><p>جارٍ جلب الطلبات…</p></div>'+
  '<h3 style="margin-top:18px">المشرفون الحاليون</h3><div id="kAdminsList"></div><div id="kAdminsMsg"></div>';
- document.body.insertBefore(card,document.body.firstChild);
+ card.style.display='none';document.body.appendChild(card);ensureAdminsNav(card);
  var msg=card.querySelector('#kAdminsMsg'),box=card.querySelector('#kAdminsList');
  async function draw(){try{var f=await adminsFile();adminsList=f.list;
    box.innerHTML=f.list.length?f.list.map(function(a,i){
