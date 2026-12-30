@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798670937334,
+ "updatedAt": 1798671013525,
  "categories": [
   {
    "id": "quran",
@@ -42,6 +42,24 @@
   }
  ],
  "items": [
+  {
+   "id": "1798670995056-5ut15m",
+   "title": "سلسلة حقيقة الكلمة _ الدرس السادس",
+   "artist": "محمد يوسف عبدالقادر رحمه الله",
+   "description": "مؤسسة المثنى للإبداع الرقمي",
+   "category": "cat-1798669101220",
+   "audioUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/audio/1798670995056-5ut15m.mp3",
+   "coverUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/covers/1798670994036-q8kwn7.jpg",
+   "storagePath": "data/audio/1798670995056-5ut15m.mp3",
+   "coverPath": "data/covers/1798670994036-q8kwn7.jpg",
+   "duration": 599.616,
+   "size": 12034643,
+   "mime": "audio/mpeg",
+   "published": true,
+   "source": "upload",
+   "createdAt": 1798670995056,
+   "updatedAt": 1798670995056
+  },
   {
    "id": "1798670899462-esxdd3",
    "title": "سلسلة حقيقة الكلمة _ الدرس الخامس",
