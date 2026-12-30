@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798673445164,
+ "updatedAt": 1798673461512,
  "categories": [
   {
    "id": "quran",
@@ -146,7 +146,7 @@
   },
   {
    "id": "1798669739600-z9p9pv",
-   "title": "سلسلة حقيقة الكلمة _ الدرس الثاني",
+   "title": "سلسلة حقيقة الكلمة _ الدرس 2",
    "artist": "محمد يوسف عبدالقادر رحمه الله",
    "description": "مؤسسة المثنى للإبداع الرقمي",
    "category": "cat-1798669101220",
@@ -160,7 +160,7 @@
    "published": true,
    "source": "upload",
    "createdAt": 1798669739600,
-   "updatedAt": 1798670257910,
+   "updatedAt": 1798673459154,
    "featured": false,
    "order": 0,
    "plays": 0
