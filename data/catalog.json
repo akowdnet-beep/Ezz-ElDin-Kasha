@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798673389399,
+ "updatedAt": 1798673403633,
  "categories": [
   {
    "id": "quran",
@@ -65,7 +65,7 @@
   },
   {
    "id": "1798670899462-esxdd3",
-   "title": "سلسلة حقيقة الكلمة _ الدرس الخامس",
+   "title": "سلسلة حقيقة الكلمة _ الدرس 5",
    "artist": "محمد يوسف عبدالقادر رحمه الله",
    "description": "مؤسسة المثنى للإبداع الرقمي",
    "category": "cat-1798669101220",
@@ -79,7 +79,10 @@
    "published": true,
    "source": "upload",
    "createdAt": 1798670900462,
-   "updatedAt": 1798670900462
+   "updatedAt": 1798673401514,
+   "featured": false,
+   "order": 0,
+   "plays": 0
   },
   {
    "id": "1798670899460-ynlqm3",
