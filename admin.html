@@ -1597,6 +1597,16 @@ async function draftDel(id){var db=await idb();db.transaction('drafts','readwrit
 
 function kFmt(s){s=Math.max(0,Math.floor(s||0));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
  return (h?String(h).padStart(2,'0')+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')}
+async function ensureRelease(base,H){
+ var r=await fetch(base+'/releases/tags/audio-files',{headers:H});
+ if(r.ok){var j=await r.json();if(j.id)return j}
+ var cr=await fetch(base+'/releases',{method:'POST',
+  headers:Object.assign({'Content-Type':'application/json'},H),
+  body:JSON.stringify({tag_name:'audio-files',name:'audio-files',draft:false,prerelease:false})});
+ if(cr.ok){var cj=await cr.json();if(cj.id)return cj}
+ var r2=await fetch(base+'/releases/tags/audio-files',{headers:H});
+ if(r2.ok){var j2=await r2.json();if(j2.id)return j2}
+ throw new Error('release '+cr.status)}
 async function publishDraft(d,title,cat,msg,btn){
  if(!title){msg.textContent='اكتب عنوان المحاضرة أولًا.';return}
  var c=cfg();if(!c||!c.token){msg.textContent='النشر يحتاج توكن النشر.';return}
@@ -1607,8 +1617,7 @@ async function publishDraft(d,title,cat,msg,btn){
  try{
   var id=Date.now()+'-'+Math.random().toString(36).slice(2,8);
   var ext=blob.type.indexOf('mpeg')>-1?'mp3':blob.type.indexOf('wav')>-1?'wav':(blob.type.indexOf('mp4')>-1?'m4a':'webm');
-  var rel=await (await fetch(base+'/releases/tags/audio-files',{headers:H})).json();
-  if(!rel.id)throw new Error('release');
+  var rel=await ensureRelease(base,H);
   var up=await fetch('https://uploads.github.com/repos/'+owner+'/'+repo+'/releases/'+rel.id+'/assets?name='+id+'.'+ext,
    {method:'POST',headers:Object.assign({'Content-Type':blob.type||'audio/webm'},H),body:blob});
   if(!up.ok)throw new Error('upload '+up.status);
