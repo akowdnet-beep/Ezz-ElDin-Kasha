@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798673371026,
+ "updatedAt": 1798673389399,
  "categories": [
   {
    "id": "quran",
@@ -44,7 +44,7 @@
  "items": [
   {
    "id": "1798670995056-5ut15m",
-   "title": "سلسلة حقيقة الكلمة _ النصيحة 6",
+   "title": "سلسلة حقيقة الكلمة _ الدرس 6",
    "artist": "محمد يوسف عبدالقادر رحمه الله",
    "description": "مؤسسة المثنى للإبداع الرقمي",
    "category": "cat-1798669101220",
@@ -58,7 +58,7 @@
    "published": true,
    "source": "upload",
    "createdAt": 1798670995056,
-   "updatedAt": 1798673368896,
+   "updatedAt": 1798673387204,
    "featured": false,
    "order": 0,
    "plays": 0
