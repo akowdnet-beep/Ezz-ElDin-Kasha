@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798670405824,
+ "updatedAt": 1798670680151,
  "categories": [
   {
    "id": "quran",
@@ -42,6 +42,24 @@
   }
  ],
  "items": [
+  {
+   "id": "1798670663575-38e7k0",
+   "title": "سلسلة حقيقة الكلمة _ الدرس الرابع",
+   "artist": "محمد يوسف عبدالقادر رحمه الله",
+   "description": "مؤسسة المثنى للإبداع الرقمي",
+   "category": "cat-1798669101220",
+   "audioUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/audio/1798670663575-38e7k0.mp3",
+   "coverUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/covers/1798670662637-el145r.jpg",
+   "storagePath": "data/audio/1798670663575-38e7k0.mp3",
+   "coverPath": "data/covers/1798670662637-el145r.jpg",
+   "duration": 554.232,
+   "size": 11121231,
+   "mime": "audio/mpeg",
+   "published": true,
+   "source": "upload",
+   "createdAt": 1798670663576,
+   "updatedAt": 1798670663576
+  },
   {
    "id": "1798670382431-va362o",
    "title": "سلسلة حقيقة الكلمة _ الدرس الثالث",
