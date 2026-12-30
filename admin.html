@@ -1454,12 +1454,12 @@ draw();
 if(St.cfg)loadCatalog();
 })();
 </script>
-<!-- مشرفو التسجيل والتسجيلات v1.0.14: الصق هذا المقطع كاملًا قبل </body> في admin.html بمستودع Ezz-ElDin-Kasha -->
+<!-- مشرفو التسجيل والتسجيلات v1.0.15: الصق هذا المقطع كاملًا قبل </body> في admin.html بمستودع Ezz-ElDin-Kasha -->
 <style>
 #bnav{z-index:9998!important;scroll-behavior:auto!important}#bnav>button{box-sizing:border-box}#kRecsNav,#kAdminsNav{flex:0 0 80px!important;min-width:80px!important;max-width:80px!important}@media(max-width:380px){#kRecsNav,#kAdminsNav{flex-basis:74px!important;min-width:74px!important;max-width:74px!important}}#kAdminsCard,#kRecsCard{display:none;position:fixed;top:0;left:0;right:0;bottom:calc(74px + env(safe-area-inset-bottom,0px));overflow-y:auto;z-index:29;background:var(--bg,#f5f6fa);color:var(--text,#14161c);padding:calc(12px + env(safe-area-inset-top,0px)) 14px 28px;box-sizing:border-box;font-family:inherit;direction:rtl;text-align:right}.kSec{background:var(--surface,#fff);border:1px solid var(--line,#e2e5ee);border-radius:16px;padding:14px;margin:0 auto 12px;max-width:920px;box-sizing:border-box}#kAdminsCard h3,#kRecsCard h3{margin:0 0 10px;font-size:16px}#kAdminsCard input,#kRecsCard input,#kRecsCard select{width:100%;padding:11px 12px;border:1px solid var(--line,#d8d5ee);border-radius:12px;margin:5px 0;box-sizing:border-box;font-size:15px;font-family:inherit;background:var(--bg,#fff);color:var(--text,#14161c)}#kAdminsCard input[type=checkbox]{width:auto;margin:0}#kAdminsAdd{width:100%;padding:12px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--accent,#7c5cff),#5b8cff);color:#fff;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:8px}.kAdmRow,.kReqRow{display:flex;align-items:center;gap:8px;padding:10px 2px;border-top:1px solid var(--line,#eee)}.kAdmRow b,.kReqRow b{flex:1;min-width:0}.kAdmEdit{border:none;background:var(--surface2,#eef0ff);color:var(--text,#3d3dbb);border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;font-family:inherit}.kAdmPerms{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 2px;border-top:1px dashed var(--line,#eee)}.kAdmPerms label{display:flex;gap:6px;align-items:center;font-weight:700;font-size:14px;cursor:pointer}.kAdmSave{border:none;background:#1b9e4b;color:#fff;border-radius:10px;padding:8px 16px;font-weight:800;cursor:pointer;font-family:inherit}.kAdmDel,.kReqNo,.kRecDel{border:none;background:#fdecec;color:#c62828;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;font-family:inherit}.kReqOk{border:none;background:#e8f7ee;color:#1b7a43;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;font-family:inherit}#kAdminsMsg,#kRecsMsg{text-align:center;font-size:14px;font-weight:700;margin:8px auto;min-height:20px;max-width:920px}#kRecsCard audio{width:100%;margin:6px 0}.kRecMeta{color:var(--muted,#6b6884);font-size:12px;font-weight:700;margin-bottom:6px}.kRecBtns{display:flex;gap:8px;margin-top:8px}.kRecPub{flex:1;border:none;background:#1565d8;color:#fff;border-radius:10px;padding:11px;font-weight:900;cursor:pointer;font-family:inherit}.kRecSave{flex:1;border:none;background:#1b9e4b;color:#fff;border-radius:10px;padding:11px;font-weight:800;cursor:pointer;font-family:inherit}#kAdminsCard p,#kRecsCard p{color:var(--muted,#6b6884);font-size:13px;margin:0}
-</style>
+#kAdminsCard audio{width:100%;margin:6px 0}#kAdminsCard select{width:100%;padding:11px 12px;border:1px solid var(--line,#d8d5ee);border-radius:12px;margin:5px 0;box-sizing:border-box;font-size:15px;font-family:inherit;background:var(--bg,#fff);color:var(--text,#14161c)}.kAdmRecs{margin:4px 0 10px}.kAdmRecs .kSec{margin:8px 0}</style>
 <script>
-(function(){if(window.__kashaAdmins14)return;window.__kashaAdmins14=1;window.__kashaAdmins12=1;window.__kashaAdmins=1;
+(function(){if(window.__kashaAdmins15)return;window.__kashaAdmins15=1;window.__kashaAdmins12=1;window.__kashaAdmins=1;
 function cfg(){var stores=[];try{stores.push(sessionStorage)}catch(e){}try{stores.push(localStorage)}catch(e){}for(var i=0;i<stores.length;i++){try{var v=stores[i].getItem('kasha_gh');if(!v)continue;var c=JSON.parse(v);if(c&&c.token){c.token=String(c.token).replace(/\s+/g,'').replace(/^["']+|["']+$/g,'');if(c.token)return c}}catch(e){}}return null}function clearBadToken(){try{localStorage.removeItem('kasha_gh')}catch(e){}try{sessionStorage.removeItem('kasha_gh')}catch(e){}}
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function normName(n){return String(n||'').trim().replace(/\s+/g,' ')}
@@ -1495,7 +1495,7 @@ function kLockNavScroll(){kSaveNavScroll();kNavLockUntil=Date.now()+900;
 function kClearKNavOn(){['kRecsNav','kAdminsNav'].forEach(function(id){var b=document.getElementById(id);
  if(b){b.classList.remove('on');b.removeAttribute('aria-current')}})}
 function kNavBtn(id,tab,label,svg,cardId,drawFn){var b=document.createElement('button');
- b.id=id;b.dataset.tab=tab;b.dataset.v12='1';b.dataset.v14='1';b.setAttribute('aria-label',label);
+ b.id=id;b.dataset.tab=tab;b.dataset.v12='1';b.dataset.v14='1';b.dataset.v15='1';b.setAttribute('aria-label',label);
  b.innerHTML='<span class="bi">'+svg+'</span><span class="lb">'+label+'</span>';
  b.onclick=function(e){e.stopPropagation();e.preventDefault();kLockNavScroll();
   var nav=document.getElementById('bnav');
@@ -1514,15 +1514,15 @@ function ensureKNav(){var nav=document.getElementById('bnav');if(!nav||kNavBusy)
  kNavBusy=true;
  try{
   var oldR=document.getElementById('kRecsNav'),oldA=document.getElementById('kAdminsNav');
-  if(oldR&&oldR.dataset.v14!=='1'){oldR.remove();oldR=null}
-  if(oldA&&oldA.dataset.v14!=='1'){oldA.remove();oldA=null}
+  if(oldR&&oldR.dataset.v15!=='1'){oldR.remove();oldR=null}
+  if(oldA&&oldA.dataset.v15!=='1'){oldA.remove();oldA=null}
   if(recs&&!oldR)nav.appendChild(kNavBtn('kRecsNav','krecs','تسجيلات',K_SVG_REC,'kRecsCard',function(){var c=document.getElementById('kRecsCard');if(c&&c._draw)c._draw()}));
   if(adms&&!oldA)nav.appendChild(kNavBtn('kAdminsNav','kadmins','المشرفون',K_SVG_ADM,'kAdminsCard',function(){var c=document.getElementById('kAdminsCard');if(c&&c._draw){c._draw();if(c._drawReqs)c._drawReqs()}}));
   var rb=document.getElementById('kRecsNav'),ab=document.getElementById('kAdminsNav');
   if(rb&&ab&&rb.compareDocumentPosition(ab)&Node.DOCUMENT_POSITION_PRECEDING)nav.insertBefore(rb,ab);
   if(rb){if(recs&&recs.style.display==='block')rb.classList.add('on');else{rb.classList.remove('on');rb.removeAttribute('aria-current')}}
   if(ab){if(adms&&adms.style.display==='block')ab.classList.add('on');else{ab.classList.remove('on');ab.removeAttribute('aria-current')}}
-  if(!nav.dataset.kHook14){nav.dataset.kHook14='1';
+  if(!nav.dataset.kHook15){nav.dataset.kHook15='1';
    nav.addEventListener('scroll',function(){if(!kNavBusy&&Date.now()>kNavLockUntil)kNavScroll=nav.scrollLeft},{passive:true});
    nav.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('button');if(!t)return;
     kLockNavScroll();
@@ -1530,16 +1530,129 @@ function ensureKNav(){var nav=document.getElementById('bnav');if(!nav||kNavBusy)
      ['kAdminsCard','kRecsCard'].forEach(function(cid){var c=document.getElementById(cid);if(c)c.style.display='none'})}},true);
    new MutationObserver(function(){if(kNavBusy)return;
     var r=document.getElementById('kRecsNav'),a=document.getElementById('kAdminsNav');
-    if((document.getElementById('kRecsCard')&&(!r||r.dataset.v14!=='1'))||
-       (document.getElementById('kAdminsCard')&&(!a||a.dataset.v14!=='1'))){
+    if((document.getElementById('kRecsCard')&&(!r||r.dataset.v15!=='1'))||
+       (document.getElementById('kAdminsCard')&&(!a||a.dataset.v15!=='1'))){
      ensureKNav();kRestoreNavScroll();setTimeout(kRestoreNavScroll,60)}})
     .observe(nav,{childList:true})}
  }finally{kNavBusy=false}}
 function ensureAdminsNav(card){ensureKNav()}
+
+/* تسجيلات المشرفين: اسم المشرف مع كل تسجيل، ومزامنة للمستودع عند توفر توكن
+   حتى تظهر في الإدارة من أي جهاز، مع بقاء النسخة المحلية على الجهاز. */
+function kSesName(){try{var s=JSON.parse(localStorage.getItem('kasha_admin')||'null');
+ return s&&s.name?normName(s.name):''}catch(e){return ''}}
+function kMyName(){return kSesName()||(isOwner()?'المالك':'')}
+function kExtOf(t){t=String(t||'');return t.indexOf('mpeg')>-1?'mp3':t.indexOf('wav')>-1?'wav':(t.indexOf('mp4')>-1?'m4a':'webm')}
+function kGhH(){var g=ghBase();return{'Accept':'application/vnd.github+json',
+ 'Authorization':'Bearer '+g.token,'X-GitHub-Api-Version':'2022-11-28'}}
+async function kContentsGet(path){var g=ghBase();
+ var r=await fetch('https://api.github.com/repos/'+g.owner+'/'+g.repo+'/contents/'+path+'?ref='+g.branch,{headers:kGhH()});
+ if(r.status===404)return null;if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
+async function kContentsPut(path,buf,message){var g=ghBase();var ex=await kContentsGet(path);
+ var body={message:message,branch:g.branch,content:b64(buf)};if(ex&&ex.sha)body.sha=ex.sha;
+ var r=await fetch('https://api.github.com/repos/'+g.owner+'/'+g.repo+'/contents/'+path,
+  {method:'PUT',headers:kGhH(),body:JSON.stringify(body)});
+ if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
+async function kContentsDel(path,message){var ex=await kContentsGet(path);if(!ex)return;
+ var g=ghBase();await fetch('https://api.github.com/repos/'+g.owner+'/'+g.repo+'/contents/'+path,
+  {method:'DELETE',headers:kGhH(),body:JSON.stringify({message:message,branch:g.branch,sha:ex.sha})})}
+async function kDraftsIndex(){try{var r=await fetch('data/drafts.json?t='+Date.now(),{cache:'no-store'});
+ if(!r.ok)return[];var j=await r.json();return Array.isArray(j)?j:(j.drafts||[])}catch(e){return[]}}
+async function kSaveDraftsIndex(list){await kContentsPut('data/drafts.json',
+ new TextEncoder().encode(JSON.stringify(list,null,1)),'update recording drafts index')}
+async function kSyncDraftUp(d){var c=cfg();if(!c||!c.token||!d||!d.blob)return false;
+ var ext=kExtOf(d.blob.type);d.remotePath='data/drafts/'+d.id+'.'+ext;
+ await kContentsPut(d.remotePath,await d.blob.arrayBuffer(),'draft '+d.id);
+ if(d.img){d.remoteImg='data/drafts/'+d.id+'.jpg';
+  try{await kContentsPut(d.remoteImg,await d.img.arrayBuffer(),'draft cover '+d.id)}catch(e){d.remoteImg=null}}
+ var list=await kDraftsIndex();
+ var entry={id:d.id,title:d.title||'',cat:d.cat||'',sec:d.sec||0,at:d.at||d.id,
+  supervisor:d.supervisor||kMyName(),mime:d.blob.type||'audio/webm',path:d.remotePath,imgPath:d.remoteImg||null};
+ var i=list.findIndex(function(x){return x.id===d.id});
+ if(i>-1)list[i]=entry;else list.unshift(entry);
+ await kSaveDraftsIndex(list);return true}
+async function kRemoteDrafts(){var list=await kDraftsIndex();
+ return list.map(function(x){return{id:x.id,title:x.title||'',cat:x.cat||'',sec:x.sec||0,
+  at:x.at||x.id,supervisor:x.supervisor||'',mime:x.mime||'audio/webm',
+  remotePath:x.path||null,remoteImg:x.imgPath||null,blob:null,img:null}})}
+async function kAllDrafts(){var local=[];try{local=await draftAll()}catch(e){}
+ var remote=[];try{remote=await kRemoteDrafts()}catch(e){}
+ var byId={};remote.forEach(function(d){byId[d.id]=d});
+ local.forEach(function(d){var r=byId[d.id];
+  if(r){if(!d.supervisor)d.supervisor=r.supervisor;if(!d.remotePath)d.remotePath=r.remotePath;
+   if(!d.remoteImg)d.remoteImg=r.remoteImg}
+  byId[d.id]=d});
+ var ds=Object.keys(byId).map(function(k){return byId[k]});
+ ds.sort(function(a,b){return (b.at||b.id)-(a.at||a.id)});return ds}
+async function kEnsureBlob(d){var g=ghBase();
+ if(!d.blob&&d.remotePath){var r=await fetch('https://'+g.owner+'.github.io/'+g.repo+'/'+d.remotePath+'?t='+Date.now());
+  if(!r.ok)throw new Error('تعذر جلب التسجيل');d.blob=await r.blob();
+  if(d.mime&&d.blob.type!==d.mime)d.blob=new Blob([d.blob],{type:d.mime})}
+ if(!d.img&&d.remoteImg){try{var r2=await fetch('https://'+g.owner+'.github.io/'+g.repo+'/'+d.remoteImg+'?t='+Date.now());
+  if(r2.ok)d.img=await r2.blob()}catch(e){}}
+ return d}
+async function kDeleteDraftEverywhere(d){try{draftDel(d.id)}catch(e){}
+ var c=cfg();if(!c||!c.token)return;
+ try{var list=await kDraftsIndex();var entry=list.find(function(x){return x.id===d.id});
+  var path=d.remotePath||(entry&&entry.path),img=d.remoteImg||(entry&&entry.imgPath);
+  if(entry){list=list.filter(function(x){return x.id!==d.id});await kSaveDraftsIndex(list)}
+  if(path)await kContentsDel(path,'delete draft '+d.id);
+  if(img)await kContentsDel(img,'delete draft cover '+d.id)}catch(e){}}
+async function kUpdateDraftMeta(d){try{if(d.blob)await draftPut(d)}catch(e){}
+ var c=cfg();if(!c||!c.token||!d.remotePath)return;
+ try{var list=await kDraftsIndex();var entry=list.find(function(x){return x.id===d.id});
+  if(entry){entry.title=d.title||'';entry.cat=d.cat||'';
+   if(d.supervisor)entry.supervisor=d.supervisor;await kSaveDraftsIndex(list)}}catch(e){}}
+var kCatsCache=null;
+async function kLoadCats(){if(kCatsCache)return kCatsCache;
+ try{var c=await (await fetch('data/catalog.json?t='+Date.now())).json();
+  kCatsCache=(c.categories||[]).map(function(x){return{id:x.id,name:x.name}})}catch(e){kCatsCache=[]}
+ if(!kCatsCache.length)kCatsCache=[{id:'quran',name:'محاضرات'},{id:'lectures',name:'خطب الجمعة'},
+  {id:'anasheed',name:'نصائح الفجر'},{id:'lessons',name:'الدروس'},{id:'audiobooks',name:'منوع'},{id:'other',name:'مرئي'}];
+ return kCatsCache}
+
+async function kAutoSync(ds,redraw){if(window.__kAutoSyncDone)return;window.__kAutoSyncDone=1;
+ var c=cfg();if(!c||!c.token)return;
+ var pending=ds.filter(function(d){return d.blob&&!d.remotePath});
+ if(!pending.length)return;var done=false;
+ for(var i=0;i<pending.length;i++){try{if(!pending[i].supervisor)pending[i].supervisor='المالك';
+  if(await kSyncDraftUp(pending[i])){await draftPut(pending[i]);done=true}}catch(e){}}
+ if(done&&redraw)redraw()}
+function kRecItemHtml(d,i,cs){return '<div class="kSec kRecItem" data-i="'+i+'"><div class="kRecMeta">'+
+ kFmt(d.sec||0)+(d.at?' • '+new Date(d.at).toLocaleDateString('ar'):'')+
+ (d.supervisor?' • '+esc(d.supervisor):'')+'</div>'+
+ '<input class="kRecTitle" placeholder="عنوان المحاضرة" value="'+esc(d.title||'')+'">'+
+ '<select class="kRecCat">'+cs.map(function(x){
+  return '<option value="'+esc(x.id)+'"'+(x.id===d.cat?' selected':'')+'>'+esc(x.name)+'</option>'}).join('')+'</select>'+
+ '<audio controls preload="metadata"></audio>'+
+ '<div class="kRecBtns"><button class="kRecPub">نشر مباشر</button>'+
+ '<button class="kRecSave">حفظ</button><button class="kRecDel">حذف</button></div></div>'}
+function kWireRecItems(box,ds,cs,msg,redraw){var g=ghBase();
+ box.querySelectorAll('.kRecItem').forEach(function(item){
+  var d=ds[+item.dataset.i];if(!d)return;
+  try{var au=item.querySelector('audio');
+   if(d.blob)au.src=URL.createObjectURL(d.blob);
+   else if(d.remotePath)au.src='https://'+g.owner+'.github.io/'+g.repo+'/'+d.remotePath}catch(e){}
+  item.querySelector('.kRecSave').onclick=async function(){
+   d.title=item.querySelector('.kRecTitle').value.trim();
+   d.cat=item.querySelector('.kRecCat').value;
+   await kUpdateDraftMeta(d);if(msg)msg.textContent='✓ حُفظ التعديل.'};
+  item.querySelector('.kRecPub').onclick=async function(){
+   var title=item.querySelector('.kRecTitle').value.trim();
+   if(!title){if(msg)msg.textContent='اكتب عنوان المحاضرة أولًا.';return}
+   try{await kEnsureBlob(d)}catch(e){if(msg)msg.textContent='تعذر النشر: '+e.message;return}
+   var ok=await publishDraft(d,title,item.querySelector('.kRecCat').value,msg,this);
+   if(ok&&redraw)redraw()};
+  item.querySelector('.kRecDel').onclick=async function(){
+   if(this.dataset.ok!=='1'){this.dataset.ok='1';this.textContent='تأكيد الحذف؟';
+    var btn=this;setTimeout(function(){btn.dataset.ok='';btn.textContent='حذف'},3000);return}
+   await kDeleteDraftEverywhere(d);if(msg)msg.textContent='✓ حُذف التسجيل.';
+   if(redraw)redraw()}})}
+
 function initAdminsManager(){if(!/admin\.html$/.test(location.pathname))return;
- var exCard=document.getElementById('kAdminsCard');if(exCard&&exCard.dataset.v14==='1'){ensureKNav();return}if(!isOwner())return;
+ var exCard=document.getElementById('kAdminsCard');if(exCard&&exCard.dataset.v15==='1'){ensureKNav();return}if(!isOwner())return;
  var card=exCard||document.createElement('div');card.id='kAdminsCard';
- card.dataset.v12='1';card.dataset.v14='1';
+ card.dataset.v12='1';card.dataset.v14='1';card.dataset.v15='1';
  card.innerHTML='<div class="kSec"><h3>مشرفو التسجيل</h3>'+
  '<input id="kAdmNewName" placeholder="اسم المشرف" autocomplete="off">'+
  '<input id="kAdmNewCode" type="password" placeholder="رمز المشرف (6 أحرف فأكثر)" autocomplete="off">'+
@@ -1550,7 +1663,7 @@ function initAdminsManager(){if(!/admin\.html$/.test(location.pathname))return;
  var msg=card.querySelector('#kAdminsMsg'),box=card.querySelector('#kAdminsList');
  async function draw(){try{var f=await adminsFile();adminsList=f.list;
    box.innerHTML=f.list.length?f.list.map(function(a,i){
-    var pm=permsOf(a);return '<div class="kAdmRow"><b>'+esc(a.name)+'</b><button class="kAdmEdit" data-i="'+i+'">تعديل</button><button class="kAdmDel" data-i="'+i+'">حذف</button></div><div class="kAdmPerms" data-p="'+i+'" style="display:none"><label><input type="checkbox" data-k="record"'+(pm.record?' checked':'')+'> التسجيل</label><label><input type="checkbox" data-k="publish"'+(pm.publish?' checked':'')+'> النشر المباشر</label><label><input type="checkbox" data-k="save"'+(pm.save?' checked':'')+'> الحفظ</label><button class="kAdmSave" data-i="'+i+'">حفظ</button></div>'}).join('')
+    var pm=permsOf(a);return '<div class="kAdmRow"><b>'+esc(a.name)+'</b><button class="kAdmEdit" data-i="'+i+'">تعديل</button><button class="kAdmDel" data-i="'+i+'">حذف</button></div><div class="kAdmRecs" data-name="'+esc(a.name)+'"></div><div class="kAdmPerms" data-p="'+i+'" style="display:none"><label><input type="checkbox" data-k="record"'+(pm.record?' checked':'')+'> التسجيل</label><label><input type="checkbox" data-k="publish"'+(pm.publish?' checked':'')+'> النشر المباشر</label><label><input type="checkbox" data-k="save"'+(pm.save?' checked':'')+'> الحفظ</label><button class="kAdmSave" data-i="'+i+'">حفظ</button></div>'}).join('')
     :'<p>لا يوجد مشرفون بعد. أضف أول مشرف من الأعلى.</p>';
    box.querySelectorAll('.kAdmDel').forEach(function(b){b.onclick=async function(){
     if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='تأكيد الحذف؟';setTimeout(function(){b.dataset.ok='';b.textContent='حذف'},3000);return}
@@ -1569,7 +1682,27 @@ function initAdminsManager(){if(!/admin\.html$/.test(location.pathname))return;
      a.perms=pm;a.updatedAt=Date.now();await saveAdmins(cur.list,cur.sha);
      msg.textContent='✓ حُفظت صلاحيات «'+a.name+'».';draw()}
     catch(e){msg.textContent='تعذر الحفظ: '+e.message}}});
+   fillAdminRecs(f.list);
   }catch(e){box.innerHTML='<p>تعذر قراءة قائمة المشرفين: '+esc(e.message)+'</p>'}}
+ async function fillAdminRecs(list){try{
+   var ds=await kAllDrafts();var cs=await kLoadCats();
+   var names=(list||[]).map(function(a){return normName(a.name)});
+   function redrawAll(){draw();var rc=document.getElementById('kRecsCard');
+    if(rc&&rc._draw)rc._draw()}
+   box.querySelectorAll('.kAdmRecs').forEach(function(holder){
+    var nm=normName(holder.dataset.name);
+    var mine=ds.filter(function(d){return normName(d.supervisor)===nm});
+    holder.innerHTML=mine.length?mine.map(function(d){return kRecItemHtml(d,ds.indexOf(d),cs)}).join('')
+     :'<p>لا توجد تسجيلات.</p>';
+    kWireRecItems(holder,ds,cs,msg,redrawAll)});
+   var own=ds.filter(function(d){var sn=normName(d.supervisor);
+    return !sn||sn==='المالك'||names.indexOf(sn)<0});
+   var ownBox=document.createElement('div');
+   ownBox.innerHTML='<h3 style="margin:14px 0 6px">تسجيلات المالك</h3>'+
+    (own.length?own.map(function(d){return kRecItemHtml(d,ds.indexOf(d),cs)}).join('')
+     :'<p>لا توجد تسجيلات.</p>');
+   box.appendChild(ownBox);kWireRecItems(ownBox,ds,cs,msg,redrawAll);
+  }catch(e){}}
  card.querySelector('#kAdminsAdd').onclick=async function(){
   var name=normName(card.querySelector('#kAdmNewName').value);
   var code=card.querySelector('#kAdmNewCode').value;
@@ -1652,6 +1785,7 @@ async function publishBlob(d,title,cat,msg,btn){
  var H={'Accept':'application/vnd.github+json','Authorization':'Bearer '+c.token,'X-GitHub-Api-Version':'2022-11-28'};
  try{var vr=await fetch('https://api.github.com/user',{headers:H});
   if(vr.status===401){clearBadToken();msg.textContent='توكن النشر المحفوظ غير صالح أو منتهٍ، فحذفناه. سجّل دخول الإدارة من جديد بتوكن صحيح ثم اضغط نشر مباشر.';return false}}catch(e){}
+ try{await kEnsureBlob(d)}catch(e){msg.textContent='تعذر النشر: '+e.message;return false}
  var base='https://api.github.com/repos/'+owner+'/'+repo,blob=d.blob;
  if(btn)btn.disabled=true;msg.textContent='جارٍ النشر…';
  try{
@@ -1679,15 +1813,15 @@ async function publishBlob(d,title,cat,msg,btn){
    if(put.ok)break;
    if(attempt===1||(put.status!==409&&put.status!==422))throw await ghErr(put,'catalog');
   }
-  if(d.id)draftDel(d.id);msg.textContent='✓ نُشرت المحاضرة.';return true;
+  if(d.id)await kDeleteDraftEverywhere(d);msg.textContent='✓ نُشرت المحاضرة.';return true;
  }catch(e){if(/ 401\b/.test(e.message||'')){clearBadToken();msg.textContent='توكن النشر المحفوظ غير صالح أو منتهٍ، فحذفناه. سجّل دخول الإدارة من جديد بتوكن صحيح ثم اضغط نشر مباشر.'}else msg.textContent='تعذر النشر: '+e.message;if(btn)btn.disabled=false;return false}}
 async function publishDraft(d,title,cat,msg,btn){return publishBlob(d,title,cat,msg,btn)}
 function ensureRecsNav(card,draw){if(card)card._draw=draw;ensureKNav()}
 function initRecsManager(){if(!/admin\.html$/.test(location.pathname))return;
- var ex=document.getElementById('kRecsCard');if(ex&&ex.dataset.v14==='1'){ensureKNav();return}
+ var ex=document.getElementById('kRecsCard');if(ex&&ex.dataset.v15==='1'){ensureKNav();return}
  if(!isOwner())return;
  var card=ex||document.createElement('div');card.id='kRecsCard';
- card.dataset.v12='1';card.dataset.v14='1';card.innerHTML='<div id="kRecsList"></div><div id="kRecsMsg"></div>';
+ card.dataset.v12='1';card.dataset.v14='1';card.dataset.v15='1';card.innerHTML='<div id="kRecsList"></div><div id="kRecsMsg"></div>';
  if(!ex){card.style.display='none';document.body.appendChild(card)}
  var msg=card.querySelector('#kRecsMsg'),box=card.querySelector('#kRecsList'),cats=null;
  async function loadCats(){if(cats)return cats;
@@ -1696,34 +1830,13 @@ function initRecsManager(){if(!/admin\.html$/.test(location.pathname))return;
   if(!cats.length)cats=[{id:'quran',name:'محاضرات'},{id:'lectures',name:'خطب الجمعة'},{id:'anasheed',name:'نصائح الفجر'},{id:'lessons',name:'الدروس'},{id:'audiobooks',name:'منوع'},{id:'other',name:'مرئي'}];
   return cats}
  async function draw(){box.innerHTML='<div class="kSec"><h3>تسجيلات</h3><p>جارٍ التحميل…</p></div>';
-  try{var ds=await draftAll();
-  var cs=await Promise.race([loadCats(),new Promise(function(r){setTimeout(function(){r(null)},2500)})]);
+  try{var ds=await kAllDrafts();
+  var cs=await Promise.race([kLoadCats(),new Promise(function(r){setTimeout(function(){r(null)},2500)})]);
   if(!cs||!cs.length)cs=[{id:'quran',name:'محاضرات'},{id:'lectures',name:'خطب الجمعة'},{id:'anasheed',name:'نصائح الفجر'},{id:'lessons',name:'الدروس'},{id:'audiobooks',name:'منوع'},{id:'other',name:'مرئي'}];
-  ds.sort(function(a,b){return (b.at||b.id)-(a.at||a.id)});
-  box.innerHTML=ds.length?ds.map(function(d,i){
-   return '<div class="kSec kRecItem" data-i="'+i+'"><div class="kRecMeta">'+kFmt(d.sec||0)+
-    (d.at?' • '+new Date(d.at).toLocaleDateString('ar'):'')+'</div>'+
-    '<input class="kRecTitle" placeholder="عنوان المحاضرة" value="'+esc(d.title||'')+'">'+
-    '<select class="kRecCat">'+cs.map(function(x){
-     return '<option value="'+esc(x.id)+'"'+(x.id===d.cat?' selected':'')+'>'+esc(x.name)+'</option>'}).join('')+'</select>'+
-    '<audio controls preload="metadata"></audio>'+
-    '<div class="kRecBtns"><button class="kRecPub">نشر مباشر</button>'+
-    '<button class="kRecSave">حفظ</button><button class="kRecDel">حذف</button></div></div>'}).join('')
+  box.innerHTML=ds.length?ds.map(function(d,i){return kRecItemHtml(d,i,cs)}).join('')
    :'<div class="kSec"><h3>تسجيلات</h3><p>لا توجد تسجيلات محفوظة.</p></div>';
-  box.querySelectorAll('.kRecItem').forEach(function(item){
-   var d=ds[+item.dataset.i];
-   try{item.querySelector('audio').src=URL.createObjectURL(d.blob)}catch(e){}
-   item.querySelector('.kRecSave').onclick=async function(){
-    d.title=item.querySelector('.kRecTitle').value.trim();
-    d.cat=item.querySelector('.kRecCat').value;
-    await draftPut(d);msg.textContent='✓ حُفظ التعديل.'};
-   item.querySelector('.kRecPub').onclick=async function(){
-    var ok=await publishDraft(d,item.querySelector('.kRecTitle').value.trim(),
-     item.querySelector('.kRecCat').value,msg,this);if(ok)draw()};
-   item.querySelector('.kRecDel').onclick=function(){
-    if(this.dataset.ok!=='1'){this.dataset.ok='1';this.textContent='تأكيد الحذف؟';
-     var btn=this;setTimeout(function(){btn.dataset.ok='';btn.textContent='حذف'},3000);return}
-    draftDel(d.id);msg.textContent='✓ حُذف التسجيل.';draw()}})}catch(e){box.innerHTML='<div class="kSec"><p>تعذر قراءة التسجيلات: '+esc(e.message)+'</p></div>'}}
+  kWireRecItems(box,ds,cs,msg,draw);kAutoSync(ds,draw);
+  }catch(e){box.innerHTML='<div class="kSec"><p>تعذر قراءة التسجيلات: '+esc(e.message)+'</p></div>'}}
  card._draw=draw;ensureRecsNav(card,draw);draw()}
 
 function idb(){return new Promise(function(res,rej){
