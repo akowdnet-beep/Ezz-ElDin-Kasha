@@ -2,7 +2,7 @@
  {
   "id": 1798665161551,
   "name": "عبدالله محمد",
-  "codeHash": "e10702d897a03bdc793ee14f3d62e63635fa4fcc382d813b098feead56f30dba",
+  "codeHash": "30c7ebbbc60109482673ed537e5bca8fbff1b77a8f0510d069fdb6428fe4644b",
   "perms": {
    "record": true,
    "publish": true,
@@ -10,6 +10,6 @@
   },
   "via": "request",
   "createdAt": 1798665161551,
-  "updatedAt": 1798665250843
+  "updatedAt": 1798665278079
  }
 ]
