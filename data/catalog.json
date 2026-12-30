@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798671013525,
+ "updatedAt": 1798671172388,
  "categories": [
   {
    "id": "quran",
@@ -80,8 +80,8 @@
   },
   {
    "id": "1798670899460-ynlqm3",
-   "title": "سلسلة حقيقة الكلمة مع فضيلة الشيخ محمد يوسف عبدالقادر ابو انس رحمه الله الدرس السادس",
-   "artist": "عبدالله عكود",
+   "title": "سلسلة حقيقة الكلمة _ الدرس السادس",
+   "artist": "محمد يوسف عبدالقادر رحمه الله",
    "description": "مؤسسة المثنى للإبداع الرقمي",
    "category": "cat-1798669101220",
    "audioUrl": "https://akowdnet-beep.github.io/Ezz-ElDin-Kasha/data/audio/1798670899460-ynlqm3.mp3",
@@ -94,7 +94,10 @@
    "published": true,
    "source": "upload",
    "createdAt": 1798670899460,
-   "updatedAt": 1798670899460
+   "updatedAt": 1798671170073,
+   "featured": false,
+   "order": 0,
+   "plays": 0
   },
   {
    "id": "1798670663575-38e7k0",
