@@ -1454,6 +1454,118 @@ draw();
 if(St.cfg)loadCatalog();
 })();
 </script>
+<!-- مشرفو التسجيل وطلبات التسجيل: الصق هذا المقطع كاملًا قبل </body> في admin.html بمستودع Ezz-ElDin-Kasha -->
+<style>
+#kAdminsCard{position:relative;z-index:9997;background:#fff;color:#191735;border:2px solid #5b5bd6;border-radius:20px;padding:18px;margin:14px;box-shadow:0 14px 36px rgba(20,14,70,.18);font-family:inherit;direction:rtl;text-align:right}
+#kAdminsCard h3{margin:0 0 6px;font-size:18px}
+#kAdminsCard p{color:#6b6884;font-size:13px;line-height:1.9;margin:0 0 12px}
+#kAdminsCard input{width:100%;padding:12px;border:1px solid #d8d5ee;border-radius:12px;margin:5px 0;box-sizing:border-box;font-size:15px;font-family:inherit}
+#kAdminsAdd{width:100%;padding:13px;border:none;border-radius:14px;background:linear-gradient(90deg,#5b5bd6,#7b4fd3);color:#fff;font-size:15px;font-weight:900;cursor:pointer;font-family:inherit;margin-top:8px}
+#kAdminsCard .kAdmRow{display:flex;align-items:center;gap:10px;padding:10px 4px;border-top:1px solid #eee}
+#kAdminsCard .kAdmRow b{flex:1}
+#kAdminsCard .kAdmDel{border:none;background:#fdecec;color:#c62828;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;font-family:inherit}
+#kAdminsMsg{text-align:center;font-size:14px;font-weight:700;margin-top:8px;min-height:20px}
+#kAdminsCard .kReqRow{display:flex;align-items:center;gap:8px;padding:10px 4px;border-top:1px solid #eee}
+#kAdminsCard .kReqRow b{flex:1}
+#kAdminsCard .kReqOk{border:none;background:#e8f7ee;color:#1b7a43;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;font-family:inherit}
+#kAdminsCard .kReqNo{border:none;background:#fdecec;color:#c62828;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;font-family:inherit}
+</style>
+<script>
+(function(){if(window.__kashaAdmins)return;window.__kashaAdmins=1;
+function cfg(){try{return JSON.parse(localStorage.getItem('kasha_gh')||sessionStorage.getItem('kasha_gh')||'null')}catch(e){return null}}
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function normName(n){return String(n||'').trim().replace(/\s+/g,' ')}
+async function hashCode(name,code){var d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(normName(name)+':'+String(code||'')));
+ return Array.from(new Uint8Array(d)).map(function(b){return b.toString(16).padStart(2,'0')}).join('')}
+var adminsList=null;
+function isOwner(){var c=cfg();return !!(c&&c.token)}
+var REQ_API='https://kasha-requests.akowdnet.workers.dev';
+function b64(buf){var s='',b=new Uint8Array(buf);for(var i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s)}
+function ghBase(){var c=cfg()||{};return{owner:c.owner||'akowdnet-beep',repo:c.repo||'Ezz-ElDin-Kasha',
+ branch:c.branch||'main',token:c.token||''}}
+async function adminsFile(){var g=ghBase();
+ var r=await fetch('https://api.github.com/repos/'+g.owner+'/'+g.repo+'/contents/data/admins.json?ref='+g.branch,
+  {headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+g.token,'X-GitHub-Api-Version':'2022-11-28'}});
+ if(r.status===404)return{list:[],sha:null};
+ if(!r.ok)throw new Error('HTTP '+r.status);
+ var j=await r.json();var txt=decodeURIComponent(escape(atob(String(j.content||'').replace(/\n/g,''))));
+ var data=JSON.parse(txt||'[]');return{list:Array.isArray(data)?data:(data.admins||[]),sha:j.sha}}
+async function saveAdmins(list,sha){var g=ghBase();
+ var body={message:'Update recording admins',branch:g.branch,
+  content:b64(new TextEncoder().encode(JSON.stringify(list,null,1)))};
+ if(sha)body.sha=sha;
+ var r=await fetch('https://api.github.com/repos/'+g.owner+'/'+g.repo+'/contents/data/admins.json',
+  {method:'PUT',headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+g.token,
+   'X-GitHub-Api-Version':'2022-11-28'},body:JSON.stringify(body)});
+ if(!r.ok)throw new Error('HTTP '+r.status)}
+function initAdminsManager(){if(!/admin\.html$/.test(location.pathname))return;
+ if(document.getElementById('kAdminsCard')||!isOwner())return;
+ var card=document.createElement('div');card.id='kAdminsCard';
+ card.innerHTML='<h3>🎙 مشرفو التسجيل</h3><p>أضف مشرفًا بالاسم والرمز، ثم أعطهما له: يضغط زر «تسجيل» في التطبيق فيكتب اسمه ورمزه أول مرة فقط. ومن لا رمز له يقدم طلبًا من التطبيق فيصلك هنا للموافقة أو الرفض، وعند الموافقة يفتح له التسجيل تلقائيًا من هاتفه. النشر من التطبيق يحتاج أيضًا توكن نشر تعطيه له بنفسك إن أردت أن ينشر مباشرة.</p>'+
+ '<input id="kAdmNewName" placeholder="اسم المشرف" autocomplete="off">'+
+ '<input id="kAdmNewCode" type="password" placeholder="رمز المشرف (6 أحرف فأكثر)" autocomplete="off">'+
+ '<button id="kAdminsAdd">إضافة مشرف</button>'+
+ '<h3 style="margin-top:18px">📩 طلبات التسجيل</h3><div id="kReqList"><p>جارٍ جلب الطلبات…</p></div>'+
+ '<h3 style="margin-top:18px">المشرفون الحاليون</h3><div id="kAdminsList"></div><div id="kAdminsMsg"></div>';
+ document.body.insertBefore(card,document.body.firstChild);
+ var msg=card.querySelector('#kAdminsMsg'),box=card.querySelector('#kAdminsList');
+ async function draw(){try{var f=await adminsFile();adminsList=f.list;
+   box.innerHTML=f.list.length?f.list.map(function(a,i){
+    return '<div class="kAdmRow"><b>'+esc(a.name)+'</b><button class="kAdmDel" data-i="'+i+'">حذف</button></div>'}).join('')
+    :'<p>لا يوجد مشرفون بعد. أضف أول مشرف من الأعلى.</p>';
+   box.querySelectorAll('.kAdmDel').forEach(function(b){b.onclick=async function(){
+    if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='تأكيد الحذف؟';setTimeout(function(){b.dataset.ok='';b.textContent='حذف'},3000);return}
+    msg.textContent='جارٍ الحذف…';
+    try{var cur=await adminsFile();cur.list.splice(+b.dataset.i,1);
+     await saveAdmins(cur.list,cur.sha);msg.textContent='✓ حُذف المشرف.';draw()}
+    catch(e){msg.textContent='تعذر الحذف: '+e.message}}});
+  }catch(e){box.innerHTML='<p>تعذر قراءة قائمة المشرفين: '+esc(e.message)+'</p>'}}
+ card.querySelector('#kAdminsAdd').onclick=async function(){
+  var name=normName(card.querySelector('#kAdmNewName').value);
+  var code=card.querySelector('#kAdmNewCode').value;
+  if(!name){msg.textContent='اكتب اسم المشرف.';return}
+  if(code.length<6){msg.textContent='الرمز قصير، اجعله 6 أحرف فأكثر.';return}
+  msg.textContent='جارٍ الإضافة…';
+  try{var cur=await adminsFile();var h=await hashCode(name,code);
+   var ex=cur.list.find(function(a){return normName(a.name)===name});
+   if(ex){ex.codeHash=h;ex.updatedAt=Date.now()}else cur.list.push({id:Date.now(),name:name,codeHash:h,createdAt:Date.now()});
+   await saveAdmins(cur.list,cur.sha);
+   card.querySelector('#kAdmNewName').value='';card.querySelector('#kAdmNewCode').value='';
+   msg.textContent='✓ أُضيف «'+name+'» مشرفًا. أعطه اسمه ورمزه ليدخل من التطبيق.';draw()}
+  catch(e){msg.textContent='تعذرت الإضافة: '+e.message}};
+ async function drawReqs(){var rb=card.querySelector('#kReqList');if(!rb)return;
+  try{var g=ghBase();
+   var r=await fetch(REQ_API+'/requests',{headers:{'Authorization':'Bearer '+g.token}});
+   if(!r.ok)throw new Error('HTTP '+r.status);
+   var reqs=(await r.json()).requests||[];
+   rb.innerHTML=reqs.length?reqs.map(function(q){
+    return '<div class="kReqRow"><b>'+esc(q.name)+'</b><span style="color:#6b6884;font-size:12px">'+
+     new Date(q.at).toLocaleDateString('ar')+'</span>'+
+     '<button class="kReqOk" data-id="'+esc(q.id)+'">موافقة</button>'+
+     '<button class="kReqNo" data-id="'+esc(q.id)+'">رفض</button></div>'}).join('')
+    :'<p>لا توجد طلبات بانتظار الموافقة.</p>';
+   rb.querySelectorAll('.kReqOk,.kReqNo').forEach(function(b){b.onclick=async function(){
+    var ok=b.classList.contains('kReqOk');
+    var q=reqs.find(function(x){return x.id===b.dataset.id});if(!q)return;
+    msg.textContent=ok?'جارٍ الموافقة…':'جارٍ الرفض…';
+    try{if(ok){var cur=await adminsFile();
+      var ex=cur.list.find(function(a){return normName(a.name)===normName(q.name)});
+      if(ex){ex.codeHash=q.deviceHash;ex.updatedAt=Date.now()}
+      else cur.list.push({id:Date.now(),name:q.name,codeHash:q.deviceHash,via:'request',createdAt:Date.now()});
+      await saveAdmins(cur.list,cur.sha)}
+     var g2=ghBase();
+     var rr=await fetch(REQ_API+'/decide',{method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+g2.token},
+      body:JSON.stringify({id:q.id,action:ok?'approve':'reject'})});
+     if(!rr.ok)throw new Error('HTTP '+rr.status);
+     msg.textContent=ok?'✓ وافقت على «'+q.name+'»، سيفتح له التسجيل من هاتفه.':'رُفض طلب «'+q.name+'».';
+     draw();drawReqs()}
+    catch(e){msg.textContent='تعذر تنفيذ القرار: '+e.message}}});
+  }catch(e){rb.innerHTML='<p>تعذر جلب الطلبات: '+esc(e.message)+'</p>'}}
+ draw();drawReqs()}
+initAdminsManager();setInterval(initAdminsManager,2000);
+})();
+</script>
 </body>
 </html>
 <script src="admin-notifications.js" defer></script>
